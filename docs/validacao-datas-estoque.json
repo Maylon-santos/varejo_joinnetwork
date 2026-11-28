@@ -1,0 +1,78 @@
+{
+  "verificadoEm": "2026-11-28T13:35:18.424167+00:00",
+  "producaoSomenteLeitura": true,
+  "codigoAplicacaoAlterado": false,
+  "publicacaoExecutada": false,
+  "primeiraEntradaPersistida": false,
+  "colunasDatasPersistidas": [
+    {
+      "table_name": "cadastro_produtos",
+      "column_name": "enriquecido_em",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "cadastro_produtos",
+      "column_name": "proxima_tentativa",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "estoque_atual",
+      "column_name": "data_atualizacao_erp",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "estoque_atual",
+      "column_name": "consultado_em",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "estoque_historico",
+      "column_name": "data_atualizacao_erp",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "estoque_historico",
+      "column_name": "observado_em",
+      "data_type": "timestamp with time zone"
+    }
+  ],
+  "amostraEstoque": {
+    "filial": "BAW-001",
+    "skusAtuais": 2255,
+    "saldoPositivo": 1105,
+    "comDataAtualizacaoERP": 2255,
+    "comDataConsulta": 2255
+  },
+  "fonteComplementar": {
+    "rota": "MILLENIUM!JOINNETWORK.VAREJO.CONSULTAESTOQUES",
+    "parametros": [
+      "filial",
+      "sku"
+    ],
+    "consultas": 3,
+    "comPrimeiraEntrada": 3,
+    "identidadeSkuConferida": true,
+    "datasValidasNaoFuturas": 3
+  },
+  "consultaPadrao": {
+    "rota": "millenium_eco/produtos/saldodeestoque",
+    "resultadoConsultaAtual": "TimeoutError",
+    "timeoutConfiguradoMs": 45000,
+    "camposAtuaisNaoConfirmadosNestaTentativa": true,
+    "normalizadorEGravacaoSemPrimeiraEntradaConfirmadosNoCodigo": true
+  },
+  "ultimaVenda": {
+    "dataOperacaoEItensPersistidos": true,
+    "amostraComUltimaVendaHistorica": 3,
+    "consultaDeVerificacaoUsouHistoricoTodoSemCanceladas": true,
+    "campoAtualDoDetalheLimitadoAoFiltroDePeriodo": true,
+    "contadorDiasSemVendaImplementado": false
+  },
+  "limites": [
+    "A amostra de três SKUs não comprova cobertura de todos os produtos e filiais.",
+    "Data de atualização/consulta/observação não representa entrada de mercadoria.",
+    "Primeira entrada não determina idade de cada peça do saldo após reposições.",
+    "Sem venda registrada não comprova que o produto nunca vendeu.",
+    "Detalhes individuais, códigos, SKUs e datas comerciais somente em artifacts, fora do Git."
+  ]
+}

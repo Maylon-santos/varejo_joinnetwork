@@ -241,6 +241,12 @@
       "titulo": "Corrigir correspondência de cores das fotos BAW",
       "status": "concluido",
       "detalhe": "Corrigida/publicada em 28/11: cor comercial confirmada por filial/SKU/produto, tabela visual auxiliar, conflitos bloqueados e zeros preservados. 123 unitários/12 integrações; 14/14 fotos antes incompatíveis recuperadas na alternativa e HTTPS, sete sem URL principal; quatro referências reais de vendas válidas. API/coletor atualizados com backup, migration aditiva e demais serviços preservados. Cobertura de metadados parcial: 628/2.258 SKUs com cor confirmada; não representa total com fotos. SKUs ausentes no retorno ERP e fotos ausentes na origem seguem limitados. docs/validacao-cores-imagens.json e docs/IMAGENS_PRODUTOS.md."
+    },
+    {
+      "id": "R41",
+      "titulo": "Data de entrada e dias sem venda no estoque",
+      "status": "pendente",
+      "detalhe": "Verificação em 28/11: data de entrada não persistida; atualização ERP/consulta não a substituem. Três SKUs retornaram primeira_entrada na CONSULTAESTOQUES e última venda histórica local. Detalhe atual limita ultima_venda ao período filtrado. Próxima etapa: importar entrada confirmada por filial/SKU e apresentar dias desde entrada/última venda e dias sem vender, distinguindo produto e variante, cobertura e reposição. Sem implementação ou publicação nesta verificação. docs/IDADE_ESTOQUE.md e docs/validacao-datas-estoque.json."
     }
   ]
 }

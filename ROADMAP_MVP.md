@@ -1,5 +1,12 @@
 # Roadmap — Aeropostale Varejo
 
+## Datas de entrada e dias sem venda — verificação em 28/11/2026
+
+- [x] Banco e código conferidos: estoque grava atualização ERP/consulta e histórico de observação, mas não primeira/última entrada. Três consultas por filial/SKU à `CONSULTAESTOQUES` retornaram `primeira_entrada` válida; última venda histórica localizada nos três casos. Consulta completa da rota padrão expirou em 45 s, sem alteração de estado. [Análise](docs/IDADE_ESTOQUE.md), [evidência](docs/validacao-datas-estoque.json).
+- [x] Campo `ultima_venda` do detalhe atual considera somente o período filtrado. Inatividade exige todo o histórico disponível e venda válida da mesma filial/produto ou SKU. Ausência de venda não equivale a nunca vendido; primeira entrada não mede idade das peças atuais após reposição.
+- [ ] R41: persistir/enriquecer primeira entrada confirmada e criar indicadores de entrada, última venda e dias sem venda por filial/SKU/produto, com cobertura explícita. Nesta etapa houve somente verificação, sem implementação ou publicação.
+
+
 ## Fotos da BAW-001: cores corrigidas — 28/11/2026
 
 - [x] Cor comercial confirmada nos itens do Millennium (`cod_cor`/`desc_cor`), vinculada ao ID interno somente por filial/SKU/código de produto coincidentes. Tabela visual auxiliar, reuso entre tamanhos do mesmo produto/cor e bloqueio de conflitos; sem remover zeros ou escolher foto de outra cor. Cache distingue a confirmação; HTTP 429 suspende novas chamadas à alternativa conforme Retry-After. [Regras](docs/IMAGENS_PRODUTOS.md).
@@ -281,7 +288,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 <!-- KANBAN:INICIO -->
 ## Kanban — progresso das tarefas
 
-28 de 40 tarefas deste quadro concluídas. Atualização: 2026-11-28. A contagem não representa prazo ou esforço.
+28 de 41 tarefas deste quadro concluídas. Atualização: 2026-11-28. A contagem não representa prazo ou esforço.
 
 | A fazer | Em andamento | Em validação | Concluído |
 | --- | --- | --- | --- |
@@ -289,7 +296,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 | R18 — Campanhas e mensagens | R17 — Notificações internas e alertas | — | R02 — Painel e acesso Admin |
 | R20 — SaaS: provisionamento, planos e cobrança | R19 — Produtos, estoque e indicadores adicionais | — | R03 — Publicação com HTTPS e backup diário |
 | R39 — Metas por vendedor e produto/classificação | R22 — Definir bruto, líquido e devoluções | — | R04 — Correções de celular e fotos |
-| — | R25 — Completar preços e pagamentos do histórico | — | R05 — Clientes importados junto com a venda |
+| R41 — Data de entrada e dias sem venda no estoque | R25 — Completar preços e pagamentos do histórico | — | R05 — Clientes importados junto com a venda |
 | — | R26 — Completar identificação e aniversários do histórico | — | R06 — Homologação de ITUPEVA |
 | — | R29 — Vendas por hora nos dashboards | — | R07 — Autorizar 14 filiais no mesmo ambiente |
 | — | R31 — API externa e webhooks de vendas | — | R08 — Exibir COD_FILIAL no seletor |
@@ -328,6 +335,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 - [ ] **R29 — Vendas por hora nos dashboards:** Preparação iniciada em 28/09. Conferida a fonte: 21 operações de ITUPEVA de 27/09 com data às 00:00, sem horário real da venda. Aguardar campo específico na LISTAVENDAS (proposto hora_venda HH:mm:ss, horário de Brasília). Depois persistir e preencher histórico, agregar 24 faixas por valor/vendas/peças na Visão geral e Visão das filiais, com permissões e grupo sem horário. Ainda não publicado. Plano: docs/VENDAS_POR_HORA.md; evidência: docs/validacao-fonte-horarios.json.
 - [ ] **R31 — API externa e webhooks de vendas:** Infraestrutura da API externa, documentação pública separada e console administrativo publicados na HostGator; coletor remoto ativo e worker local desativado. Primeiro acesso de leitura às 11 filiais validado em 14/11; substituição da chave confirmada em 16/11, com a anterior revogada. Console e manual revisados, MFA, concessões e auditoria preservados. Webhooks permanecem desativados. Teste assinado com a nova chave e homologação completa do consumidor/recursos adicionais continuam pendentes. Evidências: docs/validacao-publicacao-integracoes-hostgator.json, docs/validacao-acesso-integracao-filiais.json, docs/validacao-nova-chave-integracao.json e docs/validacao-console-integracoes-ux.json. Registros anteriores de recuperação e disco permanecem no histórico. Não conclui SaaS/R11/R22/R29.
 - [ ] **R39 — Metas por vendedor e produto/classificação:** Pedido de 27/11: etapas posteriores à meta mensal por loja (R27). Definir vendedor por filial/código Millennium e produto/SKU ou classificação confirmada, período, reais/unidades, atribuição histórica, descontos/devoluções e dupla contagem. Não implementadas nesta primeira entrega; não dividir automaticamente metas de lojas. Plano: docs/PROCESSO_METAS.md.
+- [ ] **R41 — Data de entrada e dias sem venda no estoque:** Verificação em 28/11: data de entrada não persistida; atualização ERP/consulta não a substituem. Três SKUs retornaram primeira_entrada na CONSULTAESTOQUES e última venda histórica local. Detalhe atual limita ultima_venda ao período filtrado. Próxima etapa: importar entrada confirmada por filial/SKU e apresentar dias desde entrada/última venda e dias sem vender, distinguindo produto e variante, cobertura e reposição. Sem implementação ou publicação nesta verificação. docs/IDADE_ESTOQUE.md e docs/validacao-datas-estoque.json.
 
 <!-- KANBAN:FIM -->
 

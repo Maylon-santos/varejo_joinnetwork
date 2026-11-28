@@ -1,5 +1,12 @@
 # Comece aqui — estado atual em 28/11/2026
 
+## Datas de entrada e dias sem venda — verificação em 28/11/2026
+
+- [x] Banco e código conferidos: estoque grava atualização ERP/consulta e histórico de observação, mas não primeira/última entrada. Três consultas por filial/SKU à `CONSULTAESTOQUES` retornaram `primeira_entrada` válida; última venda histórica localizada nos três casos. Consulta completa da rota padrão expirou em 45 s, sem alteração de estado. [Análise](docs/IDADE_ESTOQUE.md), [evidência](docs/validacao-datas-estoque.json).
+- [x] Campo `ultima_venda` do detalhe atual considera somente o período filtrado. Inatividade exige todo o histórico disponível e venda válida da mesma filial/produto ou SKU. Ausência de venda não equivale a nunca vendido; primeira entrada não mede idade das peças atuais após reposição.
+- [ ] R41: persistir/enriquecer primeira entrada confirmada e criar indicadores de entrada, última venda e dias sem venda por filial/SKU/produto, com cobertura explícita. Nesta etapa houve somente verificação, sem implementação ou publicação.
+
+
 ## Fotos da BAW-001: cores corrigidas — 28/11/2026
 
 - [x] Cor comercial confirmada nos itens do Millennium (`cod_cor`/`desc_cor`), vinculada ao ID interno somente por filial/SKU/código de produto coincidentes. Tabela visual auxiliar, reuso entre tamanhos do mesmo produto/cor e bloqueio de conflitos; sem remover zeros ou escolher foto de outra cor. Cache distingue a confirmação; HTTP 429 suspende novas chamadas à alternativa conforme Retry-After. [Regras](docs/IMAGENS_PRODUTOS.md).
