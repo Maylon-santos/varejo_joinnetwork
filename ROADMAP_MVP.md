@@ -1,5 +1,11 @@
 # Roadmap — Aeropostale Varejo
 
+## Origem dos cancelamentos — investigação em 30/11/2026
+
+- [x] Nas seis vendas, primeiro evento já cancelado com origem contínua; nenhum reprocessamento manual. Segunda versão após cerca de seis minutos altera nota fiscal/conferência em todas e pagamentos em cinco. Normalizador copia booleano da origem, gatilhos somente enfileiram projeções. [Análise](docs/ORIGEM_CANCELAMENTOS.md), [evidência](docs/validacao-origem-cancelamentos.json).
+- [x] Causa da persistência confirmada no `OR` entre cancelamento anterior e recebido. A proteção contra reativação por carga antiga também conserva marcas do cabeçalho sem distinguir origem. Reprocessamento comum não corrige esse estado.
+- [ ] Motivo inicial da marca na origem não comprovado: resposta original por consulta não preservada; hipótese de finalização fiscal continua hipótese. Definir reconciliação e observação auditada, preservando cancelamentos confirmados por evento. Nenhuma venda ajustada, código publicado ou regra financeira alterada nesta investigação.
+
 ## Cancelamentos nas demais filiais — dia 29/11, conferido em 30/11/2026
 
 - [x] Inventariadas as 15 filiais. Nas oito com vendas excluídas por cancelamento local, 732 vendas S cruzadas com a API atual sem ausência ou diferença de operação/nota/data/peças/valor; outras sete sem exclusão local desse tipo no dia. Consolidado HTTPS das 15 filiais coincide com o banco. [Evidência agregada](docs/validacao-cancelamentos-filiais-20261129.json).

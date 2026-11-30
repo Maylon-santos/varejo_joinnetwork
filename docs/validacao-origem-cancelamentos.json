@@ -1,0 +1,29 @@
+{
+  "dataVerificacao": "2026-11-30",
+  "periodoOperacoes": "2026-11-29",
+  "alvos": 6,
+  "filiais": 5,
+  "auditoriaLidaEmProducao": true,
+  "producaoSomenteLeitura": true,
+  "dadosComerciaisAlterados": false,
+  "codigoAplicacaoAlterado": false,
+  "publicacaoExecutada": false,
+  "primeiraProjecaoJaCancelada": 6,
+  "primeiraOrigemContinua": 6,
+  "reprocessamentosManuais": 0,
+  "alvosComEventoCancelamentoLocal": 0,
+  "segundaVersaoComMudancaNotaFiscalEConferencia": 6,
+  "segundaVersaoComMudancaPagamentos": 5,
+  "intervaloPrimeiraSegundaVersaoSegundos": {
+    "minimo": 363.047,
+    "maximo": 389.24
+  },
+  "regraRetencaoCancelamentoConfirmada": true,
+  "normalizadorExigeBooleanoEPreservaCampoDaOrigem": true,
+  "gatilhosOperacionaisSomenteEnfileiramProjecao": true,
+  "primeiraRespostaBrutaErpDisponivel": false,
+  "motivoPrimeiraMarcacaoErpComprovado": false,
+  "hipoteseFinalizacaoFiscalComprovada": false,
+  "reversaoImplementada": false,
+  "detalhesPrivados": "artifacts/origem-cancelamentos-20261130"
+}

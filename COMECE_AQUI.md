@@ -1,5 +1,11 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Origem dos cancelamentos — investigação em 30/11/2026
+
+- [x] Auditoria das seis vendas: primeiro evento publicado já cancelado, origem contínua e zero reprocessamentos manuais. Todas receberam atualização de nota fiscal/conferência na versão seguinte, após cerca de seis minutos; cinco também de pagamentos. Normalizador exige booleano e copia a origem; gatilhos apenas enfileiram projeções. [Análise e limites](docs/ORIGEM_CANCELAMENTOS.md), [evidência](docs/validacao-origem-cancelamentos.json).
+- [x] Confirmado o mecanismo de permanência: `cancelada=operacoes.cancelada OR EXCLUDED.cancelada`. Uma marca verdadeira anterior bloqueia a volta a falso mesmo sem evento local. Reimportar/reprocessar pela rotina atual não a desfaz. Regra originalmente protege cancelamentos legítimos, mas não distingue a marca do cabeçalho de um evento confirmado.
+- [ ] Sem resposta original por consulta, o motivo inicial do campo retornado pelo ERP não está comprovado. Atualização fiscal posterior não prova estado provisório. Confirmar semântica da rota, definir reconciliação e observação auditada de mudanças de estado. As seis vendas continuam excluídas: investigação somente leitura, sem correção comercial, mudança de código ou publicação.
+
 ## Cancelamentos nas demais filiais — dia 29/11, conferido em 30/11/2026
 
 - [x] Inventariadas as 15 filiais no dia 29/11. Sete não tinham vendas excluídas por cancelamento local. Nas oito com exclusões, 732 vendas S foram cruzadas com a API atual, por operação, nota, data, peças e valor: nenhuma ausência ou diferença nesses campos. Consolidado HTTPS das 15 filiais conferido com o banco. [Evidência agregada](docs/validacao-cancelamentos-filiais-20261129.json).
