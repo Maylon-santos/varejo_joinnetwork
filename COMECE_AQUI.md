@@ -1,5 +1,11 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Seis vendas ajustadas por autorização — 30/11/2026
+
+- [x] Revalidação imediata de vendas/cancelamentos no ERP, backup com COMPLETE/checksums conferidos e preflight. Transação alterou somente a marca local de cancelamento e seu timestamp nas seis operações identificadas em cinco filiais; seis auditorias individuais concluídas com responsável/motivo/antes/depois/prova ERP. [Evidência](docs/validacao-ajuste-cancelamentos.json), [procedimento e limites](docs/ORIGEM_CANCELAMENTOS.md).
+- [x] Valores, peças, itens e demais campos preservados. Outras 806 operações do dia, quatro cancelamentos legítimos e checkpoints conferidos durante a transação. Consolidado HTTPS das 15 filiais confirmou os acréscimos exatos; seis projeções da API de integrações ativas. Detalhes comerciais/relatório somente em artifacts ignorados.
+- [ ] A correção foi individual. Regra automática e motivo inicial do retorno do ERP continuam pendentes; não houve build, migration, publicação ou novo coletor. As seções anteriores registram o estado anterior ao ajuste, sem concluir R11 ou outros períodos.
+
 ## Origem dos cancelamentos — investigação em 30/11/2026
 
 - [x] Auditoria das seis vendas: primeiro evento publicado já cancelado, origem contínua e zero reprocessamentos manuais. Todas receberam atualização de nota fiscal/conferência na versão seguinte, após cerca de seis minutos; cinco também de pagamentos. Normalizador exige booleano e copia a origem; gatilhos apenas enfileiram projeções. [Análise e limites](docs/ORIGEM_CANCELAMENTOS.md), [evidência](docs/validacao-origem-cancelamentos.json).

@@ -1,0 +1,48 @@
+{
+  "dataAjuste": "2026-11-30",
+  "diaOperacoes": "2026-11-29",
+  "autorizacao": "Pedido explícito para ajustar as vendas identificadas.",
+  "escopo": "Somente as seis operações previamente conferidas em cinco filiais.",
+  "backup": {
+    "nome": "backup-20261130T133132Z-LAwEyF",
+    "complete": true,
+    "checksums": true
+  },
+  "alvosRevalidadosNoErp": 6,
+  "rotasRevalidadas": [
+    "LISTAVENDAS",
+    "LISTAVENDASCANCELADAS"
+  ],
+  "intervaloEventosCancelamento": [
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "alvosNaoCanceladosNoErpESemEventoCorrespondente": 6,
+  "preflightSemGravacaoAprovado": true,
+  "transacaoAtomicaConfirmada": true,
+  "vendasAjustadas": 6,
+  "filiaisAfetadas": 5,
+  "auditoriasIndividuaisConcluidas": 6,
+  "auditoriaComResponsavelMotivoAntesDepoisEProvaErp": true,
+  "tabelaAuditoria": "reprocessamentos_venda",
+  "acaoAuditoria": "reversao_cancelamento_cabecalho",
+  "camposAlteradosNasOperacoes": [
+    "cancelada",
+    "atualizado_em"
+  ],
+  "valoresQuantidadesItensEDemaisCamposPreservados": true,
+  "outrasOperacoesDoDiaPreservadasNaTransacao": 806,
+  "cancelamentosConfirmadosPreservados": 4,
+  "checkpointsPreservados": true,
+  "filiaisConferidasPorHttps": 15,
+  "comparacaoHttpsPorFilialConferida": true,
+  "projecoesDaApiDeIntegracoesAtivas": 6,
+  "workerLocalAtivado": false,
+  "novoColetorFinanceiroExecutado": false,
+  "codigoAplicacaoAlterado": false,
+  "migrationExecutada": false,
+  "publicacaoExecutada": false,
+  "regraAutomaticaAlterada": false,
+  "motivoInicialDoCampoErpComprovado": false,
+  "detalhesComerciais": "Somente em artifacts/ajuste-cancelamentos-20261130, fora do Git."
+}

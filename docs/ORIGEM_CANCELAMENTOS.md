@@ -1,6 +1,16 @@
 # Cancelamentos preservados na importação
 
-Conferência em 30/11/2026 das seis vendas de 29/11 identificadas em cinco filiais. A investigação foi somente leitura. As vendas continuam excluídas dos indicadores; nenhuma reversão foi executada.
+Conferência em 30/11/2026 das seis vendas de 29/11 identificadas em cinco filiais. A investigação inicial foi somente leitura. Posteriormente, o titular autorizou o ajuste individual das seis operações, concluído e verificado conforme a seção abaixo.
+
+## Ajuste individual concluído em 30/11/2026
+
+As seis operações foram revalidadas nas rotas de vendas e cancelamentos do Millennium imediatamente antes da correção: vendas não canceladas e sem evento correspondente no intervalo de 29 a 30/11. Backup `backup-20261130T133132Z-LAwEyF` com COMPLETE e checksums dos dois bancos conferidos.
+
+Uma transação com os mesmos bloqueios por filial da importação alterou somente `cancelada` para falso e `atualizado_em` dessas seis operações. Foram gravadas seis auditorias concluídas em `reprocessamentos_venda`, com ação `reversao_cancelamento_cabecalho`, responsável administrador, motivo, versões anterior/posterior e prova filtrada do ERP. Não foram criados pedidos pendentes para o coletor executar novamente.
+
+Valores, quantidades, itens e demais campos foram preservados. Comparação dentro da transação confirmou preservação de outras 806 operações do dia, quatro cancelamentos legítimos e checkpoints. Após o commit, o consolidado HTTPS das 15 filiais confirmou exatamente os acréscimos esperados. As seis projeções da API de integrações também retornaram estado ativo.
+
+Foi uma correção individual dos casos autorizados. A regra automática de importação continua inalterada; a origem do primeiro retorno do ERP e o tratamento futuro das mudanças de estado permanecem pendentes. Não houve build, migration, publicação, reinício de serviço ou novo coletor financeiro. [Evidência do ajuste](validacao-ajuste-cancelamentos.json). Operações, valores e relatório detalhado permanecem privados nos artifacts.
 
 ## Causa confirmada da permanência
 
@@ -23,11 +33,11 @@ Essa regra foi criada para impedir que uma releitura antiga reativasse um cancel
 
 Os fatos localizam a primeira marca conhecida na entrada pelo fluxo contínuo e confirmam o mecanismo que a conserva. São compatíveis com uma mudança de estado durante a finalização fiscal, mas **não comprovam** essa hipótese. A primeira resposta bruta do ERP não foi preservada por consulta; não é possível afirmar que houve falha ou estado provisório do Millennium somente com esses registros.
 
-## Correção a definir
+## Regra automática a definir
 
-A reversão não foi implementada nesta investigação. O desenho precisa distinguir a marca recebida de `LISTAVENDAS` do evento confirmado de cancelamento e registrar a sequência de observações antes/depois, rota, instante da consulta e motivo da decisão, sem dados de clientes ou credenciais.
+A reversão automática não foi implementada. O desenho precisa distinguir a marca recebida de `LISTAVENDAS` do evento confirmado de cancelamento e registrar a sequência de observações antes/depois, rota, instante da consulta e motivo da decisão, sem dados de clientes ou credenciais.
 
-Para os seis casos identificados, revalidar o estado atual e a ausência de evento de cancelamento, confirmar o significado do campo na rota do ERP e executar eventual correção individual auditada. Preservar valores, itens, identidade composta e checkpoints. Cancelamentos confirmados por evento devem continuar protegidos; uma resposta isolada ou incompleta de vendas não deve reativá-los.
+Os seis casos identificados receberam a correção individual auditada descrita acima, após autorização e nova conferência. Para novas ocorrências, revalidar o estado e a ausência de evento, definir o tratamento autorizado e preservar valores, itens, identidade composta e checkpoints. Cancelamentos confirmados por evento devem continuar protegidos; uma resposta isolada ou incompleta de vendas não deve reativá-los.
 
 Antes de alterar a regra contínua, confirmar com a definição da rota do ERP quando uma venda em emissão/finalização pode aparecer como cancelada e quais campos demonstram seu estado definitivo. A captura mínima das mudanças de estado permitirá comprovar a origem em novas ocorrências.
 
