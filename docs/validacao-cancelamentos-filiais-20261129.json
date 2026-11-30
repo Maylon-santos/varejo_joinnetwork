@@ -1,0 +1,29 @@
+{
+  "dataVerificacao": "2026-11-30",
+  "diaConferido": "2026-11-29",
+  "producaoSomenteLeitura": true,
+  "dadosComerciaisAlterados": false,
+  "publicacaoExecutada": false,
+  "filiaisInventariadas": 15,
+  "filiaisSemVendasExcluidasPorCancelamentoLocal": 7,
+  "filiaisComExclusoesConsultadasNoErp": 8,
+  "vendasSConferidasIndividualmenteNaApiErp": 732,
+  "vendasSAusentesNasFiliaisConsultadas": 0,
+  "divergenciasValorPecasNotaDataNasFiliaisConsultadas": 0,
+  "vendasExcluidasPorCancelamentoLocal": 10,
+  "divergentesStatusAtual": 6,
+  "filiaisComStatusDivergente": 5,
+  "outrasFiliaisComStatusDivergente": 4,
+  "vendasDivergentesNasOutrasFiliais": 4,
+  "cancelamentosConfirmadosPeloErp": 4,
+  "divergentesSemEventoLocalOuNaRotaConsultada": true,
+  "intervaloRotaCancelamentos": [
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "consolidadoHttpsConferidoEmFiliais": 15,
+  "escopoLimitadoAoDia": true,
+  "origemMarcaInicialApurada": false,
+  "correcaoReversaoExecutada": false,
+  "detalhesComerciais": "Relatório e operações somente em artifacts/conferencia-cancelamentos-20261129, ignorados pelo Git."
+}

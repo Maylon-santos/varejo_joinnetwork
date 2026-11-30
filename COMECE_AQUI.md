@@ -1,5 +1,11 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Cancelamentos nas demais filiais — dia 29/11, conferido em 30/11/2026
+
+- [x] Inventariadas as 15 filiais no dia 29/11. Sete não tinham vendas excluídas por cancelamento local. Nas oito com exclusões, 732 vendas S foram cruzadas com a API atual, por operação, nota, data, peças e valor: nenhuma ausência ou diferença nesses campos. Consolidado HTTPS das 15 filiais conferido com o banco. [Evidência agregada](docs/validacao-cancelamentos-filiais-20261129.json).
+- [x] Mesma divergência da BAW confirmada em mais quatro filiais: AERO-010, AERO-018, AERO-020 e ITUPEVA, uma venda em cada. Incluindo BAW, seis vendas em cinco filiais têm cancelamento local sem confirmação no retorno atual de vendas, sem evento local e sem evento na rota consultada de 29 a 30/11. Outros quatro cancelamentos foram confirmados pelo ERP e pelos eventos.
+- [ ] Origem da marcação inicial e eventual reversão continuam pendentes. Conferência somente leitura do dia 29/11, sem ampliar a conclusão a outros dias; nenhuma venda/regra/checkpoint alterado e nenhuma publicação. Relatório com operações e valores somente em artifacts ignorados.
+
 ## Vendas BAW-001 de 29/11 — conferência em 30/11/2026
 
 - [x] Planilha, API atual do Millennium e banco cruzados por 71 notas únicas: datas, peças e valores individuais coincidem. Nenhuma operação ausente. Duas vendas estão marcadas como canceladas no banco, embora a API atual retorne ambas não canceladas. Sem eventos correspondentes na tabela local ou na rota de cancelamentos consultada de 29 a 30/11. [Evidência agregada](docs/validacao-conferencia-baw-20261129.json); detalhes comerciais somente em artifacts ignorados.
