@@ -2,6 +2,7 @@ import {associarItensComplementares,faltamComplementos} from './complementos-ven
 import { aplicarCancelamentos, chaveOperacao } from './cancelamentos.mjs';
 import { validarDia } from './sincronizar-cancelamentos.mjs';
 import {registrarCoresImagens} from './cores-imagens.mjs';
+import {registrarEstadoRecebido} from './observacoes-cancelamento.mjs';
 
 export class RepositorioPostgres {
   constructor(pool, tenant) { this.pool = pool; this.tenant = tenant; }
@@ -166,6 +167,7 @@ export class RepositorioPostgres {
                 valor_final_centavos=EXCLUDED.valor_final_centavos,
                 cancelada=operacoes.cancelada OR EXCLUDED.cancelada,atualizado_em=now()`,
             [String(op.cod_operacao), op.tipo_operacao, filial, op.data_operacao, op.quantidade, String(op.valor_final_centavos), op.cancelada]);
+            await registrarEstadoRecebido(client,op);
             if (Array.isArray(op.clientes)) {
               await client.query(`UPDATE operacoes SET clientes=$4::jsonb,clientes_importados_em=now(),clientes_identidade_importada=true
                 WHERE cod_operacao=$1 AND tipo_operacao=$2 AND filial=$3`,

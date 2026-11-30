@@ -1,0 +1,19 @@
+{
+  "dataAjuste": "2026-11-30",
+  "diaOperacao": "2026-11-30",
+  "origem": "Nova divergência detectada pelo monitor após o lote de 138.",
+  "vendasAjustadas": 1,
+  "auditoriasConcluidas": 1,
+  "projecoesApiAtivas": 1,
+  "backup": {
+    "nome": "backup-20261130T200447Z-OiBykB",
+    "complete": true,
+    "checksums": true
+  },
+  "provaAtualErpEPreflight": true,
+  "demaisCamposItensEventosECheckpointsPreservados": true,
+  "pendenciaMonitorFechadaComoSemDivergencia": true,
+  "seisCorrecoesAnterioresAtivas": 6,
+  "detalhesComerciais": "Somente em artifacts/ajuste-nova-ocorrencia-20261130, fora do Git.",
+  "detalheHttpsAtivoComValorEQuantidadeConferidos": true
+}

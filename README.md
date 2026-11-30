@@ -1,17 +1,22 @@
-# Join Network — Varejo
+# Join Network — Gestão comercial
 
-Piloto de indicadores de vendas da Aeropostale: Node.js, PostgreSQL 17 e Docker. Interface responsiva com autenticação Admin, vendas, PA, ticket médio, ranking, detalhes e conferência dos dados do ERP Millennium.
+Plataforma de indicadores e operação comercial, com piloto em produção na Aeropostale. Aplicação em Node.js, PostgreSQL e Docker; evolução para atendimento de outras empresas ainda depende das etapas de consistência, isolamento e provisionamento.
 
-- [Comece aqui](COMECE_AQUI.md): estado atual e acesso.
-- [Operação e implantação](docs/LOCAWEB.md).
-- [Planejamento visual](docs/planejamento/index.html).
-- [Desenho futuro do SaaS](docs/PLANEJAMENTO_SAAS.md).
-- [API](apis/painel.md) e [banco/sincronização](database/README.md).
-- [Guia para integradores](docs/integracoes/index.html): portal offline, [contrato externo proposto](apis/integracoes.openapi.json), segurança, 277 campos e webhooks. API externa ainda não implementada.
+O piloto reúne vendas, comparativos anuais, metas por filial e vendedor, produtos/estoque, clientes, gestão de acessos e Lista da Vez. Interface responsiva, instalação como aplicativo e resumo diário por notificações disponíveis para as contas liberadas. API de integrações publicada, com concessões explícitas por aplicação, escopo e filial; webhooks permanecem desativados.
+
+## Estado atual e referências
+
+- [Comece aqui](COMECE_AQUI.md): estado vigente. As atualizações mais recentes prevalecem sobre o histórico.
+- [Roadmap](ROADMAP_MVP.md): entregas, pendências e critérios de validação.
+- [Consistência de vendas](docs/CONSISTENCIA_VENDAS.md): observações da origem, monitoramento dos cancelamentos e limites da reconciliação.
+- [Implantação e recuperação](deploy/README.md): operação atual na HostGator e procedimentos de publicação/retorno.
+- [API do painel](apis/painel.md) e [banco/sincronização](database/README.md).
+- [Guia para integradores](docs/integracoes/index.html) e [contrato externo](apis/integracoes.openapi.json).
+- [Planejamento da expansão](docs/PLANEJAMENTO_SAAS.md): banco por empresa, isolamento e entrada assistida; não representa SaaS comercial já homologado.
 
 ## Desenvolvimento
 
-Use Node.js 22 ou superior e Docker Compose. Copie `.env.exemple` para `.env` e preencha os parâmetros locais. Nunca versione credenciais ou backups.
+Use Node.js 22 ou superior e PostgreSQL isolado para os testes. O Compose fornece PostgreSQL 17. Copie `.env.exemple` para `.env` e preencha somente os parâmetros locais. Credenciais, backups e dados comerciais ficam fora do Git.
 
 ```sh
 npm ci
@@ -23,6 +28,6 @@ npm test
 npm run test:integration
 ```
 
-A sincronização exige credenciais do ERP e ativação explícita. O piloto está limitado a ITUPEVA até confirmar o agrupamento das demais filiais. Não habilitar simultaneamente workers locais e remotos com bancos independentes.
+Mantenha `SYNC_ENABLED=false` localmente enquanto o coletor remoto estiver ativo. Iniciar o banco/API não exige habilitar a sincronização com o ERP. Testes de integração devem usar bancos descartáveis, nunca a conexão de produção.
 
-Os indicadores ainda dependem de homologação com o ERP. O cenário de dez clientes é planejamento futuro, não funcionalidade comercial já entregue.
+A configuração vigente do piloto autoriza 15 filiais da mesma empresa. Novas empresas exigem configuração, credenciais e banco próprios, com isolamento e capacidade verificados antes da ativação. A conciliação financeira integral e as definições de bruto/líquido/devoluções continuam pendentes; recursos publicados não equivalem à homologação de todos os períodos.

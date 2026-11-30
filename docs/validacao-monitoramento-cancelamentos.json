@@ -1,0 +1,102 @@
+{
+  "data": "2026-11-30",
+  "escopo": "Observação prospectiva e conferência de cancelamentos, sem reversão automática.",
+  "migrationTenantAditiva": "022_observacoes_cancelamento.sql",
+  "unitariosAprovados": 128,
+  "integracoesPostgresqlIsoladoAprovadas": 21,
+  "testesIncluem": [
+    "mudança verdadeiro/falso sem reativar a venda",
+    "repetição idêntica sem crescimento",
+    "rollback de venda e observação",
+    "isolamento de tenant, filial e tipo",
+    "evento remoto/local com precedência",
+    "ausência e dados comerciais alterados",
+    "falha ou retorno incompleto sem presumir ausência de evento",
+    "cobertura de todos os meses desde a operação",
+    "serialização de conferências concorrentes",
+    "preservação de operações, itens e checkpoints"
+  ],
+  "publicacao": {
+    "publicadoEm": "2026-11-30T19:13:44.502269+00:00",
+    "imagem": "aeropostale-varejo-sync-worker:consistencia-20261130",
+    "servicosAtualizados": [
+      "sync-worker"
+    ],
+    "migrationTenantAditiva": "022_observacoes_cancelamento.sql",
+    "backupConferido": "backup-20261130T191250Z-hGgB0M",
+    "observacoesInicialmenteVazias": true,
+    "outrosContainersPreservados": 28,
+    "apiENotificacoesSemReinicio": true,
+    "envsNginxEDemaisFontesPreservados": true,
+    "workerLocalAtivado": false,
+    "novoColetorConcorrente": false,
+    "correcaoAutomatica": false,
+    "diretorioOperacional": "artifacts/consistencia-20261130T191248Z"
+  },
+  "execucaoVerificada": {
+    "observacoes": {
+      "quantidade": 913,
+      "ultima": "2026-11-30T19:21:49.896Z"
+    },
+    "conferencias": [
+      {
+        "situacao": "confirmado_cabecalho",
+        "quantidade": 8,
+        "ultima": "2026-11-30T19:18:41.680Z"
+      },
+      {
+        "situacao": "divergente",
+        "quantidade": 1,
+        "ultima": "2026-11-30T19:19:13.844Z"
+      }
+    ],
+    "recursos": {
+      "recursos": 30,
+      "falhas": 0,
+      "menor_sucesso": "2026-11-30T19:18:09.014Z"
+    },
+    "coletorIniciou": true,
+    "conferenciasRegistradasNoLog": 9,
+    "errosMonitorNoLog": 0,
+    "falhasSyncNoLog": 0,
+    "containerExecutando": true
+  },
+  "regraDePermanenciaAlterada": false,
+  "reativacaoAutomaticaImplementada": false,
+  "limites": [
+    "Uma operação elegível por rodada; rechecagem após 24 horas, falhas após uma hora.",
+    "Somente janela móvel de 90 dias até hoje, inclusive; sem promessa de cobertura diária integral.",
+    "Os 138 casos corrigidos são um lote fechado; a nova divergência detectada foi revalidada e corrigida separadamente, com auditoria própria.",
+    "Sem tela própria, alertas aos usuários ou comparação integral dos totais com o ERP.",
+    "Não reconstrói a resposta original das importações anteriores à implantação."
+  ],
+  "execucaoPosteriorAoAjusteComplementar": {
+    "observacoes": {
+      "quantidade": 921,
+      "ultima": "2026-11-30T20:06:29.992Z"
+    },
+    "conferencias": [
+      {
+        "situacao": "confirmado_cabecalho",
+        "quantidade": 8,
+        "ultima": "2026-11-30T19:18:41.680Z"
+      },
+      {
+        "situacao": "sem_divergencia",
+        "quantidade": 1,
+        "ultima": "2026-11-30T20:05:45.628Z"
+      }
+    ],
+    "recursos": {
+      "recursos": 30,
+      "falhas": 0,
+      "menor_sucesso": "2026-11-30T20:06:22.272Z"
+    },
+    "coletorIniciou": false,
+    "conferenciasRegistradasNoLog": 0,
+    "errosMonitorNoLog": 0,
+    "falhasSyncNoLog": 0,
+    "containerExecutando": true
+  },
+  "versaoPostgresTestesIsolados": 16
+}

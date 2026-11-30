@@ -1,5 +1,14 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Consistência: lote corrigido e monitoramento publicado — 30/11/2026
+
+- [x] Corrigidas as 138 marcas divergentes identificadas no trimestre, em 12 filiais, após backup conferido e nova prova nas duas rotas do ERP/preflight antes de cada transação. Gravadas 138 auditorias individuais com responsável, motivo e antes/depois. Apenas cancelada/timestamp alterados; notas ausentes, demais campos e itens preservados. [Evidência](docs/validacao-ajuste-cancelamentos-3meses.json).
+- [x] Indicadores HTTPS das 15 filiais confirmaram os acréscimos exatos de vendas/peças/valores. Releitura após publicação: 138 operações/projeções ativas e 220 cancelamentos confirmados preservados. Dados e relatórios comerciais somente em artifacts ignorados.
+- [x] Observações prospectivas da marca recebida versus estado efetivo e conferência periódica no coletor existente, uma operação por rodada, janela móvel de 90 dias. Sem reativação automática ou avanço de checkpoint pelo monitor. 128 unitários e 21 integrações PostgreSQL isoladas aprovados. [Processo e limites](docs/CONSISTENCIA_VENDAS.md), [evidência](docs/validacao-monitoramento-cancelamentos.json).
+- [x] Publicado somente sync-worker, imagem consistencia-20261130, com backup e migration tenant aditiva 022. API/notificações e outros 28 containers, envs/Nginx/demais fontes preservados; nenhum coletor concorrente/local. Primeira leitura: 913 observações, nove conferências (oito cabeçalhos confirmados e uma nova divergência), 30 recursos sem falhas.
+- [x] A nova ocorrência detectada pelo monitor foi revalidada e corrigida separadamente, com backup e auditoria própria: 139 correções nesta etapa, além das seis anteriores preservadas. Pendência encerrada e projeção ativa. [Evidência complementar](docs/validacao-ajuste-nova-ocorrencia.json).
+- [ ] R42: confirmar semântica do ERP, política de reversão, alertas/tela e conciliação diária completa de totais. A correção do lote e o diagnóstico não concluem R11, bruto/líquido/devoluções ou expansão SaaS.
+
 ## Cancelamentos de setembro a novembro — conferência em 30/11/2026
 
 - [x] Inventariadas 15 filiais com corte em 30/11 às 13h33 de São Paulo. Nas 12 com exclusões locais, 358 marcas cruzadas com vendas e eventos atuais do ERP; rota de cancelamentos conferida em todos os 91 dias. Envelopes/contagens/paginação validados, sem consulta pendente, ausência ou conflito. [Evidência agregada](docs/validacao-cancelamentos-3meses.json).

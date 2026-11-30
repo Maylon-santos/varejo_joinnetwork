@@ -1,0 +1,6 @@
+ARG WORKER_BASE=aeropostale-varejo-sync-worker:cores-imagens-20261128
+FROM ${WORKER_BASE}
+WORKDIR /app
+COPY --chown=node:node backend/src/repositorio-postgres.mjs backend/src/observacoes-cancelamento.mjs backend/src/conferir-cancelamentos.mjs ./backend/src/
+COPY --chown=node:node scripts/sync-worker.mjs scripts/resumo-cancelamentos.mjs ./scripts/
+COPY --chown=node:node database/migrations/tenant/ ./database/migrations/tenant/

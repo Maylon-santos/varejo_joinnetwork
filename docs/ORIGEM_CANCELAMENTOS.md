@@ -2,6 +2,12 @@
 
 Conferência em 30/11/2026 das seis vendas de 29/11 identificadas em cinco filiais. A investigação inicial foi somente leitura. Posteriormente, o titular autorizou o ajuste individual das seis operações, concluído e verificado conforme a seção abaixo.
 
+## Ajuste do lote trimestral e observação prospectiva
+
+Após autorização para prosseguir com os ajustes de consistência, as 138 divergências do relatório trimestral foram revalidadas no ERP e corrigidas em transações por filial, com backup, preflight e 138 auditorias individuais. Apenas cancelada/timestamp mudaram; os demais campos/itens permaneceram iguais. Treze notas ausentes no banco não foram preenchidas. O consolidado HTTPS confirmou o efeito exato e a releitura preservou os outros 220 cancelamentos. [Evidência](validacao-ajuste-cancelamentos-3meses.json).
+
+Foi publicado acompanhamento prospectivo da marca recebida versus estado efetivo e conferência periódica limitada aos últimos 90 dias, no coletor existente. O monitor encontrou uma nova divergência fora do lote fechado. Ela foi revalidada e corrigida separadamente com backup/auditoria, totalizando 139 correções nesta etapa. A pendência do monitor foi encerrada; não houve correção automática. [Evidência complementar](validacao-ajuste-nova-ocorrencia.json). A regra OR continua preservada até definir e homologar a política de reversão; não basta trocar o operador para resolver o problema com segurança. [Processo, limites e próximos passos](CONSISTENCIA_VENDAS.md), [evidência](validacao-monitoramento-cancelamentos.json).
+
 ## Ampliação da conferência: setembro a novembro
 
 Em 30/11 foi realizada uma auditoria somente de leitura das marcas locais de cancelamento nas 15 filiais, no intervalo de 01/09 a 30/11/2026, com corte no banco às 13h33 de São Paulo. As 12 filiais com exclusões tinham 358 operações S a verificar. As consultas atuais de vendas e cancelamentos tiveram envelopes, contagens e paginação validados; os eventos cobriram todos os 91 dias. Não houve caso pendente, venda ausente ou retorno conflitante.

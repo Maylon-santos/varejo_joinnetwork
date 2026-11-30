@@ -1,5 +1,13 @@
 # Operação do piloto publicado
 
+## Consistência de estados — 30/11/2026
+
+Publicado somente `sync-worker`, imagem `aeropostale-varejo-sync-worker:consistencia-20261130`, às 16h13 de São Paulo. Overlay `deploy/Dockerfile.worker-consistencia` parte da imagem anterior `cores-imagens-20261128` e preserva as demais dependências/fontes. Acrescenta observação da origem e uma conferência por rodada, sem alterar o OR de cancelamento nem reativar vendas automaticamente. [Processo e limites](../docs/CONSISTENCIA_VENDAS.md).
+
+Coletor anterior parado graciosamente antes do backup `backup-20261130T191250Z-hGgB0M`, com COMPLETE/checksums conferidos. Migration tenant aditiva `022_observacoes_cancelamento.sql`: novas tabelas inicialmente vazias, sem alteração comercial. API/notificações e outros 28 containers, Nginx/envs/demais fontes preservados. Primeira execução verificada com observações/conferências e os 30 recursos de vendas/cancelamentos sem falhas. [Evidência](../docs/validacao-monitoramento-cancelamentos.json).
+
+Fontes e override anteriores guardados em `artifacts/consistencia-20261130T191248Z` no servidor. Para retorno, restaurar as fontes/override anteriores e recriar somente `sync-worker` com a imagem `cores-imagens-20261128` pelo wrapper existente. Preservar migration e evidências já gravadas; não restaurar bancos nem desfazer as 138 correções autorizadas. Não reiniciar API/notificações ou ativar o coletor local.
+
 URL: https://aeropostale.joinnetwork.com.br
 Servidor atual: alias SSH `Hostgator`, `143.95.219.212:22022`. Diretório: `/opt/aeropostale-varejo`.
 
