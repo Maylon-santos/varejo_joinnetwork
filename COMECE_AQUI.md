@@ -1,4 +1,10 @@
-# Comece aqui — estado atual em 28/11/2026
+# Comece aqui — estado atual em 30/11/2026
+
+## Vendas BAW-001 de 29/11 — conferência em 30/11/2026
+
+- [x] Planilha, API atual do Millennium e banco cruzados por 71 notas únicas: datas, peças e valores individuais coincidem. Nenhuma operação ausente. Duas vendas estão marcadas como canceladas no banco, embora a API atual retorne ambas não canceladas. Sem eventos correspondentes na tabela local ou na rota de cancelamentos consultada de 29 a 30/11. [Evidência agregada](docs/validacao-conferencia-baw-20261129.json); detalhes comerciais somente em artifacts ignorados.
+- [x] Indicadores autenticados por HTTPS conferidos: 69 vendas ativas. A contagem informada de 61 não foi reproduzida. As duas exclusões explicam integralmente a diferença monetária informada. Código publicado preserva a marca de cancelamento anterior mesmo quando a consulta atual retorna falso.
+- [ ] A origem da marcação inicial e a regra para eventual reversão ainda precisam ser apuradas. Nenhuma venda, cancelamento, checkpoint ou regra alterada nesta conferência; não houve publicação. A verificação deste dia não conclui a homologação financeira geral da R11.
 
 ## Datas de entrada e dias sem venda — verificação em 28/11/2026
 

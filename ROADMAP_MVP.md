@@ -1,5 +1,11 @@
 # Roadmap — Aeropostale Varejo
 
+## Vendas BAW-001 de 29/11 — conferência em 30/11/2026
+
+- [x] Conferidas 71 notas únicas entre a planilha, a API atual do Millennium e o banco: datas, peças e valores coincidem, sem vendas ausentes. Duas operações excluídas pelo status local de cancelamento explicam a diferença monetária. A API atual retorna ambas não canceladas; nenhuma corresponde a evento local ou à consulta de cancelamentos de 29 a 30/11. [Evidência agregada](docs/validacao-conferencia-baw-20261129.json); notas, operações e valores permanecem privados nos artifacts.
+- [x] Consulta autenticada por HTTPS confirmou 69 vendas ativas. A contagem de 61 informada não foi reproduzida. Regra publicada conserva cancelamento anterior; apenas conferência, sem reprocessamento, alteração comercial ou publicação.
+- [ ] Apurar origem da marcação e eventual reversão explícita, antes de corrigir o estado. Esta conferência de um dia não conclui a R11 nem homologa outras filiais/períodos.
+
 ## Datas de entrada e dias sem venda — verificação em 28/11/2026
 
 - [x] Banco e código conferidos: estoque grava atualização ERP/consulta e histórico de observação, mas não primeira/última entrada. Três consultas por filial/SKU à `CONSULTAESTOQUES` retornaram `primeira_entrada` válida; última venda histórica localizada nos três casos. Consulta completa da rota padrão expirou em 45 s, sem alteração de estado. [Análise](docs/IDADE_ESTOQUE.md), [evidência](docs/validacao-datas-estoque.json).
@@ -288,7 +294,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 <!-- KANBAN:INICIO -->
 ## Kanban — progresso das tarefas
 
-28 de 41 tarefas deste quadro concluídas. Atualização: 2026-11-28. A contagem não representa prazo ou esforço.
+28 de 41 tarefas deste quadro concluídas. Atualização: 2026-11-30. A contagem não representa prazo ou esforço.
 
 | A fazer | Em andamento | Em validação | Concluído |
 | --- | --- | --- | --- |
@@ -323,7 +329,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 
 ### Pendências e dependências
 
-- [ ] **R11 — Conferir totais das novas filiais:** Maylon informou em 14/09 que os dias consultados estão batendo. Aceite parcial, sem período detalhado: falta conferir os totais do mês e do ano. Aguardar inclusão dos outros indicadores antes da conferência geral, conforme solicitado.
+- [ ] **R11 — Conferir totais das novas filiais:** Maylon informou em 14/09 que os dias consultados estão batendo. Aceite parcial, sem período detalhado: falta conferir os totais do mês e do ano. Em 30/11, BAW-001 de 29/11 teve 71 notas cruzadas sem ausência ou diferença de valor/peças. Duas marcas locais de cancelamento divergem da API atual e explicam a diferença monetária; HTTPS retorna 69 vendas. Origem/reversão pendentes, nenhuma correção comercial executada. Evidência: docs/validacao-conferencia-baw-20261129.json. A conferência deste dia não conclui a homologação geral.
 - [ ] **R16 — Fila de atendimento:** R16.1 e relatórios/movimento intenso da R16.2 publicados em 15/09. Relatórios por filial/período (até 31 dias), vendedor/dia, tempos, motivos e histórico. Gestão liga/desliga ordem flexível com motivo, mantendo um atendimento aberto por vendedor. Permissão específica de relatórios; Vendas somente próprios dados. 52 testes unitários, 45 de integração, desktop/celular e leitura pública das 14 filiais aprovados. Manual v1.1 entregue; treinamento da equipe ainda deve ser realizado. Pendentes: definição de correções gerenciais do histórico e R16.3 associação/confirmação de venda no ERP. Nenhum atendimento real alterado pelos testes.
 - [ ] **R17 — Notificações internas e alertas:** Piloto de resumo diário (R38) homologado pelo titular em 24/11: recebimento das 11 lojas, valores e abertura corretos no iPhone. Mais três contas existentes liberadas expressamente, respeitando filiais/permissões; instalação/consentimento/testes nos novos aparelhos pendentes. Alertas de metas, conferência e Lista da Vez posteriores; R30/webhooks preservados. docs/validacao-expansao-notificacoes.json.
 - [ ] **R18 — Campanhas e mensagens:** Preferências de contato, fila, deduplicação e histórico de envios; depende de cadastro unificado.
