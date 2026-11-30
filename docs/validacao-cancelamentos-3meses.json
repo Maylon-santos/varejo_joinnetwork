@@ -1,0 +1,67 @@
+{
+  "dataConferencia": "2026-11-30",
+  "intervalo": [
+    "2026-09-01",
+    "2026-11-30"
+  ],
+  "corteBanco": "2026-11-30T16:33:20.769Z",
+  "somenteLeitura": true,
+  "escopo": "Marcas de cancelamento nas vendas S já importadas das 15 filiais configuradas; novembro e o dia corrente são parciais.",
+  "filiaisInventariadas": 15,
+  "filiaisComMarcasConferidasNoErp": 12,
+  "filiaisSemMarcasNoCorte": 3,
+  "marcasLocaisAuditadas": 358,
+  "divergentesSemEventoLocalOuErp": 138,
+  "filiaisComDivergencias": 12,
+  "confirmadosPorEventoErp": 212,
+  "confirmadosPorCabecalhoAtualErp": 8,
+  "pendentesAusentesOuConflitantes": 0,
+  "datasPecasEValoresCoincidentes": 358,
+  "notasLocaisPresentesCoincidentes": 322,
+  "notasLocaisAusentes": 36,
+  "porMes": [
+    {
+      "mes": "2026-09",
+      "marcasAuditadas": 132,
+      "divergencias": 31
+    },
+    {
+      "mes": "2026-10",
+      "marcasAuditadas": 90,
+      "divergencias": 44
+    },
+    {
+      "mes": "2026-11",
+      "marcasAuditadas": 136,
+      "divergencias": 63
+    }
+  ],
+  "rotas": [
+    "LISTAVENDAS",
+    "LISTAVENDASCANCELADAS"
+  ],
+  "cancelamentosConsultadosEmTodoIntervalo": true,
+  "diasCobertosNaRotaCancelamentos": 91,
+  "envelopesContagensEPaginacaoValidados": true,
+  "janelasFinaisSemFalha": true,
+  "identidadeCompostaPreservada": true,
+  "estabilidadeFinal": {
+    "marcasDoCorteSemMudanca": 358,
+    "seisVendasJaAjustadasContinuamAtivas": 6,
+    "verificadoEm": "2026-11-30T16:42:46.642Z",
+    "novasMarcasDepoisDoCorteNaoIncluidas": 1
+  },
+  "vendasAjustadasNestaEtapa": 0,
+  "regraAutomaticaAlterada": false,
+  "checkpointsAlteradosPelaConferencia": false,
+  "novoColetorFinanceiroExecutado": false,
+  "workerLocalAtivado": false,
+  "publicacaoExecutada": false,
+  "limites": [
+    "Não é comparação financeira integral de todas as vendas com o ERP.",
+    "As respostas originais que deram origem às marcas antigas não estão disponíveis; motivo inicial continua sem comprovação.",
+    "A leitura atual não autoriza reversão automática e não substitui nova revalidação antes de qualquer ajuste.",
+    "Cancelamentos continuam chegando no dia em andamento; resultados correspondem ao corte indicado."
+  ],
+  "detalhesComerciais": "Relatórios por operação e valores somente em artifacts/check-cancelamentos-3meses-20261130, ignorados pelo Git."
+}

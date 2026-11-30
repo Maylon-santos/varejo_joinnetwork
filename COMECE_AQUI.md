@@ -1,5 +1,12 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Cancelamentos de setembro a novembro — conferência em 30/11/2026
+
+- [x] Inventariadas 15 filiais com corte em 30/11 às 13h33 de São Paulo. Nas 12 com exclusões locais, 358 marcas cruzadas com vendas e eventos atuais do ERP; rota de cancelamentos conferida em todos os 91 dias. Envelopes/contagens/paginação validados, sem consulta pendente, ausência ou conflito. [Evidência agregada](docs/validacao-cancelamentos-3meses.json).
+- [x] Identificadas 138 marcas locais divergentes em 12 filiais, sem evento local ou do ERP: 31 em setembro, 44 em outubro e 63 em novembro. Outros 220 cancelamentos confirmados (212 por evento e oito pelo cabeçalho atual). Datas, peças e valores coincidem nos 358 casos; 322 notas presentes coincidem, outras 36 ausentes no banco. Detalhes e valores somente em artifacts ignorados.
+- [x] Releitura final preserva os 358 estados do corte; seis vendas já corrigidas continuam ativas. Uma nova marca chegou depois do corte e fica fora deste relatório. Nesta etapa não houve correção, alteração de regra/checkpoint, novo coletor ou publicação.
+- [ ] Revalidar e tratar as 138 divergências antes de eventual ajuste auditado; origem inicial e regra automática continuam pendentes. Novembro/dia corrente parciais. Auditoria das marcas não equivale à comparação financeira integral de todas as vendas nem conclui R11.
+
 ## Seis vendas ajustadas por autorização — 30/11/2026
 
 - [x] Revalidação imediata de vendas/cancelamentos no ERP, backup com COMPLETE/checksums conferidos e preflight. Transação alterou somente a marca local de cancelamento e seu timestamp nas seis operações identificadas em cinco filiais; seis auditorias individuais concluídas com responsável/motivo/antes/depois/prova ERP. [Evidência](docs/validacao-ajuste-cancelamentos.json), [procedimento e limites](docs/ORIGEM_CANCELAMENTOS.md).

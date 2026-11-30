@@ -2,6 +2,16 @@
 
 Conferência em 30/11/2026 das seis vendas de 29/11 identificadas em cinco filiais. A investigação inicial foi somente leitura. Posteriormente, o titular autorizou o ajuste individual das seis operações, concluído e verificado conforme a seção abaixo.
 
+## Ampliação da conferência: setembro a novembro
+
+Em 30/11 foi realizada uma auditoria somente de leitura das marcas locais de cancelamento nas 15 filiais, no intervalo de 01/09 a 30/11/2026, com corte no banco às 13h33 de São Paulo. As 12 filiais com exclusões tinham 358 operações S a verificar. As consultas atuais de vendas e cancelamentos tiveram envelopes, contagens e paginação validados; os eventos cobriram todos os 91 dias. Não houve caso pendente, venda ausente ou retorno conflitante.
+
+Foram identificadas 138 marcas divergentes em 12 filiais: o retorno atual não cancela a venda, sem evento local nem na rota consultada do ERP, e data, quantidade e valor coincidem. São 31 em setembro, 44 em outubro e 63 em novembro. Outras 220 exclusões foram confirmadas, sendo 212 por evento e oito pelo cabeçalho atual. Nos 358 casos, os dados de data/peças/valor coincidem; 322 notas locais presentes coincidem e 36 não estão gravadas no banco.
+
+A releitura final confirmou estabilidade das 358 operações do corte e que as seis vendas antes ajustadas continuam ativas. Uma marca nova chegou após o corte e não integra os resultados. As 138 divergências não foram corrigidas nesta etapa. Antes de eventual reversão, repetir a prova atual e aplicar o procedimento auditado autorizado. A causa inicial permanece sem comprovação; a regra de permanência abaixo continua inalterada.
+
+Novembro e o dia corrente estão em andamento. Esta conferência cobre as exclusões locais, sem afirmar que todas as vendas e totais financeiros dos três meses foram homologados. [Evidência agregada](validacao-cancelamentos-3meses.json); operações e valores somente nos artifacts privados.
+
 ## Ajuste individual concluído em 30/11/2026
 
 As seis operações foram revalidadas nas rotas de vendas e cancelamentos do Millennium imediatamente antes da correção: vendas não canceladas e sem evento correspondente no intervalo de 29 a 30/11. Backup `backup-20261130T133132Z-LAwEyF` com COMPLETE e checksums dos dois bancos conferidos.
