@@ -12,6 +12,7 @@ import {consultarVendas} from '../backend/src/vendas.mjs';
 import {consultarCancelamentos,validarDia} from '../backend/src/sincronizar-cancelamentos.mjs';
 import {sincronizarRecurso,atrasoAposFalhas} from '../backend/src/ciclo-sync.mjs';
 import {conferirCancelamento} from '../backend/src/conferir-cancelamentos.mjs';
+import {conciliarDia} from '../backend/src/conciliacao-diaria.mjs';
 let pool,lock,encerrar=false;
 process.on('SIGTERM',()=>{encerrar=true;});process.on('SIGINT',()=>{encerrar=true;});
 const once=process.argv.includes('--once');
@@ -67,9 +68,13 @@ try{
   }
   if(!once&&!encerrar){
    try{
-    const r=await conferirCancelamento({pool,tenant,filiais,consultarVendas:consultas.vendas,consultarCancelamentos:consultas.cancelamentos,parar:()=>encerrar});
+    const r=await conferirCancelamento({pool,tenant,filiais,consultarVendas:consultas.vendas,consultarCancelamentos:consultas.cancelamentos,parar:()=>encerrar,reversaoAutomatica:process.env.CANCELAMENTOS_REVERSAO_AUTOMATICA==='true'});
     if(!r.vazio&&!r.ocupado&&!r.interrompido)console.log(JSON.stringify({evento:'cancelamento_conferido',...r}));
    }catch(e){console.error(JSON.stringify({evento:'conferencia_cancelamento_falhou',codigo:erroSeguro(e)}));}
+   if(!encerrar)try{
+    const r=await conciliarDia({pool,tenant,filiais,consultarVendas:consultas.vendas,consultarCancelamentos:consultas.cancelamentos,parar:()=>encerrar});
+    if(!r.vazio&&!r.ocupado&&!r.interrompido)console.log(JSON.stringify({evento:'conciliacao_diaria',...r}));
+   }catch(e){console.error(JSON.stringify({evento:'conciliacao_diaria_falhou',codigo:erroSeguro(e)}));}
    const pendentes=(await pool.query('SELECT f::text AS filial FROM unnest($1::bigint[]) f LEFT JOIN sync_estoques s ON s.filial=f WHERE s.proxima_tentativa IS NULL OR s.proxima_tentativa<=now() ORDER BY s.ultimo_sucesso NULLS FIRST,f LIMIT 2',[filiais])).rows;
    for(const {filial} of pendentes){if(encerrar)break;try{const r=await sincronizarEstoque({pool,tenant,filial,intervalo,consultar:p=>consultarEstoque({...base,...p})});console.log(JSON.stringify({evento:'estoque_sincronizado',...r}));}catch(e){console.error(JSON.stringify({evento:'estoque_falhou',filial,codigo:erroSeguro(e)}));}}
    if(!encerrar){const r=await enriquecerProdutos({pool,tenant,consultar:p=>consultarProduto({...base,...p}),limite:5,parar:()=>encerrar});if(r.enriquecidos||r.falhas)console.log(JSON.stringify({evento:'cadastro_produtos_atualizado',...r}));}

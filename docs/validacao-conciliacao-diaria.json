@@ -1,0 +1,127 @@
+{
+  "dataImplementacao": "2026-11-30",
+  "escopo": "Conciliação das operações S por filial/dia nos sete dias encerrados anteriores; política de reversão opcional por duas provas.",
+  "unitariosAprovados": 137,
+  "integracoesPostgresqlIsoladoAprovadas": 36,
+  "postgresTesteIsolado": 16,
+  "conferenciaReal": {
+    "dia": "2026-11-29",
+    "somenteLeitura": true,
+    "filiais": 15,
+    "conferidas": 15,
+    "divergentes": 0,
+    "falhas": 0,
+    "cabecalhosItensPecasValoresNotasPresentesECancelamentosConferidos": true,
+    "concluidaEm": "2026-12-01T00:48:07.470Z"
+  },
+  "simulacaoPoliticaComDadosReais": {
+    "amostras": 3,
+    "marcaCanceladaSimuladaSomenteEmMemoria": true,
+    "reativacoesOuAuditoriasReaisGravadas": 0
+  },
+  "publicacao": {
+    "publicadoEm": "2026-12-01T00:51:16.753500+00:00",
+    "imagem": "aeropostale-varejo-sync-worker:conciliacao-20261130",
+    "servicosAtualizados": [
+      "sync-worker"
+    ],
+    "migrationTenantAditiva": "023_conciliacao_diaria.sql",
+    "backupConferido": "backup-20261201T005023Z-JszZel",
+    "auditoriasAutomaticasInicialmenteVazias": true,
+    "outrosContainersPreservados": 28,
+    "apiENotificacoesSemReinicio": true,
+    "envsNginxEDemaisFontesPreservados": true,
+    "workerLocalAtivado": false,
+    "novoColetorConcorrente": false,
+    "correcaoAutomatica": true,
+    "diretorioOperacional": "artifacts/conciliacao-20261201T005016Z"
+  },
+  "execucaoPosterior": {
+    "estados": [
+      {
+        "situacao": "confirmado_cabecalho",
+        "quantidade": 8,
+        "ultima_conferencia": "2026-11-30T19:18:41.680Z"
+      },
+      {
+        "situacao": "divergente",
+        "quantidade": 1,
+        "ultima_conferencia": "2026-12-01T00:59:30.410Z"
+      },
+      {
+        "situacao": "sem_divergencia",
+        "quantidade": 1,
+        "ultima_conferencia": "2026-11-30T20:05:45.628Z"
+      }
+    ],
+    "observacoes": {
+      "quantidade": 1013,
+      "ultima_observacao": "2026-12-01T01:02:07.794Z"
+    },
+    "diarias": [
+      {
+        "dia": "2026-11-29",
+        "situacao": "conferido",
+        "filiais": 15,
+        "ultima_conferencia": "2026-12-01T01:00:13.296Z"
+      },
+      {
+        "dia": "2026-11-28",
+        "situacao": "conferido",
+        "filiais": 15,
+        "ultima_conferencia": "2026-12-01T01:09:36.384Z"
+      },
+      {
+        "dia": "2026-11-27",
+        "situacao": "conferido",
+        "filiais": 1,
+        "ultima_conferencia": "2026-12-01T01:10:08.193Z"
+      }
+    ],
+    "reversoes": {
+      "quantidade": 0,
+      "ultima": null
+    },
+    "correcaoAutomatica": true,
+    "sincronizacao": {
+      "recursos": 30,
+      "falhas": 0,
+      "menor_sucesso": "2026-12-01T01:04:34.795Z"
+    },
+    "imagem": "aeropostale-varejo-sync-worker:conciliacao-20261130",
+    "executando": true,
+    "reinicios": 0,
+    "errosRecentesConciliacao": 0,
+    "errosRecentesConferencia": 0
+  },
+  "protecoesVerificadas": [
+    "tenant/filial/tipo e ausência de duplicatas",
+    "retorno incompleto não é zero vendas",
+    "checkpoint/status/recência obrigatórios para conciliar",
+    "comparação individual mesmo quando diferenças se compensam nos totais",
+    "centavos exatos além da precisão de Number",
+    "meses completos de cancelamentos desde a operação",
+    "dia atual, nota ausente, itens diferentes e frete/cortesia não conciliados bloqueiam reversão",
+    "duas provas com intervalo de dez minutos, validade de duas horas e mesma impressão comercial",
+    "observação verdadeira intermediária invalida confirmação",
+    "reprocessamento manual ou erro confirmado impedem intervenção automática",
+    "evento posterior à reversão volta a cancelar pelo fluxo normal",
+    "falha de auditoria reverte também a mudança da marca"
+  ],
+  "limites": [
+    "Conferência de 29/11 nas 15 filiais não homologa todos os dias, meses ou anos.",
+    "Rotina diária cobre sete dias encerrados; conferência de cancelamentos cobre 90 dias.",
+    "Causa inicial da marca verdadeira retornada pelo ERP não comprovada.",
+    "A primeira reversão automática real ainda não ocorreu na verificação; positivos exercitados em testes isolados.",
+    "Tela própria, alertas e definições de bruto/líquido/devoluções continuam separados."
+  ],
+  "detalhesComerciais": "Relatório e dados individuais somente em artifacts/conciliacao-diaria-20261130, fora do Git.",
+  "pendenciaNaVerificacao": {
+    "quantidade": 1,
+    "situacao": "divergente",
+    "dia": "2026-11-30",
+    "decisao": "bloqueada",
+    "motivo": "dia_em_andamento",
+    "alteracaoFinanceiraForcada": false
+  }
+}

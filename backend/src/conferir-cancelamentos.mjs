@@ -2,6 +2,8 @@ import {validarDia} from './sincronizar-cancelamentos.mjs';
 import {diaMillennium} from './vendas.mjs';
 import {erroSeguro} from './postgres.mjs';
 import {registrarEstadoRecebido} from './observacoes-cancelamento.mjs';
+import {reconciliarMarca} from './reverter-cancelamento.mjs';
+import {eventosDoPeriodo} from './conciliacao-diaria.mjs';
 
 export function avaliarCancelamento(atual,vendas,eventos,{filial,inicio,fim}){
  validarDia(inicio);validarDia(fim);
@@ -24,9 +26,8 @@ export function avaliarCancelamento(atual,vendas,eventos,{filial,inicio,fim}){
  return {situacao,venda,prova:{cancelada_local:atual.cancelada,cancelada_erp:venda?.cancelada??null,evento_local:atual.evento,evento_erp:evento,dados_coincidem:dadosCoincidem,inicio_cancelamentos:inicio,fim_cancelamentos:fim}};
 }
 
-// Uma operação por rodada do coletor existente. Não importa vendas, não avança
-// cursores e não reativa operações: diagnóstico separado de autorização de ajuste.
-export async function conferirCancelamento({pool,tenant,filiais,consultarVendas,consultarCancelamentos,hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}),parar=()=>false}){
+// Uma operação por rodada, com reversão opcional limitada à política de duas provas.
+export async function conferirCancelamento({pool,tenant,filiais,consultarVendas,consultarCancelamentos,hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}),parar=()=>false,reversaoAutomatica=false,agora=Date.now()}){
  validarDia(hoje);
  const db=await pool.connect();let lock=false,job;
  try{
@@ -39,13 +40,19 @@ export async function conferirCancelamento({pool,tenant,filiais,consultarVendas,
     AND o.data_operacao>=($2::date-90)
     AND ((o.cancelada AND NOT EXISTS(SELECT 1 FROM cancelamentos e WHERE e.filial=o.filial AND e.tipo_operacao=o.tipo_operacao AND e.cod_operacao=o.cod_operacao))
       OR c.situacao IN ('divergente','dados_alterados','ausente','falha'))
-    AND (c.proxima_tentativa IS NULL OR c.proxima_tentativa<=clock_timestamp())
+    AND (c.proxima_tentativa IS NULL OR c.proxima_tentativa<=clock_timestamp()
+      OR (c.situacao IN ('divergente','dados_alterados','ausente','falha') AND (NOT o.cancelada OR EXISTS(SELECT 1 FROM cancelamentos e WHERE e.filial=o.filial AND e.tipo_operacao=o.tipo_operacao AND e.cod_operacao=o.cod_operacao))))
    ORDER BY c.conferido_em NULLS FIRST,o.data_operacao,o.filial,o.cod_operacao LIMIT 1`,[filiais,hoje])).rows[0];
   if(!job||parar())return {vazio:!job,interrompido:!!job};
   await db.query('BEGIN');await db.query("SET LOCAL lock_timeout='5s'");await db.query("SET LOCAL statement_timeout='40s'");
   await db.query("SELECT pg_advisory_xact_lock(hashtextextended(current_schema() || ':' || $1,0))",[job.filial]);
   const atual=(await db.query(`SELECT o.filial::text,o.tipo_operacao,o.cod_operacao::text,o.data_operacao::text,o.cancelada,o.quantidade,o.valor_final_centavos::text,
     o.complementos->'nota_fiscal'->>'numero_nota' AS nota,
+    o.erro_erp_confirmado_por IS NOT NULL AS erro_confirmado,
+    EXISTS(SELECT 1 FROM reprocessamentos_venda r WHERE r.filial=o.filial AND r.tipo_operacao=o.tipo_operacao AND r.cod_operacao=o.cod_operacao AND r.estado IN ('pendente','processando')) AS reprocessando,
+    md5((to_jsonb(o)-'cancelada'-'atualizado_em')::text) AS demais_campos_hash,
+    (SELECT md5(COALESCE(jsonb_agg(to_jsonb(i) ORDER BY i.ordem),'[]'::jsonb)::text) FROM operacao_itens i WHERE i.filial=o.filial AND i.tipo_operacao=o.tipo_operacao AND i.cod_operacao=o.cod_operacao) AS itens_hash,
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('sku',i.sku,'cod_produto',i.cod_produto,'quantidade',i.quantidade,'preco_centavos',i.preco_centavos::text) ORDER BY i.ordem) FROM operacao_itens i WHERE i.filial=o.filial AND i.tipo_operacao=o.tipo_operacao AND i.cod_operacao=o.cod_operacao),'[]'::jsonb) AS itens,
     EXISTS(SELECT 1 FROM cancelamentos e WHERE e.filial=o.filial AND e.tipo_operacao=o.tipo_operacao AND e.cod_operacao=o.cod_operacao) AS evento
     FROM operacoes o WHERE o.filial=$1 AND o.tipo_operacao='S' AND o.cod_operacao=$2 FOR UPDATE`,[job.filial,job.cod_operacao])).rows[0];
   if(!atual||atual.data_operacao!==job.data_operacao)throw Error('CONFERENCIA_DESATUALIZADA');
@@ -54,29 +61,23 @@ export async function conferirCancelamento({pool,tenant,filiais,consultarVendas,
    if(atual.evento||!atual.cancelada)resultado={situacao:atual.evento?'confirmado_evento':'sem_divergencia',prova:{evento_local:atual.evento,cancelada_local:atual.cancelada}};
    else{
     if(parar())throw Error('INTERRUPCAO_SOLICITADA');
-    const vendas=await consultarVendas({filial:job.filial,inicio:job.data_operacao,fim:job.data_operacao}),eventos=[];
-    // Eventos são filtrados pela data do cancelamento, cobrindo todo o intervalo
-    // desde a venda. Subdivisão mensal limita volume e tempo de cada resposta.
-    let inicio=job.data_operacao;
-    while(inicio<=hoje){
-     if(parar())throw Error('INTERRUPCAO_SOLICITADA');
-     const ultimo=new Date(Date.UTC(Number(inicio.slice(0,4)),Number(inicio.slice(5,7)),0)).toISOString().slice(0,10);
-     const fim=ultimo<hoje?ultimo:hoje;
-     eventos.push(...await consultarCancelamentos({filial:job.filial,inicio,fim}));
-     inicio=new Date(Date.parse(fim)+86400000).toISOString().slice(0,10);
-    }
+    const vendas=await consultarVendas({filial:job.filial,inicio:job.data_operacao,fim:job.data_operacao});
+    const eventos=await eventosDoPeriodo(consultarCancelamentos,{filial:job.filial,inicio:job.data_operacao,fim:hoje,parar});
     resultado=avaliarCancelamento(atual,vendas,eventos,{filial:job.filial,inicio:job.data_operacao,fim:hoje});
     if(resultado.venda)await registrarEstadoRecebido(db,resultado.venda,{origem:'conferencia'});
    }
   }catch(e){resultado={situacao:'falha',erro:erroSeguro(e),prova:{consulta_completa:false}};}
-  const horas=resultado.situacao==='falha'?1:24;
-  await db.query(`INSERT INTO conferencias_cancelamento(filial,tipo_operacao,cod_operacao,situacao,erro_codigo,prova,proxima_tentativa)
-   VALUES($1,'S',$2,$3,$4,$5::jsonb,clock_timestamp()+$6*interval '1 hour')
+  const reversao=resultado.situacao==='divergente'?await reconciliarMarca(db,{atual,venda:resultado.venda,eventoErp:resultado.prova.evento_erp,hoje,habilitada:reversaoAutomatica,agora}):{primeira:null,revertida:false,decisao:'nao_aplicavel'};
+  if(reversao.revertida)resultado.situacao='sem_divergencia';
+  resultado.prova={...resultado.prova,reversao:reversao.decisao,motivo_reversao:reversao.motivo??null,...(reversao.auditoria?{auditoria:reversao.auditoria}:{})};
+  const minutos=resultado.situacao==='falha'?60:reversao.decisao==='aguardar'?10:resultado.situacao==='divergente'||resultado.situacao==='dados_alterados'?30:24*60;
+  await db.query(`INSERT INTO conferencias_cancelamento(filial,tipo_operacao,cod_operacao,situacao,erro_codigo,prova,proxima_tentativa,primeira_prova)
+   VALUES($1,'S',$2,$3,$4,$5::jsonb,clock_timestamp()+$6*interval '1 minute',$7::jsonb)
    ON CONFLICT(filial,tipo_operacao,cod_operacao) DO UPDATE SET situacao=EXCLUDED.situacao,tentativas=conferencias_cancelamento.tentativas+1,
-    conferido_em=clock_timestamp(),proxima_tentativa=EXCLUDED.proxima_tentativa,erro_codigo=EXCLUDED.erro_codigo,prova=EXCLUDED.prova`,
-  [job.filial,job.cod_operacao,resultado.situacao,resultado.erro??null,JSON.stringify(resultado.prova),horas]);
+    conferido_em=clock_timestamp(),proxima_tentativa=EXCLUDED.proxima_tentativa,erro_codigo=EXCLUDED.erro_codigo,prova=EXCLUDED.prova,primeira_prova=EXCLUDED.primeira_prova`,
+  [job.filial,job.cod_operacao,resultado.situacao,resultado.erro??null,JSON.stringify(resultado.prova),minutos,JSON.stringify(reversao.primeira)]);
   await db.query('COMMIT');
-  return {filial:job.filial,situacao:resultado.situacao,...(resultado.erro?{codigo:resultado.erro}:{})};
+  return {filial:job.filial,situacao:resultado.situacao,revertida:reversao.revertida,...(resultado.erro?{codigo:resultado.erro}:{})};
  }catch(e){await db.query('ROLLBACK').catch(()=>{});throw e;}
- finally{if(lock)await db.query("SELECT pg_advisory_unlock(hashtextextended(current_schema() || ':conferir_cancelamentos:' || $1,0))",[tenant]);db.release();}
+ finally{try{if(lock)await db.query("SELECT pg_advisory_unlock(hashtextextended(current_schema() || ':conferir_cancelamentos:' || $1,0))",[tenant]);}finally{db.release();}}
 }

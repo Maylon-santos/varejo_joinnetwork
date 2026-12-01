@@ -4,7 +4,9 @@ services:
   api:
     image: aeropostale-varejo-api:cores-imagens-20261128
   sync-worker:
-    image: aeropostale-varejo-sync-worker:consistencia-20261130
+    image: aeropostale-varejo-sync-worker:conciliacao-20261130
+    environment:
+      CANCELAMENTOS_REVERSAO_AUTOMATICA: "true"
   integracoes-api:
     image: aeropostale-varejo-integracoes:eventos-vendas-20261118
     networks:

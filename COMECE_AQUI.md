@@ -1,5 +1,13 @@
 # Comece aqui — estado atual em 30/11/2026
 
+## Conciliação diária e reversão por duas provas — 30/11/2026
+
+- [x] Conciliação por filial/dia nos sete últimos dias encerrados, uma consulta por rodada do coletor existente. Compara identidades, cabeçalhos, itens, peças, valores e cancelamentos, incluindo eventos posteriores. Exige checkpoints/status recentes; ausência, falha e resposta parcial não são homologadas como zero vendas. [Processo](docs/CONSISTENCIA_VENDAS.md).
+- [x] Política restrita publicada: duas provas completas com intervalo mínimo de dez minutos/máximo de duas horas, dia encerrado, nota/itens/dados iguais e nenhum evento. Observação verdadeira intermediária reinicia; intervenção manual e dados alterados bloqueiam. Somente cancelada/timestamp mudam, com auditoria do sistema e antes/depois/provas. Falha da auditoria reverte toda a alteração; cancelamentos legítimos continuam protegidos.
+- [x] 137 unitários e 36 integrações PostgreSQL isoladas aprovados. Consulta real somente leitura conferiu 29/11 nas 15 filiais, sem divergências; três amostras reais exercitaram elegibilidade com estado cancelado simulado apenas em memória. [Evidência agregada](docs/validacao-conciliacao-diaria.json); valores/detalhes somente nos artifacts ignorados.
+- [x] Publicado somente sync-worker, imagem conciliacao-20261130, após backup conferido e migration tenant aditiva 023. API/notificações/outros 28 containers, envs/Nginx/demais fontes preservados. Modo restrito ligado no override do piloto; padrão do código desativado. Conciliações agendadas de 28 e 29/11 nas 15 filiais sem divergências e 30 recursos sem falhas; correções anteriores e 220 cancelamentos preservados na releitura.
+- [ ] Acompanhar a primeira reversão automática real, a conclusão da janela agendada, tela/alertas operacionais e auditoria histórica. Causa inicial do campo ERP e regras bruto/líquido/devoluções não comprovadas por esta entrega. R42/R11 continuam em andamento/pendentes; não há homologação SaaS ou de todos os meses/anos.
+
 ## Consistência: lote corrigido e monitoramento publicado — 30/11/2026
 
 - [x] Corrigidas as 138 marcas divergentes identificadas no trimestre, em 12 filiais, após backup conferido e nova prova nas duas rotas do ERP/preflight antes de cada transação. Gravadas 138 auditorias individuais com responsável, motivo e antes/depois. Apenas cancelada/timestamp alterados; notas ausentes, demais campos e itens preservados. [Evidência](docs/validacao-ajuste-cancelamentos-3meses.json).

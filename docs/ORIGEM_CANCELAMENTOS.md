@@ -2,11 +2,17 @@
 
 Conferência em 30/11/2026 das seis vendas de 29/11 identificadas em cinco filiais. A investigação inicial foi somente leitura. Posteriormente, o titular autorizou o ajuste individual das seis operações, concluído e verificado conforme a seção abaixo.
 
+## Reconciliação automática restrita — atualização de 30/11/2026
+
+Foi publicada a política operacional de duas provas atuais para reconciliar marcas sem evento, sem remover o OR da importação comum. Ela exige dia encerrado, nota e conteúdo comercial dos itens iguais, vendas conciliadas, consultas completas de vendas/eventos em dois momentos e auditoria atômica do sistema. Observações verdadeiras intermediárias, eventos e intervenções manuais impedem a reversão. [Critérios e operação](CONSISTENCIA_VENDAS.md), [evidência](validacao-conciliacao-diaria.json).
+
+A política trata o estado atual com provas restritas; não comprova por que o ERP informou verdadeiro na entrada original. Consulta real somente leitura de 29/11 nas 15 filiais coincidiu com o painel, inclusive itens. A primeira reversão automática real ainda não ocorreu na verificação da publicação; os caminhos positivos e de rollback foram exercitados em PostgreSQL isolado. As correções de 139 e das seis vendas anteriores foram autorizadas individualmente e não foram realizadas por essa política.
+
 ## Ajuste do lote trimestral e observação prospectiva
 
 Após autorização para prosseguir com os ajustes de consistência, as 138 divergências do relatório trimestral foram revalidadas no ERP e corrigidas em transações por filial, com backup, preflight e 138 auditorias individuais. Apenas cancelada/timestamp mudaram; os demais campos/itens permaneceram iguais. Treze notas ausentes no banco não foram preenchidas. O consolidado HTTPS confirmou o efeito exato e a releitura preservou os outros 220 cancelamentos. [Evidência](validacao-ajuste-cancelamentos-3meses.json).
 
-Foi publicado acompanhamento prospectivo da marca recebida versus estado efetivo e conferência periódica limitada aos últimos 90 dias, no coletor existente. O monitor encontrou uma nova divergência fora do lote fechado. Ela foi revalidada e corrigida separadamente com backup/auditoria, totalizando 139 correções nesta etapa. A pendência do monitor foi encerrada; não houve correção automática. [Evidência complementar](validacao-ajuste-nova-ocorrencia.json). A regra OR continua preservada até definir e homologar a política de reversão; não basta trocar o operador para resolver o problema com segurança. [Processo, limites e próximos passos](CONSISTENCIA_VENDAS.md), [evidência](validacao-monitoramento-cancelamentos.json).
+Foi publicado acompanhamento prospectivo da marca recebida versus estado efetivo e conferência periódica limitada aos últimos 90 dias, no coletor existente. O monitor encontrou uma nova divergência fora do lote fechado. Ela foi revalidada e corrigida separadamente com backup/auditoria, totalizando 139 correções nesta etapa. A pendência do monitor foi encerrada; não houve correção automática. [Evidência complementar](validacao-ajuste-nova-ocorrencia.json). Naquela publicação, a reversão automática ainda não estava implementada. A importação por OR permanece conservadora; a política restrita da atualização acima faz a reconciliação separadamente, sem trocar esse operador. [Processo, limites e próximos passos](CONSISTENCIA_VENDAS.md), [evidência](validacao-monitoramento-cancelamentos.json).
 
 ## Ampliação da conferência: setembro a novembro
 
@@ -26,7 +32,7 @@ Uma transação com os mesmos bloqueios por filial da importação alterou somen
 
 Valores, quantidades, itens e demais campos foram preservados. Comparação dentro da transação confirmou preservação de outras 806 operações do dia, quatro cancelamentos legítimos e checkpoints. Após o commit, o consolidado HTTPS das 15 filiais confirmou exatamente os acréscimos esperados. As seis projeções da API de integrações também retornaram estado ativo.
 
-Foi uma correção individual dos casos autorizados. A regra automática de importação continua inalterada; a origem do primeiro retorno do ERP e o tratamento futuro das mudanças de estado permanecem pendentes. Não houve build, migration, publicação, reinício de serviço ou novo coletor financeiro. [Evidência do ajuste](validacao-ajuste-cancelamentos.json). Operações, valores e relatório detalhado permanecem privados nos artifacts.
+Foi uma correção individual dos casos autorizados. Naquela correção individual, a regra automática de importação permaneceu inalterada e o tratamento futuro das mudanças de estado ainda estava pendente. A origem do primeiro retorno do ERP continua não comprovada; a política atual está descrita acima. Não houve build, migration, publicação, reinício de serviço ou novo coletor financeiro. [Evidência do ajuste](validacao-ajuste-cancelamentos.json). Operações, valores e relatório detalhado permanecem privados nos artifacts.
 
 ## Causa confirmada da permanência
 
@@ -49,12 +55,10 @@ Essa regra foi criada para impedir que uma releitura antiga reativasse um cancel
 
 Os fatos localizam a primeira marca conhecida na entrada pelo fluxo contínuo e confirmam o mecanismo que a conserva. São compatíveis com uma mudança de estado durante a finalização fiscal, mas **não comprovam** essa hipótese. A primeira resposta bruta do ERP não foi preservada por consulta; não é possível afirmar que houve falha ou estado provisório do Millennium somente com esses registros.
 
-## Regra automática a definir
+## Política automática e limites
 
-A reversão automática não foi implementada. O desenho precisa distinguir a marca recebida de `LISTAVENDAS` do evento confirmado de cancelamento e registrar a sequência de observações antes/depois, rota, instante da consulta e motivo da decisão, sem dados de clientes ou credenciais.
+A importação/reprocessamento comum continua preservando cancelamentos pelo OR. O processo separado de reconciliação publicado em 30/11 pode remover somente uma marca sem evento quando a política de duas provas for integralmente satisfeita e estiver habilitada para a instância. A alteração e a auditoria são uma única transação; um evento posterior volta a cancelar a venda pelo fluxo existente.
 
-Os seis casos identificados receberam a correção individual auditada descrita acima, após autorização e nova conferência. Para novas ocorrências, revalidar o estado e a ausência de evento, definir o tratamento autorizado e preservar valores, itens, identidade composta e checkpoints. Cancelamentos confirmados por evento devem continuar protegidos; uma resposta isolada ou incompleta de vendas não deve reativá-los.
+O motivo inicial do campo continua não comprovado. A evidência prospectiva, os resultados por dia e as provas das reversões devem apoiar a investigação e a conferência com relatórios do ERP. Dados ausentes, diferentes ou incompletos não autorizam ajuste financeiro automático. [Processo detalhado](CONSISTENCIA_VENDAS.md).
 
-Antes de alterar a regra contínua, confirmar com a definição da rota do ERP quando uma venda em emissão/finalização pode aparecer como cancelada e quais campos demonstram seu estado definitivo. A captura mínima das mudanças de estado permitirá comprovar a origem em novas ocorrências.
-
-[Evidência agregada](validacao-origem-cancelamentos.json). Horários, operações e relatório detalhado permanecem somente nos artifacts privados e ignorados pelo Git.
+[Evidência da investigação original](validacao-origem-cancelamentos.json). Operações e detalhes comerciais permanecem somente nos artifacts privados e ignorados pelo Git.

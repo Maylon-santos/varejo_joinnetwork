@@ -1,50 +1,61 @@
 # Consistência dos estados de venda
 
-## Escopo atual
+## Origem e estado efetivo
 
-A importação mantém separadas a marca `cancelada` recebida na rota de vendas e a existência de evento na rota de cancelamentos. O estado efetivo permanece conservador: uma marca verdadeira anterior não é removida por uma importação comum. Um evento confirmado continua retirando a venda dos indicadores.
+A marca `cancelada` recebida na rota de vendas é distinta do evento da rota de cancelamentos. A importação comum continua conservadora: uma marca verdadeira anterior permanece verdadeira pelo OR. Eventos confirmados nunca são removidos pela reconciliação e continuam retirando a venda dos indicadores.
 
-A migration tenant `022_observacoes_cancelamento.sql` acrescenta evidência e acompanhamento, sem modificar registros comerciais existentes. Esta etapa entrega diagnóstico contínuo; não autoriza nem implementa reversão automática, apuração de devoluções ou nova definição de faturamento.
+A migration tenant `022_observacoes_cancelamento.sql` acrescentou observação prospectiva e conferência. A migration `023_conciliacao_diaria.sql` acrescenta a primeira prova da política de reversão, auditorias automáticas e resultados da conciliação diária. Nenhuma migration reclassifica vendas existentes.
 
-## Evidência da origem
+`venda_estado_observacoes` registra a primeira observação após a implantação e as mudanças mínimas: chave composta, data, peças, centavos, nota, cancelamento recebido/local, evento, origem e horário de gravação. Repetições idênticas não crescem; rollback reverte a observação com a venda. Não há clientes, vendedores, pagamentos, credenciais ou resposta bruta nessa tabela. O horário não representa uma data de atualização fornecida pelo ERP e a evidência não reconstrói importações anteriores à publicação.
 
-`venda_estado_observacoes` registra a primeira observação após a publicação e as mudanças nos campos mínimos: chave composta, data, peças, valor em centavos, número da nota, cancelamento recebido, cancelamento local, presença de evento, origem e horário da gravação.
+## Reversão automática restrita
 
-A observação é confirmada na mesma transação da importação. Uma falha reverte também sua evidência; repetições idênticas não acrescentam linhas. Os dados não contêm cliente, vendedor, pagamentos, credenciais ou resposta bruta do ERP. Os estados anteriores à implantação não são reconstruídos nem presumidos.
+O coletor existente confere no máximo uma operação por rodada, na janela móvel de 90 dias até hoje, inclusive. O padrão do código é desativado; somente o override do piloto configura `CANCELAMENTOS_REVERSAO_AUTOMATICA=true`. O recurso deve ser decidido por empresa na preparação de novos ambientes.
 
-A sequência permite identificar prospectivamente se o ERP retornou verdadeiro e depois falso enquanto o estado efetivo permaneceu verdadeiro. O horário é o da gravação da observação, não uma data de atualização informada pelo ERP.
+A política `duas_provas_dia_encerrado_v1` exige:
 
-## Conferência periódica
+1. Venda S de dia já encerrado no fuso de São Paulo, ainda cancelada localmente e sem evento local. Dias em andamento continuam bloqueados.
+2. Resposta atual de vendas válida, única e não cancelada. Os adaptadores validam escopo, datas, tipos, contagem e ausência de paginação parcial.
+3. Eventos consultados por todos os meses desde a data da venda até hoje, sem evento correspondente. Falha ou resposta incompleta invalida a confirmação.
+4. Mesma filial/operação/data, nota presente e igual, quantidade, valor exato e conteúdo comercial de todos os itens. Itens são comparados como multiconjunto de SKU/código/quantidade/preço, preservando zeros e duplicatas; ordem, descrição e imagens não determinam igualdade. A venda normalizada precisa estar conciliada pelas regras financeiras existentes.
+5. Duas consultas completas independentes, separadas por pelo menos dez minutos e no máximo duas horas, com a mesma impressão comercial. Mudanças de dados ou observação verdadeira/evento entre as consultas reiniciam a prova. Referências inválidas, prova expirada ou incompleta não são aproveitadas.
+6. Nenhum reprocessamento pendente/processando ou erro do ERP confirmado manualmente para a operação.
 
-O próprio coletor financeiro executa no máximo uma conferência por rodada, após os recursos regulares de vendas/cancelamentos. Não há segundo agendador ou coletor concorrente.
+A segunda consulta e a alteração usam o mesmo bloqueio transacional da filial. A atualização muda somente `cancelada` e `atualizado_em`. Hashes verificam preservação dos demais campos e de todos os itens. A auditoria em `reversoes_cancelamento_auditoria` registra responsável `sistema`, versão da política, antes/depois comercial e as duas provas, sem dados de pessoas. Falha ao gravar a auditoria reverte também a mudança da venda. A alteração enfileira a projeção da API de integrações pela rotina existente.
 
-São elegíveis operações S dos últimos 90 dias até a data atual, inclusive, com marca local verdadeira e sem evento local; pendências já registradas também podem ser revisitadas para fechamento. O diagnóstico é persistido em `conferencias_cancelamento`, com prova mínima, tentativas, horário e próxima execução.
+Um evento de cancelamento que chegue depois volta a cancelar a operação pelo fluxo normal. Não existe promessa de simultaneidade entre ERP e painel; o estado depende das consultas e da sincronização. A política reconcilia evidências atuais, sem afirmar que a causa da primeira marca verdadeira do ERP foi comprovada.
 
-- Consulta as vendas do dia da operação e os cancelamentos desde essa data até hoje, divididos por mês. As rotas existentes recusam retorno incompleto/paginação não suportada e validam filial, datas e duplicatas.
-- Compara chave composta, data, peças, valor e nota local quando presente. Nota ausente não é inventada nem preenchida pelo diagnóstico.
-- Classifica como divergente, confirmado por evento, confirmado pelo cabeçalho, sem divergência, dados alterados, ausente ou falha.
-- Cancelamento por evento tem precedência. Entrada E ou mesmo código em outra filial não confirma o cancelamento da venda S.
-- Falhas ficam explícitas e voltam a ser tentadas após uma hora; resultados completos após 24 horas. O horário efetivo depende da duração da rodada e da fila; não há promessa de cobertura diária integral.
-- Usa identidade do tenant, bloqueio de sessão da conferência e o mesmo bloqueio transacional por filial da importação. Não altera operações, itens, eventos, totais ou checkpoints.
+Casos bloqueados permanecem no diagnóstico: nota ausente, itens ou valores diferentes, venda ausente, dias abertos ou retorno inválido não são reativados. Falha volta após uma hora, prova aguardando após dez minutos, divergência/dados alterados após trinta minutos e confirmação após 24 horas. O intervalo efetivo depende da duração da rodada. Pendências já resolvidas localmente ou confirmadas por evento são encerradas sem esperar nova consulta ao ERP.
 
-A janela de 90 dias limita a carga adicional. Períodos mais antigos exigem conferência histórica específica. Uma resposta ausente, parcial, conflitante ou com dados alterados não é tratada como prova para reativar uma venda.
+## Conciliação diária por filial
 
-## Consulta operacional
+A rotina executa no máximo uma filial/dia por rodada do mesmo coletor. Revisa os sete últimos dias encerrados, priorizando datas recentes ainda não consultadas; não verifica o dia em andamento. Não importa vendas, altera itens, grava eventos de cancelamento ou avança checkpoints.
 
-No serviço remoto existente, executar `node scripts/resumo-cancelamentos.mjs` para obter contagens por situação e horário da última observação/conferência. A configuração privada já existente do container fornece a identidade e conexão; não imprimir nem copiar as credenciais.
+Antes de consultar o ERP, exige checkpoints e sucessos recentes de vendas/cancelamentos, sem falhas: vendas cobrindo o dia, cancelamentos cobrindo hoje e último sucesso de cada recurso nos últimos trinta minutos. Sem isso, registra `aguardando_sincronizacao`, com nova tentativa após quinze minutos.
 
-Logs usam os eventos `cancelamento_conferido` e `conferencia_cancelamento_falhou`, sem dados pessoais. Este acompanhamento ainda não envia alertas aos usuários nem aparece em uma tela própria.
+Compara todas as operações S retornadas para o dia, inclusive as canceladas, por identidade e campos. Os eventos do ERP são consultados da data da operação até hoje, contemplando cancelamentos lançados depois. Entradas E não são convertidas em vendas ou subtraídas como devoluções.
 
-## Correções autorizadas
+O resultado contém:
 
-O lote de 138 divergências de setembro a novembro recebeu ajuste individual auditado por filial, após backup, prova atual nas duas rotas e preflight. Apenas `cancelada` e `atualizado_em` foram modificados; notas ausentes, valores, peças e itens foram preservados. [Evidência agregada](validacao-ajuste-cancelamentos-3meses.json). Novos casos detectados não integram automaticamente esse lote. A primeira nova divergência detectada foi revalidada e corrigida em lote separado, com auditoria e fechamento da pendência. [Evidência complementar](validacao-ajuste-nova-ocorrencia.json).
+- Totais do painel e ERP: operações, vendas ativas, peças, valor em centavos e canceladas.
+- Diferenças por operação: ausente no painel/ERP, estado, quantidade, valor, nota ou itens. Totais iguais por compensação não escondem diferenças individuais.
+- Notas ausentes separadas: a ausência não é preenchida nem inventada e não impede conferir os campos comerciais restantes.
+- Até 500 detalhes por resultado, com contagens completas e sinalização explícita se houver truncamento. Sem nomes ou contatos de pessoas.
 
-As seis correções anteriores permanecem registradas separadamente. [Origem, procedimento e limites](ORIGEM_CANCELAMENTOS.md).
+`conferido` significa que os dados comparados coincidiam naquela consulta; não é um fechamento fiscal imutável ou prova de ausência de limites silenciosos do ERP. O horário é preservado. Resultados sem diferença voltam após 24 horas; divergências após trinta minutos e falhas após uma hora. Uma consulta incompleta é `falha`, nunca zero vendas ou conferência concluída. O serviço não promete completar toda a janela em um horário fixo.
 
-## Próximas etapas
+Dias anteriores à janela exigem auditoria histórica específica. Alterações fora dos sete dias não são cobertas pela rotina diária, embora os cancelamentos sem evento local continuem na conferência de 90 dias. Bruto/líquido/devoluções, ausência de itens na origem e homologação mensal/anual permanecem separados.
 
-1. Confirmar a semântica da marca de cancelamento na rota do Millennium e observar mudanças reais após a publicação.
-2. Definir e testar a política de reconciliação autorizada, incluindo proteção contra observação antiga, confirmação por consultas independentes, trilha de antes/depois e evento de cancelamento que chegue depois.
-3. Disponibilizar pendências e alertas operacionais, com acesso por tenant/filial.
-4. Implementar conciliação diária por filial/dia de vendas, peças, valores e cancelamentos com o ERP. Esta entrega não verifica ausência de vendas ativas, nem homologa todos os totais mensais/anuais.
-5. Formalizar bruto, líquido e devoluções antes de ampliar os indicadores e concluir a homologação financeira.
+## Consulta e operação
+
+No serviço remoto existente, executar `node scripts/resumo-cancelamentos.mjs`. O comando apresenta contagens de situações, dias/filiais consultados, observações, auditorias automáticas e o modo efetivo da instância. Credenciais são herdadas do container e nunca devem ser exibidas.
+
+Logs: `cancelamento_conferido`, `conferencia_cancelamento_falhou`, `conciliacao_diaria` e `conciliacao_diaria_falhou`, sem dados pessoais. Resultados detalhados ficam nas tabelas do tenant e seus backups. Tela própria e alertas aos operadores ainda não integram esta entrega.
+
+Para suspender somente as reversões, configurar o override do coletor com `CANCELAMENTOS_REVERSAO_AUTOMATICA=false` e recriar apenas esse serviço, preservando as demais configurações. O diagnóstico e a conciliação continuam ativos. Não remover auditorias, eventos, tabelas, backups ou checkpoints.
+
+## Histórico de correções e próximos passos
+
+O lote de 138 divergências de setembro a novembro foi corrigido por autorização individual auditada, com backup, prova atual e preflight por filial. Uma ocorrência nova detectada pelo monitor foi corrigida em lote separado. Esses ajustes não foram automáticos. As seis correções anteriores permanecem registradas separadamente. [Lote trimestral](validacao-ajuste-cancelamentos-3meses.json), [ocorrência complementar](validacao-ajuste-nova-ocorrencia.json), [origem e limites](ORIGEM_CANCELAMENTOS.md).
+
+Próximos passos: acompanhar a primeira reversão automática real e suas provas, disponibilizar tela e alertas com acesso por tenant/filial, ampliar a auditoria histórica e concluir as regras financeiras com relatórios do ERP antes de expandir a plataforma.

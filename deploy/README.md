@@ -1,5 +1,13 @@
 # Operação do piloto publicado
 
+## Conciliação e política de duas provas — 30/11/2026
+
+Publicado somente `sync-worker`, imagem `aeropostale-varejo-sync-worker:conciliacao-20261130`, às 21h51 de São Paulo. Overlay sobre `consistencia-20261130`, com conciliação diária dos sete dias encerrados e reversão restrita opcional. O override do piloto acrescenta somente `CANCELAMENTOS_REVERSAO_AUTOMATICA=true`; demais variáveis do container e arquivos privados preservados. O padrão do código continua desligado. [Critérios e limites](../docs/CONSISTENCIA_VENDAS.md).
+
+Coletor parado graciosamente antes do backup `backup-20261201T005023Z-JszZel` com COMPLETE/checksums. Migration tenant aditiva `023_conciliacao_diaria.sql`; auditorias automáticas inicialmente vazias. API/notificações/outros 28 containers, Nginx/envs/demais fontes preservados. 137 unitários/36 integrações isoladas e consulta real somente leitura de 29/11 nas 15 filiais aprovados. Primeiras execuções gravaram conciliações sem diferenças e sem falhas; primeira reversão real ainda não observada. [Evidência](../docs/validacao-conciliacao-diaria.json).
+
+Fontes/override anteriores em `artifacts/conciliacao-20261201T005016Z` no servidor. Para suspender só as reversões, mudar a flag para false e recriar somente o coletor. Para retornar a versão inteira, restaurar fontes/override anteriores e usar `consistencia-20261130`, preservando migrations, resultados, provas e qualquer reversão auditada já executada. Não restaurar bancos, remover eventos ou reiniciar API/notificações/coletor local.
+
 ## Consistência de estados — 30/11/2026
 
 Publicado somente `sync-worker`, imagem `aeropostale-varejo-sync-worker:consistencia-20261130`, às 16h13 de São Paulo. Overlay `deploy/Dockerfile.worker-consistencia` parte da imagem anterior `cores-imagens-20261128` e preserva as demais dependências/fontes. Acrescenta observação da origem e uma conferência por rodada, sem alterar o OR de cancelamento nem reativar vendas automaticamente. [Processo e limites](../docs/CONSISTENCIA_VENDAS.md).
