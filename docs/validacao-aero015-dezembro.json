@@ -1,0 +1,66 @@
+{
+  "verificadoEm": "2026-12-07T10:09:11.308Z",
+  "filial": "AERO-015",
+  "causa": "Entradas E repetidas com diferenças exclusivamente fiscais bloquearam a confirmação diária da rota de movimentações.",
+  "ultimoSucessoAntes": "2026-12-02T11:50:20.354Z",
+  "falhasAntes": 78,
+  "entradasAmbiguas": 4,
+  "conflitosFiscaisNaoIdenticos": 5,
+  "politica": "Somente E, mesma identidade e demais campos normalizados idênticos; nota nula com versões distintas preservadas. Vendas S conflitantes permanecem bloqueadas.",
+  "unitariosAprovados": 141,
+  "integracoesPostgresqlIsoladoAprovadas": 38,
+  "conferenciaReal": {
+    "inicio": "2026-12-01",
+    "fim": "2026-12-07",
+    "somenteLeitura": true,
+    "diasComparados": 7,
+    "diasSemDivergencia": 7,
+    "itensCabecalhosQuantidadesValoresECancelamentos": true,
+    "vendasRecuperadas": 74,
+    "versoesFiscaisAmbiguasGravadasEmOperacoesUnicas": 4
+  },
+  "painelHTTPS": {
+    "visaoGeralListaEConsolidadoCoincidem": true,
+    "checkpointsCobremFim": true
+  },
+  "sincronizacaoFinal": [
+    {
+      "recurso": "cancelamentos",
+      "falhas_consecutivas": 0,
+      "ultimo_erro_codigo": null,
+      "ultimo_sucesso": "2026-12-07T10:08:04.775Z",
+      "ate": "2026-12-07"
+    },
+    {
+      "recurso": "vendas",
+      "falhas_consecutivas": 0,
+      "ultimo_erro_codigo": null,
+      "ultimo_sucesso": "2026-12-07T10:09:11.308Z",
+      "ate": "2026-12-07"
+    }
+  ],
+  "publicacao": {
+    "publicadoEm": "2026-12-07T10:04:14.663785+00:00",
+    "imagem": "aeropostale-varejo-sync-worker:entradas-fiscais-20261207",
+    "servicosAtualizados": [
+      "sync-worker"
+    ],
+    "migration": false,
+    "backupConferido": "backup-20261207T100322Z-wYiOv0",
+    "outrosContainersPreservados": 29,
+    "apiENotificacoesSemReinicio": true,
+    "envsNginxEDemaisFontesPreservados": true,
+    "workerLocalAtivado": false,
+    "novoColetorConcorrente": false,
+    "tentativaAero015Antecipada": true,
+    "diretorioOperacional": "artifacts/entradas-fiscais-20261207T100320Z"
+  },
+  "limites": [
+    "Dia 07/12 ainda em andamento; a comparação corresponde à consulta realizada.",
+    "Quatro entradas permanecem com identificação fiscal pendente, sem eleição de documento ou modelagem de múltiplas notas.",
+    "A primeira tentativa após publicação encontrou timeout transitório do ERP; nova tentativa reagendada após consulta pequena bem-sucedida.",
+    "Sem alteração do contrato de vendas S conflitantes, frete/cortesia, devoluções ou reversão de cancelamentos.",
+    "Sem migration, coletor adicional, alteração do JoinSales ou ajuste financeiro/checkpoint manual."
+  ],
+  "detalhesComerciais": "Somente em artifacts/aero015-20261207, fora do Git."
+}

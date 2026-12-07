@@ -4,6 +4,7 @@ import {chaveOperacao} from './cancelamentos.mjs';
 import {validarDia} from './sincronizar-cancelamentos.mjs';
 import {centavos,reconciliarVenda} from './reconciliar-venda.mjs';
 import {corDaImagem} from './cores-imagens.mjs';
+import {resolverDuplicadoEntradaFiscal} from './duplicados-entrada.mjs';
 export function diaMillennium(valor) {
  const m=/^\/Date\((-?\d+)(?:[+-]\d+)?\)\/$/.exec(valor??'');
  const ms=m?Number(m[1]):NaN;
@@ -32,7 +33,7 @@ export function normalizarVenda(v,filial,inicio,fim){
   vendedor_nome:vendedor?.nome??null,evento_codigo:v.codigo??null,produtos,clientes:clientesDaVenda(v),complementos:complementosDaVenda(v,diaMillennium),
  };
 }
-export async function consultarVendas({baseUrl,token,filial,inicio,fim,fetchImpl=fetch,onDuplicado=()=>{},normalizador=normalizarVenda,resolverDuplicado}){
+export async function consultarVendas({baseUrl,token,filial,inicio,fim,fetchImpl=fetch,onDuplicado=()=>{},normalizador=normalizarVenda,resolverDuplicado=resolverDuplicadoEntradaFiscal}){
  validarDia(inicio);validarDia(fim);
  if(inicio>fim||!/^\d+$/.test(String(filial))||!token)throw new Error('CONFIGURACAO_INVALIDA');
  const url=new URL(baseUrl);

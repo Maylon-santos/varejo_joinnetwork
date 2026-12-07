@@ -1,0 +1,5 @@
+# Correção restrita sobre o coletor ativo; preservar as demais fontes/dependências.
+ARG WORKER_BASE=aeropostale-varejo-sync-worker:conciliacao-20261130
+FROM ${WORKER_BASE}
+WORKDIR /app
+COPY --chown=node:node backend/src/vendas.mjs backend/src/duplicados-entrada.mjs ./backend/src/

@@ -1,5 +1,7 @@
 # Consistência dos estados de venda
 
+Entradas repetidas com documentos fiscais diferentes recebem, desde 07/12/2026, [tratamento restrito próprio](DUPLICADOS_ENTRADAS.md) para não interromper a sincronização de vendas do mesmo dia. Esse tratamento não altera as regras de elegibilidade ou de reversão abaixo.
+
 ## Origem e estado efetivo
 
 A marca `cancelada` recebida na rota de vendas é distinta do evento da rota de cancelamentos. A importação comum continua conservadora: uma marca verdadeira anterior permanece verdadeira pelo OR. Eventos confirmados nunca são removidos pela reconciliação e continuam retirando a venda dos indicadores.

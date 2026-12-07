@@ -1,4 +1,11 @@
-# Comece aqui — estado atual em 30/11/2026
+# Comece aqui — estado atual em 07/12/2026
+
+## AERO-015: vendas de dezembro recuperadas — 07/12/2026
+
+- [x] Causa confirmada: quatro entradas E com versões fiscais diferentes na rota de movimentações bloqueavam a sincronização desde 02/12. Tratamento restrito preserva operação única e todas as versões, sem eleger documento; demais campos exigem igualdade exata. Vendas S conflitantes e qualquer conflito financeiro continuam bloqueados. [Processo](docs/DUPLICADOS_ENTRADAS.md).
+- [x] 141 unitários e 38 integrações PostgreSQL isoladas aprovados. Recuperação pelo coletor existente, sem alterar checkpoint manualmente. Conferência real de 01 a 07/12 coincide com o ERP por operação, cabeçalho, itens, quantidade, valor e cancelamento; Visão geral/lista/consolidado HTTPS conferidos, sincronização sem falhas. Dia 07 em andamento; quatro entradas permanecem com identificação fiscal pendente. Detalhes comerciais somente em artifacts ignorados. [Evidência](docs/validacao-aero015-dezembro.json).
+- [x] Publicado somente sync-worker, imagem entradas-fiscais-20261207, após backup conferido, sem migration. API/notificações e outros 29 containers, Nginx/envs/demais fontes preservados; JoinSales sem alteração. Uma tentativa encontrou timeout do ERP, recuperado após rechecagem e reagendamento restrito.
+
 
 ## Conciliação diária e reversão por duas provas — 30/11/2026
 

@@ -1,0 +1,38 @@
+import test,{before,beforeEach,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {criarPool} from '../../src/postgres.mjs';
+import {migrar} from '../../src/migracoes.mjs';
+import {RepositorioPostgres} from '../../src/repositorio-postgres.mjs';
+import {consultarVendas,normalizarVenda} from '../../src/vendas.mjs';
+import {sincronizarRecurso} from '../../src/ciclo-sync.mjs';
+import {criarPainel} from '../../src/painel.mjs';
+const schema='test_'+randomUUID().replaceAll('-','');let admin,pool,repo;
+const raw=(id,tipo='S',dia='2026-12-02')=>({filial:1,cod_operacao:id,tipo_operacao:tipo,data:`/Date(${Date.parse(dia+'T12:00:00Z')})/`,qtde:2,valor_final:20,cancelada:false,v_acerto:0,numero_nota:'0001',produtos:[{cod_produto:7,sku:'001',quantidade:2,preco:10}]});
+const executar=(consultar)=>sincronizarRecurso({repositorio:repo,tenant:'teste',filial:'1',recurso:'vendas',inicioHistorico:'2026-12-02',fim:'2026-12-03',consultar});
+const consulta=forDay=>p=>consultarVendas({baseUrl:'https://example.invalid',token:'ficticio',...p,fetchImpl:async()=>{const rows=forDay(p.inicio);return {ok:true,json:async()=>({'odata.count':rows.length,value:rows})};}});
+before(async()=>{admin=criarPool(process.env.TENANT_DATABASE_URL);await admin.query(`CREATE SCHEMA ${schema}`);pool=criarPool(process.env.TENANT_DATABASE_URL,{options:`-c search_path=${schema}`});await migrar(pool,new URL('../../../database/migrations/tenant/',import.meta.url));await pool.query("INSERT INTO tenant_identity(tenant_key) VALUES('teste')");repo=new RepositorioPostgres(pool,'teste');});
+beforeEach(async()=>{await pool.query('TRUNCATE operacoes,operacao_itens,sync_checkpoints,cancelamentos CASCADE');await repo.transacao({tenant:'teste',filial:'1'},tx=>tx.salvarCheckpoint('2026-12-01','vendas'));});
+after(async()=>{await pool?.end();if(admin){await admin.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);await admin.end();}});
+test('Entrada fiscal ambígua fica única e preservada; vendas seguintes, checkpoint e indicadores avançam sem contar entradas',async()=>{
+ const op=raw(10,'E'),dia2=[op,{...op,numero_nota:'0002'},raw(11)],dia3=[raw(12,'S','2026-12-03')];
+ const outra=normalizarVenda({...raw(99),filial:2},'2','2026-12-02','2026-12-02');
+ await repo.transacao({tenant:'teste',filial:'2'},tx=>tx.salvarOperacoes([outra]));
+ const antes=(await pool.query('SELECT to_jsonb(o) AS op FROM operacoes o WHERE filial=2')).rows;
+ for(let i=0;i<2;i++)assert.equal((await executar(consulta(d=>d==='2026-12-02'?dia2:dia3))).pendente,false);
+ assert.equal((await pool.query("SELECT ate::text FROM sync_checkpoints WHERE filial=1 AND recurso='vendas'")).rows[0].ate,'2026-12-03');
+ assert.equal((await pool.query('SELECT count(*)::int n FROM operacoes WHERE filial=1')).rows[0].n,3);
+ const e=(await pool.query("SELECT complementos FROM operacoes WHERE filial=1 AND tipo_operacao='E'")).rows[0].complementos;
+ assert.equal(e.nota_fiscal,null);assert.deepEqual(e.notas_fiscais_divergentes.map(n=>n.numero_nota),['0001','0002']);
+ assert.equal((await pool.query('SELECT count(*)::int n FROM operacao_itens WHERE filial=1')).rows[0].n,3);
+ const indicadores=await criarPainel(pool,'teste',['1']).indicadores({filial:'1',inicio:'2026-12-02',fim:'2026-12-03'});
+ assert.equal(indicadores.vendas,2);assert.equal(indicadores.valor_vendas_centavos,'4000');
+ assert.deepEqual((await pool.query('SELECT to_jsonb(o) AS op FROM operacoes o WHERE filial=2')).rows,antes);
+});
+test('Conflito financeiro bloqueia o dia inteiro, mantém checkpoint e não consulta dias posteriores',async()=>{
+ const op=raw(10,'E'),calls=[];
+ const consultar=consulta(d=>{calls.push(d);return [raw(11),op,{...op,numero_nota:'0002',valor_final:21}];});
+ await assert.rejects(executar(consultar),/CHAVE_DUPLICADA_CONFLITANTE/);
+ assert.deepEqual(calls,['2026-12-02']);assert.equal((await pool.query('SELECT count(*)::int n FROM operacoes')).rows[0].n,0);
+ assert.equal((await pool.query("SELECT ate::text FROM sync_checkpoints WHERE filial=1 AND recurso='vendas'")).rows[0].ate,'2026-12-01');
+});

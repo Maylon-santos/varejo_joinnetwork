@@ -1,5 +1,13 @@
 # Operação do piloto publicado
 
+## Entradas fiscais e recuperação da AERO-015 — 07/12/2026
+
+Coletor atual: `aeropostale-varejo-sync-worker:entradas-fiscais-20261207`, publicado às 07h04 de São Paulo, com `deploy/Dockerfile.worker-entradas` sobre `conciliacao-20261130`. Mudanças restritas a `vendas.mjs` e `duplicados-entrada.mjs`; entradas E repetidas com diferenças exclusivamente fiscais permanecem únicas, com nota não eleita e versões preservadas. Vendas S e demais conflitos continuam bloqueados. [Política](../docs/DUPLICADOS_ENTRADAS.md).
+
+Backup `backup-20261207T100322Z-wYiOv0`, COMPLETE/checksums dos dois bancos conferidos, após parada graciosa do coletor. Sem migration; API/notificações e outros 29 containers, Nginx/envs/demais fontes preservados. Antecipada apenas a tentativa da AERO-015, sem coletor concorrente ou avanço manual de checkpoint. A primeira tentativa encontrou timeout da origem; após consulta pequena bem-sucedida, nova tentativa recuperou o intervalo e normalizou o estado. 141 unitários/38 integrações isoladas e conferência real de dezembro por operação/itens/valores/cancelamentos e HTTPS aprovados. Dia 07 em andamento; quatro entradas permanecem com identificação fiscal pendente. [Evidência](../docs/validacao-aero015-dezembro.json).
+
+Fontes e override anteriores em `artifacts/entradas-fiscais-20261207T100320Z`. Para retorno, restaurar fontes/override dessa pasta e recriar somente `sync-worker` com `conciliacao-20261130`, preservando bancos, operações recuperadas e versões fiscais. Esse retorno restabelece a rejeição das entradas conflitantes e pode bloquear novamente a filial. Não restaurar dumps, remover documentos ou reiniciar API/notificações/coletor local. JoinSales permanece separado e sem alterações nesta correção.
+
 ## Conciliação e política de duas provas — 30/11/2026
 
 Publicado somente `sync-worker`, imagem `aeropostale-varejo-sync-worker:conciliacao-20261130`, às 21h51 de São Paulo. Overlay sobre `consistencia-20261130`, com conciliação diária dos sete dias encerrados e reversão restrita opcional. O override do piloto acrescenta somente `CANCELAMENTOS_REVERSAO_AUTOMATICA=true`; demais variáveis do container e arquivos privados preservados. O padrão do código continua desligado. [Critérios e limites](../docs/CONSISTENCIA_VENDAS.md).
