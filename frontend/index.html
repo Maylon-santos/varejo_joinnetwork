@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Aéropostale">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/comissoes.css">
   <link rel="stylesheet" href="/assets/notificacoes.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
@@ -44,7 +45,10 @@
       <button class="nav-button active" data-page="overview"><span data-icon="grid"></span>Visão geral</button>
       <button class="nav-button" data-page="consolidated" hidden><span data-icon="trend"></span>Visão das filiais</button>
       <button class="nav-button" data-page="growth" hidden><span data-icon="trend"></span>Crescimento anual</button>
-      <button class="nav-button" data-page="goals" hidden><span data-icon="target"></span>Metas</button>
+      <div id="goals-nav-group" class="nav-group" hidden>
+        <button id="goals-nav-toggle" class="nav-button" type="button" aria-expanded="false" aria-controls="goals-nav-items" title="Metas e Comissões"><span data-icon="target"></span><span>Metas e Comissões</span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+        <div id="goals-nav-items" class="nav-submenu" hidden><button class="nav-button" type="button" data-page="goals" hidden>Metas</button><button class="nav-button" type="button" data-page="commissions" hidden>Comissões</button></div>
+      </div>
       <button class="nav-button" data-page="sales"><span data-icon="receipt"></span>Movimentações</button>
       <button class="nav-button" data-page="quality"><span data-icon="check"></span>Conferência<span id="nav-pending" class="count-badge" hidden></span></button>
       <button class="nav-button" data-page="queue"><span data-icon="receipt"></span>Lista da Vez</button>
@@ -123,6 +127,7 @@
         <section class="panel consolidated-ranking"><div class="panel-heading"><div><p class="eyebrow">RESULTADO DO PERÍODO</p><h2>Ranking das filiais</h2><p id="consolidated-coverage"></p></div></div><div class="table-scroll"><table class="consolidated-table"><thead><tr><th>Posição / Filial</th><th>Vendas</th><th>Peças</th><th>Valor de vendas</th><th>Participação</th><th>Conferência / Atualização</th></tr></thead><tbody id="consolidated-body"></tbody><tfoot id="consolidated-total"></tfoot></table></div></section>
         <section class="panel goals-shortcut"><div><p class="eyebrow">PLANEJAMENTO COMERCIAL</p><h2>Metas mensais por loja</h2><p>Cadastre as metas e acompanhe o realizado em uma área dedicada.</p></div><button class="button" type="button" data-page="goals">Consultar metas <span aria-hidden="true">→</span></button></section>
       </section>
+      <section id="commissions-panel" hidden aria-label="Comissões e premiações"></section>
       <section id="goals-panel" hidden aria-label="Metas mensais por loja">
         <div class="goals-tabs" role="group" aria-label="Tipo de meta"><button class="button primary" type="button" data-goals-mode="lojas" aria-pressed="true">Por loja</button><button class="button" type="button" data-goals-mode="vendedores" aria-pressed="false">Por vendedor</button></div><div id="goals-stores"><section class="panel goals-intro"><div><p class="eyebrow">PLANEJAR E ACOMPANHAR</p><h2>Um objetivo para cada loja</h2><p>Defina a meta mensal em reais. O realizado acompanha as vendas importadas das filiais do Millennium.</p></div><button id="goals-new" class="button primary" type="button" hidden>Definir meta mensal</button></section>
         <form id="goals-filters" class="filters goals-filters"><div><label for="goals-month">Mês da meta</label><input id="goals-month" type="month" min="2000-01" max="2099-12" required></div><div><label for="goals-branch">Loja</label><select id="goals-branch"><option value="">Todas as autorizadas</option></select></div><div><label for="goals-state">Situação</label><select id="goals-state"><option value="">Todas</option><option value="sem_meta">Sem meta</option><option value="abaixo">Abaixo da meta</option><option value="atingida">Meta atingida</option><option value="sem_base">Meta zero</option></select></div><button class="button" type="submit"><span data-icon="refresh"></span>Atualizar</button></form>

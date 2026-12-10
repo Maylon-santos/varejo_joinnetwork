@@ -1,3 +1,4 @@
+import {criarComissoesUI} from './comissoes.js';
 import {criarMetasVendedoresUI} from './metas-vendedores.js';
 import {criarDashboardCrescimento} from './crescimento.js';
 import {criarSugestoesMetas} from './metas-crescimento.js';
@@ -26,7 +27,7 @@ let lastIndicators=null,permissoes=new Set(),isAdmin=false,userRole='',somentePr
 let destinoNotificacao=location.search;
 const pode=recurso=>permissoes.has(recurso);
 const podeConsolidado=()=>['Admin','Diretoria','Supervisao'].includes(userRole)&&!somenteProprias&&pode('consolidado:ler');
-const podePagina=next=>next==='notifications'?notificacoesLiberadas:['consolidated','growth','goals'].includes(next)?podeConsolidado():next==='products'?pode('produtos:ler'):next==='queue'?pode('fila:ler'):['permissions','users','employees'].includes(next)?isAdmin:next==='overview'?(pode('indicadores:ler')||pode('ranking:ler')):next==='quality'?(pode('vendas:ler')&&pode('conferencia:ler')):next==='customers'?(pode('clientes:ler')&&pode('vendas:ler')):next==='sales'&&pode('vendas:ler');
+const podePagina=next=>next==='commissions'?(['Admin','Diretoria','Supervisao'].includes(userRole)&&!somenteProprias&&pode('comissoes:ler')):next==='notifications'?notificacoesLiberadas:['consolidated','growth','goals'].includes(next)?podeConsolidado():next==='products'?pode('produtos:ler'):next==='queue'?pode('fila:ler'):['permissions','users','employees'].includes(next)?isAdmin:next==='overview'?(pode('indicadores:ler')||pode('ranking:ler')):next==='quality'?(pode('vendas:ler')&&pode('conferencia:ler')):next==='customers'?(pode('clientes:ler')&&pode('vendas:ler')):next==='sales'&&pode('vendas:ler');
 let detailAbort=null;const detailImageUrls=new Set();
 function clearDetailMedia(){detailAbort?.abort();$('photo-dialog').close();for(const url of detailImageUrls)URL.revokeObjectURL(url);detailImageUrls.clear();}
 async function api(path,options={}){
@@ -51,7 +52,7 @@ function exitSession(message=''){
  navegacao.fechar();
  notificacoesUI.limpar();notificacoesLiberadas=false;destinoNotificacao='';
  clearTimeout(filterTimer);filterTimer=null;clearRateWait();
- crescimento.limpar();evolucao.limpar();metasVendedores.limpar();
+ crescimento.limpar();evolucao.limpar();metasVendedores.limpar();comissoesUI.limpar();
  goalsGeneration++;goalsAbort?.abort();goalEditing=null;goalsData=null;$('goal-dialog').close();$('goal-value').value='';$('goals-status').textContent='';$('goals-count').textContent='';$('goals-branch').replaceChildren(new Option('Todas as autorizadas',''));$('goal-branch').replaceChildren(new Option('Selecione a loja',''));$('goals-state').value='';$('goals-new').hidden=true;for(const id of ['consolidated-body','consolidated-total','consolidated-metrics','goals-body','goals-metrics'])$(id).replaceChildren();userRole='';
  clearOverviewMedia();$('top-products-list').replaceChildren();$('products-list').replaceChildren();
  for(const id of ['monthly-body','monthly-total','payment-summary-body','payment-summary-total','stock-brand-body','stock-brand-total','stock-category-body','stock-category-total','top-products-status','payment-coverage','stock-summary-status'])$(id).replaceChildren();
@@ -74,7 +75,8 @@ $('login-form').addEventListener('submit',async e=>{
   $('user-role').textContent=me.usuario.role_nome||me.usuario.role;
   $('workspace-scope').textContent=me.usuario.somente_proprias_vendas?'Minhas vendas':'Filiais autorizadas';
   for(const button of document.querySelectorAll('[data-page]'))button.hidden=!podePagina(button.dataset.page);
-  const inicial=['overview','consolidated','sales','quality','queue','products','customers'].find(podePagina);
+  $('goals-nav-group').hidden=!podePagina('goals')&&!podePagina('commissions');
+  const inicial=['overview','consolidated','sales','quality','queue','products','customers','commissions'].find(podePagina);
   if(!inicial)throw new Error('Seu perfil ainda não possui recursos liberados. Entre em contato com o administrador.');
   $('user-email').textContent=me.usuario.email;$('branch').replaceChildren();$('employees-branch').replaceChildren();$('queue-branch').replaceChildren();$('queue-day').value=today();queueData=null;$('queue-report-branch').replaceChildren();$('queue-report-start').value=today();$('queue-report-end').value=today();$('queue-report-seller').replaceChildren(new Option('Todos os autorizados',''));$('queue-report-section').hidden=!pode('fila:relatorios');$('queue-report-pagination').hidden=true;
   for(const item of branches.filiais){const opt=el('option',branchLabel(item));opt.value=item.filial;$('branch').append(opt);$('employees-branch').append(opt.cloneNode(true));$('queue-branch').append(opt.cloneNode(true));$('queue-report-branch').append(opt.cloneNode(true));}
@@ -82,7 +84,7 @@ $('login-form').addEventListener('submit',async e=>{
   $('login-view').hidden=true;$('app-view').hidden=false;page=inicial;rankPage=1;salesPage=1;$('period').value='month';setPeriod();setPage(inicial,false);applyFilters();
   if(notificacoesLiberadas)notificacoesUI.iniciar(branches.filiais).catch(()=>showToast('As preferências de notificações estão temporariamente indisponíveis.'));
   if(destinoNotificacao)abrirNotificacao(destinoNotificacao);
-  clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(token&&!['permissions','users','employees','notifications'].includes(page)&&!document.hidden&&!$('detail-dialog').open&&!$('product-dialog').open&&!$('goal-dialog').open&&!$('seller-goal-dialog').open)loadData();},360000);
+  clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(token&&!['permissions','users','employees','notifications','commissions'].includes(page)&&!document.hidden&&!$('detail-dialog').open&&!$('product-dialog').open&&!$('goal-dialog').open&&!$('seller-goal-dialog').open)loadData();},360000);
  }catch(e){if(token){await api('/auth/logout',{method:'POST'}).catch(()=>{});token=null;}$('login-error').textContent=e.message;$('login-error').hidden=false;}
  finally{$('login-submit').disabled=false;$('login-submit').replaceChildren(document.createTextNode('Entrar no painel '),el('span','→'));}
 });
@@ -111,15 +113,17 @@ function setPage(next,load=true){
  evolucao.cancelar();clearOverviewMedia();clearEmployeePhotos();clearSellerPhotos();
  clearInterval(queueTimer);if(next==='queue')queueTimer=setInterval(()=>{if(token&&!document.hidden&&!queueBusy&&!$('queue-action-dialog').open)loadQueue(true);},30000);
  goalsGeneration++;goalsAbort?.abort();$('goal-dialog').close();goalEditing=null;crescimento.cancelar();metasVendedores.limpar();$('goals-stores').hidden=false;$('seller-goals-panel').hidden=true;document.querySelectorAll('[data-goals-mode]').forEach(b=>{b.classList.toggle('primary',b.dataset.goalsMode==='lojas');b.setAttribute('aria-pressed',String(b.dataset.goalsMode==='lojas'));});
- page=next;$('goals-panel').hidden=page!=='goals';$('notifications-panel').hidden=page!=='notifications';if(page==='growth')crescimento.abrir();$('growth-panel').hidden=page!=='growth';$('consolidated-panel').hidden=page!=='consolidated';$('branch').parentElement.hidden=page==='consolidated';salesPage=1;rankPage=1;customerPage=1;productPage=1;generation++;abort?.abort();
+ comissoesUI.cancelar();
+ page=next;$('commissions-panel').hidden=page!=='commissions';$('goals-panel').hidden=page!=='goals';$('notifications-panel').hidden=page!=='notifications';if(page==='growth')crescimento.abrir();$('growth-panel').hidden=page!=='growth';$('consolidated-panel').hidden=page!=='consolidated';$('branch').parentElement.hidden=page==='consolidated';salesPage=1;rankPage=1;customerPage=1;productPage=1;generation++;abort?.abort();
  $('products-panel').hidden=page!=='products';$('employees-panel').hidden=page!=='employees';
  for(const id of ['period','start-date','end-date'])$(id).parentElement.hidden=page==='products'&&$('products-mode').value==='catalogo';
- $('queue-panel').hidden=page!=='queue';$('customers-panel').hidden=page!=='customers';$('users-panel').hidden=page!=='users';$('permissions-panel').hidden=page!=='permissions';$('filters').hidden=['permissions','users','employees','queue','growth','notifications','goals'].includes(page);document.querySelector('.data-caption').hidden=['permissions','users','employees','queue','growth','notifications','goals'].includes(page);
- if(['permissions','users','employees','queue','growth','notifications','goals'].includes(page)){$('overview-panel').hidden=true;$('sales-panel').hidden=true;$('data-notice').hidden=true;}
- const info={goals:['Metas','Planeje o mês de cada loja e acompanhe a evolução das vendas.'],notifications:['Notificações','Escolha o que receber e acompanhe os resumos das suas filiais.'],growth:['Crescimento anual','Compare cada filial com o ano anterior e acompanhe a evolução mês a mês.'],consolidated:['Visão das filiais','Compare os resultados das filiais autorizadas e acompanhe as metas mensais.'],employees:['Funcionários','Administre as fotos dos vendedores por filial.'],products:['Produtos e estoque','Consulte o saldo atual e os produtos vendidos na loja.'],queue:['Lista da Vez','Organize a equipe e acompanhe os atendimentos da loja.'],customers:['Clientes','Consulte o cadastro e os contatos dos seus clientes.'],users:['Usuários','Gerencie os acessos da sua empresa.'],overview:['Visão geral','Um olhar completo sobre os resultados da sua loja.'],sales:['Movimentações','Acompanhe as operações e consulte os detalhes de cada venda.'],quality:['Conferência','Mais clareza para validar os números da sua loja.'],permissions:['Permissões por cargo','Defina o acesso de cada equipe nesta empresa.']}[page];
+ $('queue-panel').hidden=page!=='queue';$('customers-panel').hidden=page!=='customers';$('users-panel').hidden=page!=='users';$('permissions-panel').hidden=page!=='permissions';$('filters').hidden=['permissions','users','employees','queue','growth','notifications','goals','commissions'].includes(page);document.querySelector('.data-caption').hidden=['permissions','users','employees','queue','growth','notifications','goals','commissions'].includes(page);
+ if(['permissions','users','employees','queue','growth','notifications','goals','commissions'].includes(page)){$('overview-panel').hidden=true;$('sales-panel').hidden=true;$('data-notice').hidden=true;}
+ const info={commissions:['Comissões e premiações','Defina as regras por cargo, confira a apuração e acompanhe o fechamento mensal.'],goals:['Metas','Planeje o mês de cada loja e acompanhe a evolução das vendas.'],notifications:['Notificações','Escolha o que receber e acompanhe os resumos das suas filiais.'],growth:['Crescimento anual','Compare cada filial com o ano anterior e acompanhe a evolução mês a mês.'],consolidated:['Visão das filiais','Compare os resultados das filiais autorizadas e acompanhe as metas mensais.'],employees:['Funcionários','Administre as fotos dos vendedores por filial.'],products:['Produtos e estoque','Consulte o saldo atual e os produtos vendidos na loja.'],queue:['Lista da Vez','Organize a equipe e acompanhe os atendimentos da loja.'],customers:['Clientes','Consulte o cadastro e os contatos dos seus clientes.'],users:['Usuários','Gerencie os acessos da sua empresa.'],overview:['Visão geral','Um olhar completo sobre os resultados da sua loja.'],sales:['Movimentações','Acompanhe as operações e consulte os detalhes de cada venda.'],quality:['Conferência','Mais clareza para validar os números da sua loja.'],permissions:['Permissões por cargo','Defina o acesso de cada equipe nesta empresa.']}[page];
  $('page-title').textContent=info[0];$('breadcrumb-page').textContent=info[0];$('page-subtitle').textContent=info[1];
  $('mobile-menu-page').textContent=info[0];
  for(const button of document.querySelectorAll('[data-page]')){const active=button.dataset.page===page;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}
+ const grupoAtivo=['goals','commissions'].includes(page);$('goals-nav-toggle').classList.toggle('active',grupoAtivo);if(grupoAtivo){$('goals-nav-items').hidden=false;$('goals-nav-toggle').setAttribute('aria-expanded','true');}
  $('sales-title').textContent=page==='quality'?'Conferência das operações':'Todas as movimentações';
  $('sales-description').textContent=page==='quality'?'Diferenças identificadas no período selecionado.':'Consulte os valores e os itens de cada operação.';
  document.querySelector('.sales-options').hidden=page==='quality';$('quality-explanation').hidden=page!=='quality';$('quality-filter').hidden=page!=='quality';
@@ -129,6 +133,7 @@ for(const b of document.querySelectorAll('[data-page]'))b.addEventListener('clic
 $('review-notice').addEventListener('click',()=>setPage('quality'));
 async function loadData(){
  if(!token)return;
+ if(page==='commissions'){busy(false);await comissoesUI.abrir();return;}
  if(page==='notifications'){busy(false);notificacoesUI.abrir();return;}
  if(page==='growth'){await crescimento.carregar();return;}
  if(page==='goals'){if(metasVendedores.ativo())await metasVendedores.carregar();else await loadGoals();return;}
@@ -803,3 +808,6 @@ function abrirNotificacao(valor){
  if(['notificacoes','resumo','app'].includes(origem))history.replaceState(null,'','/');
 }
 const notificacoesUI=criarNotificacoesUI({api,ativo:()=>!!token&&page==='notifications',abrirDestino:abrirNotificacao});
+
+const comissoesUI=criarComissoesUI({api,estaNaPagina:()=>!!token&&page==='commissions',toast:showToast});
+$('goals-nav-toggle').addEventListener('click',()=>{const abrir=$('goals-nav-items').hidden;$('goals-nav-items').hidden=!abrir;$('goals-nav-toggle').setAttribute('aria-expanded',String(abrir));});

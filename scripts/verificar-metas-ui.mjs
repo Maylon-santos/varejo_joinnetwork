@@ -15,7 +15,7 @@ try{
  browser=await chromium.launch({channel:'chrome',headless:true});const errors=[];
  const page=async(width=1440)=>{const p=await browser.newPage({viewport:{width,height:1000}});p.on('pageerror',e=>errors.push(e.message));await p.clock.install({time:new Date('2026-11-27T15:00:00Z')});if(process.env.GOALS_UI_BASE)await p.route('**/api/v1/**',async route=>{const u=new URL(route.request().url()),r=await route.fetch({url:e.base+u.pathname+u.search});await route.fulfill({response:r});});return p;};
  const login=async(p,role='admin')=>{await p.goto(process.env.GOALS_UI_BASE||e.base);await p.fill('#email',role+'@fila.local');await p.fill('#password',e.senha);await p.click('#login-submit');await p.locator('#app-view').waitFor({state:'visible'});};
- const nav=async(p,name)=>{if(p.viewportSize().width<=760)await p.click('#mobile-menu-toggle');await p.locator('#primary-navigation [data-page="'+name+'"]').click();};
+ const nav=async(p,name)=>{if(p.viewportSize().width<=760)await p.click('#mobile-menu-toggle');if(name==='goals'&&await p.locator('#goals-nav-toggle').getAttribute('aria-expanded')==='false')await p.click('#goals-nav-toggle');await p.locator('#primary-navigation [data-page="'+name+'"]').click();};
  const row=(p,id)=>p.locator('#goals-body tr').filter({has:p.getByText('LOJA-'+id+' - LOJA EXEMPLO '+id,{exact:true})});
  const waitRows=async(p,n=10)=>{await p.waitForFunction(n=>document.querySelectorAll('#goals-body .goal-state').length===n,n);};
  const getMeta=async(id,mes='2026-11-01')=>(await e.pool.query('SELECT valor_centavos::text,versao FROM metas_filiais WHERE filial=$1 AND competencia=$2',[id,mes])).rows[0];

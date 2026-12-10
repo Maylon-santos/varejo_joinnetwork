@@ -1,6 +1,24 @@
-# Proposta de comissões e premiações por cargo
+# Comissões e premiações por cargo
 
-**Versão para avaliação de 10/12/2026.** O processo organiza regras mensais por loja e cargo, identifica os participantes e apresenta uma prévia antes do fechamento. Esta etapa define o funcionamento; o módulo ainda não está implementado ou ativado.
+**Implementação de 10/12/2026, validada em ambiente isolado.** Cadastros mensais por loja e cargo, prévia, aprovação, relatório para o DP e registro de pagamento. Publicado no piloto, com cadastros vazios. Não foram cadastradas regras comerciais reais.
+
+## Como utilizar
+
+1. Abra **Metas e Comissões → Comissões** e selecione loja e competência.
+2. Em **Regras por cargo**, cadastre comissão percentual ou premiação fixa. Escolha explicitamente o cargo e a base (loja ou vendas próprias), as condições e a situação da regra. Não há percentuais comerciais predefinidos.
+3. Em **Participantes**, vincule pelo código Millennium da loja ou cadastre uma pessoa sem vendas próprias para regras baseadas na loja. Informe cargo, participação e eventual ajuste justificado.
+4. Em **Apuração e fechamento**, confira os valores e abra a memória de cálculo de cada pessoa. Resolva as pendências de vendas, metas, regras e códigos. A competência precisa estar encerrada e os checkpoints de vendas/cancelamentos precisam alcançar o fim do mês.
+5. Clique em **Aprovar fechamento**. Confirme a conferência integral com o ERP e o critério comercial, informando uma referência. Uma prévia alterada exige nova consulta antes da aprovação.
+6. Baixe o relatório CSV aprovado, encaminhe pelo canal da empresa e use **Registrar envio ao DP** para informar destinatário, canal e referência. O painel não envia e-mails automaticamente. Se o relatório substituir outro, confirme que a correção foi comunicada ao DP.
+7. Depois do pagamento, use **Registrar pagamento** com data e referência. Esta ação registra o total do fechamento; não executa transferência nem integra a folha.
+
+**Meses posteriores:** em Regras por cargo, use **Aplicar aos próximos meses**, escolha até qual mês (até doze posteriores), gere a prévia e selecione os destinos. Meses com regras existentes ficam desmarcados; selecioná-los confirma a substituição. Meses fechados ficam protegidos. Apenas as regras são copiadas; participantes e ajustes de cada mês são preservados.
+
+**Acesso inicial:** somente o perfil administrativo recebe as cinco permissões novas. Diretoria e Supervisão podem receber autorizações explícitas e separadas de consulta, cadastro, aprovação/reabertura, envio ao DP e pagamento, sempre com filiais atribuídas. O acesso a Metas não libera remuneração. Não há consulta individual pelo vendedor nesta entrega. O cadastro manual sem código Millennium é mensal; não há associação automática da pessoa entre meses ou lojas pelo nome.
+
+**Limites desta entrega:** uma comissão por cargo/loja/mês; prêmios distintos acumulam e faixas do mesmo grupo concedem somente a maior faixa elegível, com condições e valores crescentes. Não há rateio por pessoa/dias, cálculo automático de devoluções, pagamento parcial, envio automático ao DP ou ajuste automático de diferenças após pagamento. O fechamento pago é preservado; diferenças exigem lançamento manual justificado em outra competência, com referência ao fechamento original na justificativa. Não há baixa bancária automática.
+
+A aprovação utiliza os cabeçalhos de vendas S não canceladas, por data da operação, e não subtrai entradas E. A empresa confirma esse critério para o fechamento depois de conferir descontos, frete e devoluções. Cobertura por checkpoint não substitui essa conferência. Os detalhes abaixo registram o processo e os critérios comerciais a configurar em cada implantação.
 
 ## O que foi solicitado
 
@@ -13,12 +31,11 @@ As bases de cálculo, percentuais, condições e valores abaixo são propostas p
 
 ## Organização no painel
 
-Criar **Menu → Comissões e premiações**, com quatro abas:
+Acessar **Menu → Metas e Comissões**, com os submenus **Metas** e **Comissões**. Em Comissões há três abas:
 
 | Aba | Finalidade |
 | --- | --- |
-| Comissões por cargo | Definir o percentual e a base de cálculo de cada cargo |
-| Premiações por cargo | Definir o prêmio e as condições para recebê-lo |
+| Regras por cargo | Definir comissões percentuais, premiações fixas, bases e condições |
 | Participantes | Vincular cada pessoa à loja e ao cargo do mês |
 | Apuração | Consultar a prévia, conferir pendências, aprovar, enviar ao DP e registrar o pagamento |
 
@@ -160,7 +177,7 @@ Cartões por seleção: **base de vendas, comissão prevista, premiação previs
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pessoa identificada na loja | Cargo do mês | Valor considerado e origem loja/próprias | Percentual e valor | Condições e valor | Valor e justificativa | Soma das parcelas | Prévia, pendente, aprovada, enviada ao DP ou pagamento registrado |
 
-Ao abrir uma linha, apresentar vendas incluídas e excluídas, metas utilizadas, condições atingidas ou pendentes, regra aplicada e histórico. Um relatório apenas consolidado não basta para conferir o pagamento de uma pessoa.
+Ao abrir uma linha, consultar a memória de cálculo por regra, com base de vendas, condições atingidas ou pendentes e valor. A conferência individual das operações utiliza as áreas Movimentações e Conferência do painel. O fechamento preserva as identificações e os dados utilizados no cálculo, incluindo operações excluídas, metas e versões; não depende de recalcular as vendas atuais.
 
 ## Exemplo de cálculo
 
@@ -178,7 +195,7 @@ O acesso será conferido no servidor em cada consulta e gravação. A eventual c
 
 Edição concorrente deve ser recusada quando outra pessoa já salvou uma versão mais recente. Repetir a mesma confirmação após falha de conexão não duplicará regras ou lançamentos. Desativar ou remover uma configuração preservará o histórico; não apagará fechamentos ou pagamentos.
 
-## Decisões para aprovar
+## Definições comerciais para cada implantação
 
 1. **Base por cargo:** gerente e subgerente sobre a loja; vendedor responsável e vendedor sobre vendas próprias, ou outra combinação?
 2. **Taxas:** quais percentuais por cargo e se dependem de atingir meta?
@@ -200,4 +217,4 @@ Edição concorrente deve ser recusada quando outra pessoa já salvou uma versã
 - Testar cancelamento tardio, falha de sincronização, pendências financeiras, revisão de metas/regras e ajustes auditados.
 - Validar permissões próprias e restrição por filial antes de utilizar dados reais ou registrar pagamentos.
 
-Referências do padrão existente: [Metas por loja](PROCESSO_METAS.md), [Metas por vendedor](METAS_VENDEDORES.md) e [Consistência das vendas](CONSISTENCIA_VENDAS.md). A implementação, as regras comerciais e a publicação permanecem pendentes desta avaliação.
+Referências do padrão existente: [Metas por loja](PROCESSO_METAS.md), [Metas por vendedor](METAS_VENDEDORES.md) e [Consistência das vendas](CONSISTENCIA_VENDAS.md). As regras reais, os participantes e os critérios de remuneração precisam ser definidos pela empresa antes do primeiro fechamento. A publicação técnica não homologa critérios financeiros, folha ou novas implantações SaaS.

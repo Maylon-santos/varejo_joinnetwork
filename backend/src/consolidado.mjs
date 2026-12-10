@@ -1,4 +1,5 @@
 import {criarMetasVendedores} from './metas-vendedores.mjs';
+import {criarComissoes} from './comissoes.mjs';
 import {ErroApi, elegivel} from './painel.mjs';
 import {validarDia} from './sincronizar-cancelamentos.mjs';
 import {centavos} from './reconciliar-venda.mjs';
@@ -61,6 +62,7 @@ export function criarConsolidado(pool,tenant,autorizadas,{hoje=hojeSaoPaulo}={})
  }
  return {
   ...criarMetasVendedores({escopo,transacao}),
+  ...criarComissoes({escopo,transacao,hoje}),
   previaCrescimento:async(user,filial,inicio,fim,crescimento)=>{
    if(!escopo(user,'metas:gerenciar').includes(filial))throw new ErroApi(403,'FILIAL_NAO_AUTORIZADA');
    const p=parametrosCrescimento(inicio,fim,crescimento);return transacao(db=>previaCrescimento(db,filial,p));

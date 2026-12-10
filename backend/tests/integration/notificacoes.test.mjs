@@ -37,6 +37,8 @@ test('teste é idempotente e exclusivo do aparelho da sessão, sem ativar resumo
 });
 test('agenda respeita 22h05, soma vendas elegíveis e não duplica por execução ou worker concorrente',async()=>{
  let now=new Date('2026-11-24T01:04:00Z');const enviados=[],e=await ambienteFila({push:{config,agora:()=>now,enviar:async(_s,p)=>{enviados.push(p);return {status:201};}}});try{
+  // O relógio simulado precisa valer também para a fila criada pelo PostgreSQL.
+  await e.control.query("ALTER TABLE notificacao_entregas ALTER COLUMN proxima_tentativa SET DEFAULT '2026-11-24T01:04:00Z'::timestamptz");
   await inscrever(e);await prefs(e);await e.pool.query("DELETE FROM operacoes WHERE filial=1");
   await e.pool.query("INSERT INTO operacoes(cod_operacao,tipo_operacao,filial,data_operacao,quantidade,valor_final_centavos,cancelada) VALUES(1,'S',1,'2026-11-23',95,1421658,false),(2,'S',1,'2026-11-23',20,9999,true),(3,'E',1,'2026-11-23',20,9999,false),(4,'S',1,'2026-11-23',20,9999,false)");await e.pool.query("INSERT INTO cancelamentos(cod_operacao,tipo_operacao,filial,data_cancelou) VALUES(4,'S',1,now())");
   await cobertura(e,'2026-11-23','2026-11-24T01:03:00Z');await e.notificacoes.executar();assert.equal(enviados.length,0);
@@ -46,6 +48,7 @@ test('agenda respeita 22h05, soma vendas elegíveis e não duplica por execuçã
 });
 test('coleta atrasada aguarda até 22h30 e envia um único resumo explicitamente parcial',async()=>{
  let now=new Date('2026-11-24T01:05:00Z');const enviados=[],e=await ambienteFila({push:{config,agora:()=>now,enviar:async(_s,p)=>{enviados.push(p);return {status:201};}}});try{
+  await e.control.query("ALTER TABLE notificacao_entregas ALTER COLUMN proxima_tentativa SET DEFAULT '2026-11-24T01:05:00Z'::timestamptz");
   await inscrever(e);await prefs(e);await e.notificacoes.executar();assert.equal(enviados.length,0);
   now=new Date('2026-11-24T01:30:00Z');await e.notificacoes.executar();assert.equal(enviados.length,1);assert.equal(enviados[0].parcial,true);assert.match(enviados[0].title,/parcial/);
   await cobertura(e,'2026-11-23','2026-11-24T01:31:00Z');now=new Date('2026-11-24T01:32:00Z');await e.notificacoes.executar();assert.equal(enviados.length,1);

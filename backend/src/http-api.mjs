@@ -69,6 +69,18 @@ export function criarServidor({auth,painel,filiais,notificacoes,gestaoPermissoes
     if(path==='/api/v1/notificacoes/historico'&&req.method==='GET')return enviar(200,await notificacoes.historico(user));
     throw new ErroApi(405,'METODO_NAO_PERMITIDO');
    }
+   if(path==='/api/v1/comissoes'||path.startsWith('/api/v1/comissoes/')){
+    if(!consolidado)throw new ErroApi(503,'CONSOLIDADO_INDISPONIVEL');
+    if(url.search)throw new ErroApi(400,'PARAMETRO_INVALIDO');
+    if(path==='/api/v1/comissoes'&&req.method==='GET')return enviar(200,await consolidado.listarComissoes(user));
+    const copia=/^\/api\/v1\/comissoes\/(\d+)\/(20\d{2}-\d{2})\/copiar\/(previa|confirmar)$/.exec(path);
+    if(copia){if(req.method!=='POST')throw new ErroApi(405,'METODO_NAO_PERMITIDO');const b=await lerJson(req,8192);return enviar(200,copia[3]==='previa'?await consolidado.previaCopiaComissoes(user,copia[1],copia[2],b):await consolidado.copiarComissoes(user,copia[1],copia[2],b,()=>auth.autenticar(token)));}
+    const c=/^\/api\/v1\/comissoes\/(\d+)\/(20\d{2}-\d{2})(?:\/(configurar|aprovar|reabrir|enviar_dp|registrar_pagamento))?$/.exec(path);
+    if(!c)throw new ErroApi(404,'ROTA_NAO_ENCONTRADA');
+    if(!c[3]&&req.method==='GET')return enviar(200,await consolidado.consultarComissoes(user,c[1],c[2]));
+    if(c[3]&&req.method==='POST')return enviar(200,await consolidado.alterarComissoes(user,c[1],c[2],c[3],await lerJson(req,131072),()=>auth.autenticar(token)));
+    throw new ErroApi(405,'METODO_NAO_PERMITIDO');
+   }
    if(path==='/api/v1/crescimento'||path==='/api/v1/consolidado'||path==='/api/v1/metas'||path.startsWith('/api/v1/metas/')){
     if(!['Admin','Diretoria','Supervisao'].includes(user.role))throw new ErroApi(403,'RECURSO_NAO_AUTORIZADO');
     if(!consolidado)throw new ErroApi(503,'CONSOLIDADO_INDISPONIVEL');

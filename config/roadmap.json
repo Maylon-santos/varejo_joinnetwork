@@ -257,8 +257,8 @@
     {
       "id": "R43",
       "titulo": "Comissões e premiações por cargo",
-      "status": "pendente",
-      "detalhe": "Proposta funcional elaborada em 10/12/2026 para avaliação: Gerente, Subgerente, Vendedor responsável e Vendedor; cadastro mensal por loja no padrão de Metas, participantes/cargo comercial separados do perfil de acesso, comissão percentual, prêmio por metas, prévia e fechamento auditado. Fluxo confirmado: cadastrar regras → vincular participantes → consultar prévia → conferir pendências → aprovar fechamento → enviar para o DP → registrar pagamento. Encaminhamento registra responsável, data, destinatário e versão; canal e formato a definir. Bases, taxas, condições, acumulação, participação e acessos ainda precisam de aprovação. Documento docs/PROCESSO_COMISSOES_PREMIACOES.md. Sem implementação, cadastro de regras reais, alteração financeira ou publicação."
+      "status": "validacao",
+      "detalhe": "Implementado em 10/12/2026: menu Metas e Comissões com submenus; regras mensais por cargo, comissões e premiações, participantes, prévia, pendências, aprovação auditada/versionada, relatório CSV e registro de envio ao DP, pagamento e cópia de regras com prévia até doze meses posteriores. Permissões próprias inicialmente Admin. 147 unitários, 156 integrações e Chrome 1440/390/320 aprovados, metas existentes preservadas. Publicado no piloto, imagem comissoes-20261210-r2: backup/migrations/HTTPS/leitura real conferidos, cadastros vazios, dados comerciais e metas preservados, notificações sem reinício e coletor remoto retomado. Evidência docs/validacao-comissoes.json. Regras reais e critérios financeiros dependem de cadastro e homologação da empresa; sem pagamento/folha ou envio automático. Manual docs/PROCESSO_COMISSOES_PREMIACOES.md."
     }
   ]
 }

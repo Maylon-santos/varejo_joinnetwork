@@ -38,7 +38,7 @@ try{
  assert.equal(await p.locator('.sidebar').isVisible(),true);
  assert.equal(await p.locator('#mobile-menu-toggle').isVisible(),false);
  assert.equal(await p.locator('#primary-navigation .nav-button:visible').count(),13);
- assert.equal(await p.locator('#primary-navigation [data-page="goals"]').isVisible(),true);
+ assert.equal(await p.locator('#goals-nav-toggle').textContent().then(t=>t.includes('Metas e Comissões')),true);await p.click('#goals-nav-toggle');assert.equal(await p.locator('#primary-navigation [data-page="goals"]').isVisible(),true);assert.equal(await p.locator('#primary-navigation [data-page="commissions"]').isVisible(),true);
  await p.screenshot({path:out+'/desktop.png'});
 
  const viewports=[];

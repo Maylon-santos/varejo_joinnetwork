@@ -4,6 +4,8 @@ export async function criarFrontend(root=new URL('../../frontend/',import.meta.u
  const files=new Map();
  for(const [path,file,type]of [
   ['/','index.html','text/html; charset=utf-8'],
+  ['/assets/comissoes.js','assets/comissoes.js','text/javascript; charset=utf-8'],
+  ['/assets/comissoes.css','assets/comissoes.css','text/css; charset=utf-8'],
   ['/assets/styles.css','assets/styles.css','text/css; charset=utf-8'],
   ['/assets/app.js','assets/app.js','text/javascript; charset=utf-8'],
   ['/assets/crescimento.js','assets/crescimento.js','text/javascript; charset=utf-8'],

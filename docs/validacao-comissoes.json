@@ -1,0 +1,64 @@
+{
+  "verificadoEm": "2026-12-10T16:31:00.979395+00:00",
+  "ambiente": "Piloto HTTPS e validação isolada com dados sintéticos",
+  "imagemFinal": "aeropostale-varejo-api:comissoes-20261210-r2",
+  "unitariosAprovados": 147,
+  "integracoesPostgresAprovadas": 156,
+  "interface": {
+    "data": "2026-12-10T16:30:31.700Z",
+    "ambiente": "Google Chrome instalado, controlado por Playwright",
+    "larguras": [
+      1440,
+      390,
+      320
+    ],
+    "menuMetasEComissoes": true,
+    "formularioRegrasEParticipantes": true,
+    "premiacaoPorMeta": true,
+    "copiaComPrevia": true,
+    "fechamentoEnvioPagamento": true,
+    "relatorioCsv": true,
+    "semOverflow": true,
+    "semErrosJavaScript": true,
+    "metasENavegacaoPreservadas": true,
+    "vendasPreservadas": true,
+    "perfilSomenteLeituraSemOutrosRecursos": true,
+    "logoutLimpaEstado": true
+  },
+  "publicacao": {
+    "publicadoEm": "2026-12-10T16:25:33.949030+00:00",
+    "imagem": "aeropostale-varejo-api:comissoes-20261210",
+    "apiSaudavel": true,
+    "assetsHTTPSConferidos": true,
+    "leituraRealSemCadastros": true,
+    "semRegrasParticipantesOuPagamentosCriados": true,
+    "migrations": [
+      "control/009_comissoes.sql",
+      "tenant/024_comissoes.sql"
+    ],
+    "dadosComerciaisEMetasPreservadosDuranteMigracao": true,
+    "permissoesNovasSomenteAdmin": true,
+    "outrosContainersPreservados": 28,
+    "workerRemotoRetomadoSemTrocaDeImagem": true,
+    "notificacoesSemReinicio": true,
+    "envsENginxPreservados": true,
+    "backupConferido": "backup-20261210T162415Z-VziHPV",
+    "diretorioOperacional": "/opt/aeropostale-varejo/artifacts/comissoes-20261210T162402Z"
+  },
+  "revisaoInterface": {
+    "publicadoEm": "2026-12-10T16:31:00.979395+00:00",
+    "imagem": "aeropostale-varejo-api:comissoes-20261210-r2",
+    "somenteInterface": true,
+    "apiSaudavel": true,
+    "assetsHTTPSConferidos": true,
+    "semMigrationAdicional": true,
+    "outrosContainersSemReinicio": 29,
+    "diretorioOperacional": "/opt/aeropostale-varejo/artifacts/comissoes-interface-20261210T163053Z"
+  },
+  "limites": [
+    "Nenhuma regra, participante, prêmio ou pagamento real cadastrado",
+    "Envio ao DP externo, seguido de registro com referência; sem disparo automático",
+    "Critério comercial e valores reais dependem da empresa",
+    "Homologação financeira e expansão SaaS continuam separadas"
+  ]
+}

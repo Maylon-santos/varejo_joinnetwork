@@ -1,5 +1,13 @@
 # Comece aqui — estado atual em 10/12/2026
 
+## Metas e Comissões — implementação de 10/12/2026
+
+- [x] Menu agrupado **Metas e Comissões → Metas / Comissões**, preservando as metas por loja e vendedor. Novo módulo mensal por loja: regras de comissão/premiação por cargo, participantes Millennium ou cadastro manual, prévia e memória de cálculo, pendências, aprovação com conferência comercial, relatório CSV para o DP, registro de envio, reabertura versionada e registro de pagamento. Cópia de regras para até doze meses posteriores com prévia e proteção; participantes/ajustes preservados.
+- [x] Autorizações próprias de consulta, cadastro, aprovação, DP e pagamento, inicialmente apenas Admin; cargos comerciais separados do perfil de acesso. Valores exatos, fontes aprovadas preservadas, concorrência, idempotência e auditoria. 147 unitários e 156 integrações PostgreSQL isoladas aprovados; telas de comissões, metas por vendedor e navegação em Chrome, inclusive 390/320 px, sem overflow ou erro JS. [Manual](docs/PROCESSO_COMISSOES_PREMIACOES.md).
+- [x] Publicado somente o módulo/API/interface, imagem `comissoes-20261210-r2`, com backup e migrations aditivas conferidos, consulta real e assets HTTPS aprovados. Dados comerciais e metas preservados, notificações e demais serviços sem reinício; coletor remoto retomado. [Evidência](docs/validacao-comissoes.json).
+- [ ] R43 em validação: cadastrar e homologar percentuais, bases, critérios e premiações reais com a empresa; sem regras financeiras predefinidas. DP por encaminhamento externo e registro com referência, sem disparo automático, folha ou execução bancária. Não conclui homologação financeira ou SaaS; JoinSales preservado.
+
+
 ## Comissões e premiações por cargo — proposta de 10/12/2026
 
 - [x] Processo funcional preparado para avaliação, seguindo o padrão mensal de Metas por loja: comissões e premiações por Gerente, Subgerente, Vendedor responsável e Vendedor; participantes, prévia, fechamento e histórico. Cargo comercial separado do perfil de acesso. Fluxo ajustado conforme solicitado: aprovação → envio ao DP → registro do pagamento, com responsável, data e versão do fechamento. [Proposta](docs/PROCESSO_COMISSOES_PREMIACOES.md).

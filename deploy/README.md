@@ -1,5 +1,18 @@
 # Operação do piloto publicado
 
+## Comissões e menu Metas e Comissões — 10/12/2026
+
+Módulo interno mensal por loja: regras por cargo, comissão percentual, premiação por metas, participantes e ajustes justificados, prévia, aprovação com fontes preservadas, relatório CSV, registro externo de envio ao DP e registro de pagamento. Não envia mensagens ao DP nem efetua transferência/folha. Regras e participantes iniciam vazios; critérios e valores reais dependem da empresa. Manual: [Comissões e premiações](../docs/PROCESSO_COMISSOES_PREMIACOES.md).
+
+Migrations aditivas `control/009_comissoes.sql` e `tenant/024_comissoes.sql`. As permissões `comissoes:ler`, `comissoes:gerenciar`, `comissoes:aprovar`, `comissoes:dp` e `comissoes:pagar` são concedidas inicialmente somente a Admin. Diretoria/Supervisão dependem de concessão explícita e filiais atribuídas; permissão de Metas não libera remuneração. A API pública de integrações permanece independente.
+
+Publicação principal: imagem `aeropostale-varejo-api:comissoes-20261210`, sobre a imagem anterior `cores-imagens-20261128`, alterando somente os arquivos do módulo/menu. Backup `backup-20261210T162415Z-VziHPV`, COMPLETE/checksums conferidos; API e coletor brevemente pausados para backup/migrations. Hashes de operações, itens, cancelamentos e metas preservados durante a alteração. Nova API saudável, assets HTTPS e consulta real de leitura conferidos; cadastros de comissões vazios. Outros 28 containers, notificações, Nginx e envs preservados; coletor remoto retomado na imagem `entradas-fiscais-20261207`. Worker local desativado.
+
+Arquivos/override anteriores e resultado em `/opt/aeropostale-varejo/artifacts/comissoes-20261210T162402Z`. Para retorno, restaurar esses arquivos/override e subir **somente api** com `bash deploy/integracoes-hostgator.sh up -d --no-build --no-deps --wait api`. Preservar migrations aditivas, permissões e quaisquer cadastros/fechamentos criados depois da publicação; não restaurar bancos ou remover histórico. Conferir que o coletor remoto está ativo, sem executar um coletor local.
+
+A imagem final é `aeropostale-varejo-api:comissoes-20261210-r2`, publicada às 13h31 de São Paulo; arquivos anteriores da revisão em `/opt/aeropostale-varejo/artifacts/comissoes-interface-20261210T163053Z`. A revisão final de interface permite login de um perfil com somente `comissoes:ler` e limpa a aba/estado ao sair da conta. A imagem final e a conferência dessa revisão estão em [evidência de comissões](../docs/validacao-comissoes.json). Não houve nova migration nem reinício dos workers nessa revisão. Validações locais: `npm test`, suíte de integração em bancos descartáveis com permissão de criar papéis e `node --env-file=.env scripts/verificar-comissoes-ui.mjs`; o script usa dados fictícios e nunca publica relatórios ou pagamentos reais. Testes de notificações usam relógio PostgreSQL alinhado à data simulada somente nos schemas de teste.
+
+
 ## Entradas fiscais e recuperação da AERO-015 — 07/12/2026
 
 Coletor atual: `aeropostale-varejo-sync-worker:entradas-fiscais-20261207`, publicado às 07h04 de São Paulo, com `deploy/Dockerfile.worker-entradas` sobre `conciliacao-20261130`. Mudanças restritas a `vendas.mjs` e `duplicados-entrada.mjs`; entradas E repetidas com diferenças exclusivamente fiscais permanecem únicas, com nota não eleita e versões preservadas. Vendas S e demais conflitos continuam bloqueados. [Política](../docs/DUPLICADOS_ENTRADAS.md).

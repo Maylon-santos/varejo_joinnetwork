@@ -1,5 +1,10 @@
 import {ErroApi} from './painel.mjs';
 export const recursos=[
+ {codigo:'comissoes:ler',nome:'Consultar comissões e premiações'},
+ {codigo:'comissoes:gerenciar',nome:'Cadastrar regras e participantes de comissões'},
+ {codigo:'comissoes:aprovar',nome:'Aprovar e reabrir fechamento de comissões'},
+ {codigo:'comissoes:dp',nome:'Registrar envio das comissões ao DP'},
+ {codigo:'comissoes:pagar',nome:'Registrar pagamento de comissões'},
  {codigo:'consolidado:ler',nome:'Dashboard consolidado (Admin, Diretoria e Supervisão)'},
  {codigo:'metas:gerenciar',nome:'Cadastrar metas por filial (Admin, Diretoria e Supervisão)'},
  {codigo:'produtos:ler',nome:'Consultar produtos e seus indicadores de venda'},
@@ -20,6 +25,8 @@ export function validarPerfil(role,body){
  const campos=['nome','permissoes','todas_filiais','somente_proprias_vendas'];
  if(Object.keys(body).some(k=>!campos.includes(k))||typeof body.nome!=='string'||!body.nome.trim()||body.nome.trim().length>80||typeof body.todas_filiais!=='boolean'||typeof body.somente_proprias_vendas!=='boolean'||!Array.isArray(body.permissoes)||body.permissoes.some(p=>!recursos.some(r=>r.codigo===p)))throw new ErroApi(400,'PERFIL_INVALIDO');
  const permissoes=[...new Set(body.permissoes)];
+ if(permissoes.some(p=>p.startsWith('comissoes:'))&&(!['Diretoria','Supervisao'].includes(role)||body.somente_proprias_vendas))throw new ErroApi(400,'COMISSOES_CARGO_INVALIDO');
+ if(permissoes.some(p=>p.startsWith('comissoes:')&&p!=='comissoes:ler')&&!permissoes.includes('comissoes:ler'))throw new ErroApi(400,'COMISSOES_REQUER_LEITURA');
  if(permissoes.some(p=>['consolidado:ler','metas:gerenciar'].includes(p))&&(!['Diretoria','Supervisao'].includes(role)||body.somente_proprias_vendas))throw new ErroApi(400,'CONSOLIDADO_CARGO_INVALIDO');
  if(permissoes.includes('metas:gerenciar')&&!permissoes.includes('consolidado:ler'))throw new ErroApi(400,'METAS_REQUER_CONSOLIDADO');
  if(permissoes.includes('estoque:ler')&&!permissoes.includes('produtos:ler'))throw new ErroApi(400,'ESTOQUE_REQUER_PRODUTOS');
