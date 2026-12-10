@@ -1,0 +1,188 @@
+# Proposta de comissões e premiações por cargo
+
+**Versão para avaliação de 10/12/2026.** O processo organiza regras mensais por loja e cargo, identifica os participantes e apresenta uma prévia antes do fechamento. Esta etapa define o funcionamento; o módulo ainda não está implementado ou ativado.
+
+## O que foi solicitado
+
+- Comissões definidas por cargo: **Gerente, Subgerente, Vendedor responsável e Vendedor**.
+- Premiações também configuradas por cargo.
+- Cadastros no mesmo padrão de Metas: loja, mês, formulário, acompanhamento, edição e histórico.
+
+As bases de cálculo, percentuais, condições e valores abaixo são propostas para aprovação. Nenhuma taxa ou premiação real foi definida.
+
+## Organização no painel
+
+Criar **Menu → Comissões e premiações**, com quatro abas:
+
+| Aba | Finalidade |
+| --- | --- |
+| Comissões por cargo | Definir o percentual e a base de cálculo de cada cargo |
+| Premiações por cargo | Definir o prêmio e as condições para recebê-lo |
+| Participantes | Vincular cada pessoa à loja e ao cargo do mês |
+| Apuração | Consultar a prévia, conferir pendências e aprovar o fechamento |
+
+Usar os mesmos componentes de Metas: seletor de loja por código e nome, competência mensal, filtros, cartões de resumo, tabelas e formulário em janela adaptada ao celular. A competência é independente dos filtros de outros dashboards.
+
+O mês completo define a regra. Um intervalo parcial acompanha o resultado até aquela data: a comissão prevista usa a base vendida no intervalo, mantendo o percentual cadastrado. O filtro não rateia a meta mensal nem o valor fixo do prêmio.
+
+## Comissão e premiação
+
+**Comissão** é o percentual aplicado à base de vendas escolhida para o cargo. **Premiação** é um valor adicional condicionado a um resultado, como atingir a meta de vendas, PA ou ticket médio.
+
+Proposta inicial: permitir comissão e premiação no mesmo mês. O relatório apresenta os dois valores separadamente e mostra o total previsto por pessoa. O fechamento aprovado registra valores a pagar; pagamento bancário ou integração com a folha ficam fora desta primeira etapa.
+
+## Bases sugeridas por cargo
+
+| Cargo | Base de comissão sugerida | Referência de meta para premiação |
+| --- | --- | --- |
+| Gerente | Vendas válidas da loja | Meta mensal da loja |
+| Subgerente | Vendas válidas da loja | Meta mensal da loja |
+| Vendedor responsável | Vendas próprias como proposta inicial; confirmar se sua função deve usar o resultado da loja | Meta individual ou da loja, conforme a escolha |
+| Vendedor | Vendas próprias na filial | Metas individuais de vendas, PA e ticket médio |
+
+O formulário permite escolher **Vendas da loja** ou **Vendas próprias**; a tabela acima orienta o preenchimento e não substitui a decisão comercial. Para um cargo baseado na loja, cada participante elegível recebe o cálculo da regra. Não há divisão automática entre pessoas do mesmo cargo. Se a intenção for um valor coletivo a repartir, a regra de rateio precisa ser definida antes da implementação.
+
+As vendas próprias usam filial e código do vendedor no Millennium. O nome exibido serve para consulta, não para associar vendas entre pessoas ou filiais.
+
+## Cadastro da comissão por cargo
+
+1. Selecionar a loja e o mês em **Comissões por cargo**.
+2. Clicar em **Definir comissão** e escolher um dos quatro cargos.
+3. Escolher a base: **Vendas da loja** ou **Vendas próprias**.
+4. Informar o percentual de comissão.
+5. Definir se a comissão é independente da meta ou depende de atingir a meta associada à base.
+6. Conferir os participantes alcançados pela regra e a simulação do mês.
+7. Clicar em **Salvar regra**.
+
+| Campo | Comportamento proposto |
+| --- | --- |
+| Loja e mês | Obrigatórios e explícitos, como no cadastro de Metas |
+| Cargo | Gerente, Subgerente, Vendedor responsável ou Vendedor |
+| Base de vendas | Loja ou próprias; obrigatória |
+| Percentual | Informado com até duas casas decimais; campo vazio não significa zero |
+| Condição | Sem condição de meta ou atingir a meta mensal associada |
+| Situação | Ativa ou desativada para aquela competência |
+
+Haverá uma regra de comissão por loja, mês e cargo. O percentual pode variar entre cargos, lojas e meses. Percentual zero é uma configuração explícita; ausência de regra aparece como **Sem regra**, sem presumir percentual zero.
+
+Proposta de cálculo: **comissão = base válida × percentual**. Somar a base em centavos e arredondar o resultado final para centavos por pessoa, regra e competência, sem somar arredondamentos por venda.
+
+Quando houver condição de meta, a referência será a meta mensal já cadastrada em Metas. Meta ausente ou igual a zero deixa essa condição pendente; não equivale a 100% de atingimento. Na opção sem condição de meta, a ausência de meta não impede calcular a comissão.
+
+## Cadastro da premiação por cargo
+
+1. Selecionar loja e mês em **Premiações por cargo**.
+2. Clicar em **Cadastrar premiação**, informar seu nome e escolher o cargo.
+3. Escolher o resultado avaliado: loja ou vendedor.
+4. Escolher as condições e o percentual de atingimento exigido para cada meta aplicável.
+5. Informar o valor do prêmio em reais.
+6. Conferir participantes, referências e prévia; clicar em **Salvar premiação**.
+
+| Campo | Exemplo ilustrativo |
+| --- | --- |
+| Nome | Resultado mensal |
+| Cargo | Vendedor |
+| Resultado avaliado | Individual |
+| Condição de vendas | Atingir pelo menos 100% da meta individual |
+| Condições adicionais | PA e/ou ticket médio, quando escolhidos e com metas cadastradas |
+| Valor do prêmio | Valor em reais informado no cadastro |
+| Acumular com outros prêmios | Sim ou não, com a combinação explicitada na prévia |
+
+Proposta inicial: **valor fixo por participante elegível**, com condições ligadas às metas já existentes. Metas de PA e ticket são individuais no painel atual; uma premiação por loja usará a meta de vendas da loja nesta etapa.
+
+Quando uma premiação exigir vários indicadores, **todos deverão ser atingidos**. Meta ausente, zero ou indicador indisponível deixa a condição pendente; não libera nem reprova automaticamente o participante. PA e ticket usam as somas do período, sem média de médias.
+
+Prêmios diferentes poderão ser acumuláveis se isso estiver definido no cadastro. Se houver faixas da mesma premiação, como 100% e 110% da meta, a proposta é considerar somente a maior faixa atingida. Configurações sobrepostas sem regra de acumulação deverão ser resolvidas antes de salvar ou fechar a apuração.
+
+## Participantes e cargo do mês
+
+O **cargo comercial para comissão** será um vínculo próprio, separado do perfil de acesso ao painel. Ser gerente na regra de comissão não concede permissões de administração. A função em texto livre hoje informada nas metas individuais não será convertida automaticamente em um desses cargos.
+
+O cadastro mensal do participante terá loja, identificação da pessoa, cargo e situação de participação. O código Millennium será obrigatório para bases individuais. Quem recebe pelo resultado da loja poderá ser cadastrado mesmo sem vendas próprias ou usuário de login; será necessário um identificador interno estável.
+
+O painel atual lista vendedores a partir do histórico de operações. Por isso, incorporar gerentes sem vendas exige esse cadastro complementar; não basta usar a lista de quem vendeu no mês.
+
+Proposta inicial: um cargo por participante, loja e mês. Troca de cargo durante o mês, admissão, férias, afastamento ou transferência exigem revisão da participação e ajuste manual justificado. **Não haverá rateio automático por dias** nem inferência da admissão a partir das vendas. Uma troca no mês não poderá gerar duas comissões sobre a mesma base sem tratamento explícito.
+
+Um mesmo código de vendedor em filiais diferentes continuará sendo tratado no escopo de cada filial. Associação de uma mesma pessoa entre lojas exigirá confirmação; não haverá união por nome.
+
+## Cadastro para meses posteriores
+
+Seguir a experiência das metas em lote: escolher **Aplicar até**, gerar uma prévia por mês e confirmar apenas os meses selecionados, até doze competências.
+
+A cópia repete a configuração da regra, sem aumentar percentuais, copiar resultados ou renovar pagamentos. Meses com regra existente ficam desmarcados; substituir exige confirmação explícita. Competências aprovadas ou pagas não serão sobrescritas. Cada mês usa suas próprias metas e participantes; faltas de configuração aparecem na prévia. Não haverá renovação agendada.
+
+## Apuração e fechamento
+
+Fluxo proposto: **cadastrar regras → vincular participantes → acompanhar prévia → conferir pendências → aprovar fechamento → registrar pagamento**.
+
+| Situação | O que representa |
+| --- | --- |
+| Em apuração | Prévia do mês aberto, sujeita a sincronizações e alterações de regras |
+| Aguardando conferência | Há regra, vínculo, meta ou informação comercial que impede aprovar |
+| Aprovada | Base, metas, regras, participantes e valores registrados para o fechamento |
+| Pagamento registrado | Responsável informou data e referência do pagamento, preservando o fechamento |
+
+Salvar uma regra de um mês aberto torna a configuração vigente para a prévia, como ocorre nas metas. Aprovar o fechamento é uma ação separada: ela exige competência encerrada e pendências resolvidas. O sistema mostrará a última sincronização e o período efetivamente coberto. Checkpoints atualizados, sozinhos, não comprovam que as vendas coincidem com o ERP.
+
+O fechamento guardará a versão das regras e metas, as operações consideradas, os participantes, ajustes e os valores finais, com responsável e horário. Alterar uma regra ou meta durante o mês recalcula a prévia e exige nova revisão. Depois da aprovação, mudanças não recalculam silenciosamente o valor fechado.
+
+Uma competência aprovada poderá ser reaberta por pessoa autorizada, com motivo e nova versão. Se já houver pagamento registrado, uma diferença será apresentada como ajuste separado para aprovação em competência aberta, com referência ao fechamento original. Não haverá desconto ou cobrança automática.
+
+## Origem das vendas e cuidados na apuração
+
+Proposta de competência: usar a **data da operação recebida do Millennium**, dentro do mês e da filial selecionados. Usar data de faturamento, recebimento ou emissão fiscal será outra regra, caso a empresa prefira esses critérios.
+
+- Vendas canceladas, inclusive por evento recebido separadamente, ficam fora da base.
+- Vendas sem código de vendedor ficam destacadas: podem compor a base da loja quando válidas, mas não serão atribuídas a uma pessoa fictícia.
+- A prévia mostra pendências de conferência da base utilizada. Não excluir silenciosamente operações para fazer o resultado parecer conciliado. Divergências relevantes e ausência de cobertura impedem aprovar o fechamento até sua resolução.
+- Bruto/líquido, descontos, frete e devoluções precisam de critério comercial aprovado para comissão. O painel atual usa valores dos cabeçalhos de vendas S não canceladas e não subtrai entradas E como devoluções. Esse comportamento não define automaticamente a base final de remuneração.
+- Cancelamento ou devolução identificado depois de um fechamento gera uma diferença para revisão. Entradas E não produzirão estorno de comissão sem identificação e vínculo válidos com a operação original.
+- Ajustes manuais serão lançamentos separados, com valor, justificativa e autoria; não modificarão as vendas do ERP para alterar uma comissão.
+
+## Informações para acompanhar
+
+Cartões por seleção: **base de vendas, comissão prevista, premiação prevista, total previsto e participantes com pendência**. Resultados provisórios e aprovados serão apresentados separadamente.
+
+| Participante | Cargo | Base de cálculo | Comissão | Premiação | Ajustes | Total | Situação |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Pessoa identificada na loja | Cargo do mês | Valor considerado e origem loja/próprias | Percentual e valor | Condições e valor | Valor e justificativa | Soma das parcelas | Prévia, pendente, aprovada ou paga |
+
+Ao abrir uma linha, apresentar vendas incluídas e excluídas, metas utilizadas, condições atingidas ou pendentes, regra aplicada e histórico. Um relatório apenas consolidado não basta para conferir o pagamento de uma pessoa.
+
+## Exemplo de cálculo
+
+**Valores e percentuais fictícios, apenas para avaliar o processo.**
+
+Uma pessoa no cargo Vendedor teve R$ 50.000,00 em vendas próprias válidas. Com uma comissão de 1%, o valor previsto é R$ 500,00. Se houver prêmio de R$ 300,00 por atingir a meta individual e a condição for cumprida, o total previsto será R$ 800,00, antes de ajustes.
+
+Uma pessoa no cargo Gerente, com base nas vendas da loja de R$ 200.000,00 e comissão ilustrativa de 0,20%, teria R$ 400,00 previstos. Isso não depende do código do gerente nas vendas da equipe. Se duas pessoas tiverem a mesma regra com participação integral, a prévia mostrará R$ 400,00 para cada uma; um rateio coletivo exigirá outra definição.
+
+## Acesso e histórico
+
+Proposta: manter a experiência de administração das Metas e os vínculos de filiais, com autorização específica para consultar valores, editar regras e aprovar fechamentos. Permissão de cadastrar metas não deverá liberar remuneração automaticamente.
+
+O acesso será conferido no servidor em cada consulta e gravação. A eventual consulta de resultados pelo próprio vendedor dependerá de permissão específica e ficará limitada à pessoa corretamente vinculada, sem expor remuneração da equipe.
+
+Edição concorrente deve ser recusada quando outra pessoa já salvou uma versão mais recente. Repetir a mesma confirmação após falha de conexão não duplicará regras ou lançamentos. Desativar ou remover uma configuração preservará o histórico; não apagará fechamentos ou pagamentos.
+
+## Decisões para aprovar
+
+1. **Base por cargo:** gerente e subgerente sobre a loja; vendedor responsável e vendedor sobre vendas próprias, ou outra combinação?
+2. **Taxas:** quais percentuais por cargo e se dependem de atingir meta?
+3. **Premiações:** valores fixos por pessoa, condições de vendas/PA/ticket, faixas e possibilidade de acumulação?
+4. **Pessoas do mesmo cargo:** cada uma recebe integralmente a regra ou existe divisão de um valor coletivo?
+5. **Base comercial:** qual valor usar para descontos, frete, cancelamentos e devoluções, incluindo eventos após fechamento?
+6. **Participação parcial:** confirmar ajuste manual para mudança de cargo, admissão, férias e afastamento, sem proporcionalidade automática.
+7. **Fechamento e acesso:** quem consulta, configura, aprova, reabre e registra pagamento?
+
+## Critérios para a implementação
+
+- Conferir a experiência em computador e celular contra o padrão de Metas.
+- Testar independência entre lojas, cargos, pessoas e competências, incluindo bases da loja e individuais.
+- Validar valores exatos, arredondamento, ausência de regra, percentual zero, meta ausente/zero e combinação de prêmios.
+- Impedir pagamento duplicado, associação por nome, soma de cargos sobrepostos e alteração silenciosa de fechamento.
+- Testar cancelamento tardio, falha de sincronização, pendências financeiras, revisão de metas/regras e ajustes auditados.
+- Validar permissões próprias e restrição por filial antes de utilizar dados reais ou registrar pagamentos.
+
+Referências do padrão existente: [Metas por loja](PROCESSO_METAS.md), [Metas por vendedor](METAS_VENDEDORES.md) e [Consistência das vendas](CONSISTENCIA_VENDAS.md). A implementação, as regras comerciais e a publicação permanecem pendentes desta avaliação.

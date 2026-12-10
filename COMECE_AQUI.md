@@ -1,4 +1,10 @@
-# Comece aqui — estado atual em 07/12/2026
+# Comece aqui — estado atual em 10/12/2026
+
+## Comissões e premiações por cargo — proposta de 10/12/2026
+
+- [x] Processo funcional preparado para avaliação, seguindo o padrão mensal de Metas por loja: comissões e premiações por Gerente, Subgerente, Vendedor responsável e Vendedor; participantes, prévia, fechamento e histórico. Cargo comercial separado do perfil de acesso. [Proposta](docs/PROCESSO_COMISSOES_PREMIACOES.md).
+- [ ] R43: aprovar bases por cargo, percentuais, prêmios/condições/acumulação, participação parcial, critério comercial e acessos; depois implementar e validar. Nenhum módulo ativado, regra real cadastrada, cálculo financeiro executado ou ambiente publicado nesta etapa. JoinSales preservado.
+
 
 ## AERO-015: vendas de dezembro recuperadas — 07/12/2026
 

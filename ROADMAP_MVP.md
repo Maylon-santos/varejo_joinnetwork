@@ -1,5 +1,11 @@
 # Roadmap — Aeropostale Varejo
 
+## Comissões e premiações por cargo — proposta de 10/12/2026
+
+- [x] Processo funcional preparado para avaliação, seguindo o padrão mensal de Metas por loja: comissões e premiações por Gerente, Subgerente, Vendedor responsável e Vendedor; participantes, prévia, fechamento e histórico. Cargo comercial separado do perfil de acesso. [Proposta](docs/PROCESSO_COMISSOES_PREMIACOES.md).
+- [ ] R43: aprovar bases por cargo, percentuais, prêmios/condições/acumulação, participação parcial, critério comercial e acessos; depois implementar e validar. Nenhum módulo ativado, regra real cadastrada, cálculo financeiro executado ou ambiente publicado nesta etapa. JoinSales preservado.
+
+
 ## AERO-015: vendas de dezembro recuperadas — 07/12/2026
 
 - [x] Causa confirmada: quatro entradas E com versões fiscais diferentes na rota de movimentações bloqueavam a sincronização desde 02/12. Tratamento restrito preserva operação única e todas as versões, sem eleger documento; demais campos exigem igualdade exata. Vendas S conflitantes e qualquer conflito financeiro continuam bloqueados. [Processo](docs/DUPLICADOS_ENTRADAS.md).
@@ -343,7 +349,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 <!-- KANBAN:INICIO -->
 ## Kanban — progresso das tarefas
 
-28 de 42 tarefas deste quadro concluídas. Atualização: 2026-11-30. A contagem não representa prazo ou esforço.
+28 de 43 tarefas deste quadro concluídas. Atualização: 2026-12-10. A contagem não representa prazo ou esforço.
 
 | A fazer | Em andamento | Em validação | Concluído |
 | --- | --- | --- | --- |
@@ -352,7 +358,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 | R20 — SaaS: provisionamento, planos e cobrança | R19 — Produtos, estoque e indicadores adicionais | — | R03 — Publicação com HTTPS e backup diário |
 | R39 — Metas por vendedor e produto/classificação | R22 — Definir bruto, líquido e devoluções | — | R04 — Correções de celular e fotos |
 | R41 — Data de entrada e dias sem venda no estoque | R25 — Completar preços e pagamentos do histórico | — | R05 — Clientes importados junto com a venda |
-| — | R26 — Completar identificação e aniversários do histórico | — | R06 — Homologação de ITUPEVA |
+| R43 — Comissões e premiações por cargo | R26 — Completar identificação e aniversários do histórico | — | R06 — Homologação de ITUPEVA |
 | — | R29 — Vendas por hora nos dashboards | — | R07 — Autorizar 14 filiais no mesmo ambiente |
 | — | R31 — API externa e webhooks de vendas | — | R08 — Exibir COD_FILIAL no seletor |
 | — | R42 — Consistência e reconciliação do ERP | — | R09 — Sincronizar cadastro por trans_id |
@@ -392,6 +398,7 @@ Uso: [Exportações CSV](docs/EXPORTACAO_CSV.md). Evidência: `docs/validacao-ex
 - [ ] **R39 — Metas por vendedor e produto/classificação:** Pedido de 27/11: etapas posteriores à meta mensal por loja (R27). Definir vendedor por filial/código Millennium e produto/SKU ou classificação confirmada, período, reais/unidades, atribuição histórica, descontos/devoluções e dupla contagem. Não implementadas nesta primeira entrega; não dividir automaticamente metas de lojas. Plano: docs/PROCESSO_METAS.md.
 - [ ] **R41 — Data de entrada e dias sem venda no estoque:** Verificação em 28/11: data de entrada não persistida; atualização ERP/consulta não a substituem. Três SKUs retornaram primeira_entrada na CONSULTAESTOQUES e última venda histórica local. Detalhe atual limita ultima_venda ao período filtrado. Próxima etapa: importar entrada confirmada por filial/SKU e apresentar dias desde entrada/última venda e dias sem vender, distinguindo produto e variante, cobertura e reposição. Sem implementação ou publicação nesta verificação. docs/IDADE_ESTOQUE.md e docs/validacao-datas-estoque.json.
 - [ ] **R42 — Consistência e reconciliação do ERP:** Conciliação diária dos sete dias encerrados e reversão restrita por duas provas publicadas em 30/11 no coletor existente. Política exige dia encerrado, nota/dados/itens iguais, ERP conciliado e nenhum evento; provas separadas por dez minutos e válidas por duas horas, sem observação verdadeira intermediária ou intervenção manual. Auditoria atômica do sistema; somente marca/timestamp alterados. 137 unitários/36 integrações e consulta real de 29/11 nas 15 filiais aprovados. Pendente acompanhar a primeira reversão real, janela agendada completa, tela/alertas e auditoria histórica; causa inicial ERP e regras financeiras continuam separadas. docs/CONSISTENCIA_VENDAS.md e docs/validacao-conciliacao-diaria.json. Em 07/12, recuperada AERO-015: entradas E exclusivamente fiscais não bloqueiam vendas, com versões preservadas; 141 unitários/38 integrações e dezembro conferido por operação/itens/valores e HTTPS. docs/DUPLICADOS_ENTRADAS.md e docs/validacao-aero015-dezembro.json.
+- [ ] **R43 — Comissões e premiações por cargo:** Proposta funcional elaborada em 10/12/2026 para avaliação: Gerente, Subgerente, Vendedor responsável e Vendedor; cadastro mensal por loja no padrão de Metas, participantes/cargo comercial separados do perfil de acesso, comissão percentual, prêmio por metas, prévia e fechamento auditado. Bases, taxas, condições, acumulação, participação e acessos ainda precisam de aprovação. Documento docs/PROCESSO_COMISSOES_PREMIACOES.md. Sem implementação, cadastro de regras reais, alteração financeira ou publicação.
 
 <!-- KANBAN:FIM -->
 
