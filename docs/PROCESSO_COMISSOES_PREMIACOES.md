@@ -7,6 +7,7 @@
 - Comissões definidas por cargo: **Gerente, Subgerente, Vendedor responsável e Vendedor**.
 - Premiações também configuradas por cargo.
 - Cadastros no mesmo padrão de Metas: loja, mês, formulário, acompanhamento, edição e histórico.
+- Envio do fechamento aprovado ao Departamento Pessoal (DP), antes do registro do pagamento.
 
 As bases de cálculo, percentuais, condições e valores abaixo são propostas para aprovação. Nenhuma taxa ou premiação real foi definida.
 
@@ -19,7 +20,7 @@ Criar **Menu → Comissões e premiações**, com quatro abas:
 | Comissões por cargo | Definir o percentual e a base de cálculo de cada cargo |
 | Premiações por cargo | Definir o prêmio e as condições para recebê-lo |
 | Participantes | Vincular cada pessoa à loja e ao cargo do mês |
-| Apuração | Consultar a prévia, conferir pendências e aprovar o fechamento |
+| Apuração | Consultar a prévia, conferir pendências, aprovar, enviar ao DP e registrar o pagamento |
 
 Usar os mesmos componentes de Metas: seletor de loja por código e nome, competência mensal, filtros, cartões de resumo, tabelas e formulário em janela adaptada ao celular. A competência é independente dos filtros de outros dashboards.
 
@@ -29,7 +30,7 @@ O mês completo define a regra. Um intervalo parcial acompanha o resultado até 
 
 **Comissão** é o percentual aplicado à base de vendas escolhida para o cargo. **Premiação** é um valor adicional condicionado a um resultado, como atingir a meta de vendas, PA ou ticket médio.
 
-Proposta inicial: permitir comissão e premiação no mesmo mês. O relatório apresenta os dois valores separadamente e mostra o total previsto por pessoa. O fechamento aprovado registra valores a pagar; pagamento bancário ou integração com a folha ficam fora desta primeira etapa.
+Proposta inicial: permitir comissão e premiação no mesmo mês. O relatório apresenta os dois valores separadamente e mostra o total previsto por pessoa. O fechamento aprovado registra valores a pagar e segue para o DP. O processo inclui esse encaminhamento e o registro posterior do pagamento; execução bancária e integração direta com a folha ficam fora desta primeira etapa.
 
 ## Bases sugeridas por cargo
 
@@ -114,13 +115,14 @@ A cópia repete a configuração da regra, sem aumentar percentuais, copiar resu
 
 ## Apuração e fechamento
 
-Fluxo proposto: **cadastrar regras → vincular participantes → acompanhar prévia → conferir pendências → aprovar fechamento → registrar pagamento**.
+Fluxo definido para o processo: **cadastrar regras → vincular participantes → consultar prévia → conferir pendências → aprovar fechamento → enviar para o DP → registrar pagamento**.
 
 | Situação | O que representa |
 | --- | --- |
 | Em apuração | Prévia do mês aberto, sujeita a sincronizações e alterações de regras |
 | Aguardando conferência | Há regra, vínculo, meta ou informação comercial que impede aprovar |
 | Aprovada | Base, metas, regras, participantes e valores registrados para o fechamento |
+| Enviada ao DP | Encaminhamento da versão aprovada registrado com responsável, data, destinatário e referência do envio |
 | Pagamento registrado | Responsável informou data e referência do pagamento, preservando o fechamento |
 
 Salvar uma regra de um mês aberto torna a configuração vigente para a prévia, como ocorre nas metas. Aprovar o fechamento é uma ação separada: ela exige competência encerrada e pendências resolvidas. O sistema mostrará a última sincronização e o período efetivamente coberto. Checkpoints atualizados, sozinhos, não comprovam que as vendas coincidem com o ERP.
@@ -128,6 +130,16 @@ Salvar uma regra de um mês aberto torna a configuração vigente para a prévia
 O fechamento guardará a versão das regras e metas, as operações consideradas, os participantes, ajustes e os valores finais, com responsável e horário. Alterar uma regra ou meta durante o mês recalcula a prévia e exige nova revisão. Depois da aprovação, mudanças não recalculam silenciosamente o valor fechado.
 
 Uma competência aprovada poderá ser reaberta por pessoa autorizada, com motivo e nova versão. Se já houver pagamento registrado, uma diferença será apresentada como ajuste separado para aprovação em competência aberta, com referência ao fechamento original. Não haverá desconto ou cobrança automática.
+
+### Envio ao Departamento Pessoal
+
+A ação **Enviar para o DP** estará disponível somente para uma versão aprovada do fechamento. O relatório identificará loja, competência, versão, participantes e cargos, com comissão, premiação, ajustes, total por pessoa e total do fechamento. Os dados de identificação necessários ao DP e o formato do relatório serão definidos antes da implementação.
+
+O encaminhamento terá responsável, data e hora, destinatário, canal, versão do relatório e referência ou comprovante do envio. Gerar ou baixar o arquivo não marcará o fechamento como enviado. Se houver envio pelo sistema, uma falha manterá a situação **Aprovada** e permitirá nova tentativa sem duplicar o registro. Se o encaminhamento for externo, a pessoa autorizada registrará sua realização e a referência correspondente. O canal de envio ainda precisa ser escolhido; não está definido um disparo automático por e-mail.
+
+Depois do encaminhamento, o fechamento ficará na situação **Enviada ao DP**. Isso não representa pagamento. O registro do pagamento será uma ação separada, posterior ao envio, com responsável, data e referência, vinculada à versão aprovada encaminhada.
+
+Reabrir um fechamento já enviado preservará o relatório e o histórico do envio anterior. A nova versão precisará ser conferida, aprovada e encaminhada novamente, identificada como substituição da anterior. O painel destacará a necessidade de comunicar a correção ao DP; não reutilizará o status de envio de uma versão anterior.
 
 ## Origem das vendas e cuidados na apuração
 
@@ -146,7 +158,7 @@ Cartões por seleção: **base de vendas, comissão prevista, premiação previs
 
 | Participante | Cargo | Base de cálculo | Comissão | Premiação | Ajustes | Total | Situação |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pessoa identificada na loja | Cargo do mês | Valor considerado e origem loja/próprias | Percentual e valor | Condições e valor | Valor e justificativa | Soma das parcelas | Prévia, pendente, aprovada ou paga |
+| Pessoa identificada na loja | Cargo do mês | Valor considerado e origem loja/próprias | Percentual e valor | Condições e valor | Valor e justificativa | Soma das parcelas | Prévia, pendente, aprovada, enviada ao DP ou pagamento registrado |
 
 Ao abrir uma linha, apresentar vendas incluídas e excluídas, metas utilizadas, condições atingidas ou pendentes, regra aplicada e histórico. Um relatório apenas consolidado não basta para conferir o pagamento de uma pessoa.
 
@@ -160,7 +172,7 @@ Uma pessoa no cargo Gerente, com base nas vendas da loja de R$ 200.000,00 e comi
 
 ## Acesso e histórico
 
-Proposta: manter a experiência de administração das Metas e os vínculos de filiais, com autorização específica para consultar valores, editar regras e aprovar fechamentos. Permissão de cadastrar metas não deverá liberar remuneração automaticamente.
+Proposta: manter a experiência de administração das Metas e os vínculos de filiais, com autorizações específicas para consultar valores, editar regras, aprovar fechamentos, enviar ao DP e registrar pagamentos. Permissão de cadastrar metas não deverá liberar remuneração automaticamente. Relatórios de remuneração e comprovantes de envio seguirão essas mesmas restrições de acesso.
 
 O acesso será conferido no servidor em cada consulta e gravação. A eventual consulta de resultados pelo próprio vendedor dependerá de permissão específica e ficará limitada à pessoa corretamente vinculada, sem expor remuneração da equipe.
 
@@ -174,7 +186,8 @@ Edição concorrente deve ser recusada quando outra pessoa já salvou uma versã
 4. **Pessoas do mesmo cargo:** cada uma recebe integralmente a regra ou existe divisão de um valor coletivo?
 5. **Base comercial:** qual valor usar para descontos, frete, cancelamentos e devoluções, incluindo eventos após fechamento?
 6. **Participação parcial:** confirmar ajuste manual para mudança de cargo, admissão, férias e afastamento, sem proporcionalidade automática.
-7. **Fechamento e acesso:** quem consulta, configura, aprova, reabre e registra pagamento?
+7. **Fechamento e acesso:** quem consulta, configura, aprova, reabre, envia ao DP e registra pagamento?
+8. **Encaminhamento ao DP:** qual destinatário, canal e formato de relatório serão utilizados, e quais identificadores dos participantes são necessários?
 
 ## Critérios para a implementação
 
@@ -182,6 +195,8 @@ Edição concorrente deve ser recusada quando outra pessoa já salvou uma versã
 - Testar independência entre lojas, cargos, pessoas e competências, incluindo bases da loja e individuais.
 - Validar valores exatos, arredondamento, ausência de regra, percentual zero, meta ausente/zero e combinação de prêmios.
 - Impedir pagamento duplicado, associação por nome, soma de cargos sobrepostos e alteração silenciosa de fechamento.
+- Conferir que somente versões aprovadas podem seguir ao DP, que falhas ou downloads não marcam envio e que novas tentativas não duplicam o registro.
+- Validar substituição de relatório após reabertura, vínculo entre envio e versão e separação entre encaminhamento ao DP e registro de pagamento.
 - Testar cancelamento tardio, falha de sincronização, pendências financeiras, revisão de metas/regras e ajustes auditados.
 - Validar permissões próprias e restrição por filial antes de utilizar dados reais ou registrar pagamentos.
 

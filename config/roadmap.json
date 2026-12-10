@@ -258,7 +258,7 @@
       "id": "R43",
       "titulo": "Comissões e premiações por cargo",
       "status": "pendente",
-      "detalhe": "Proposta funcional elaborada em 10/12/2026 para avaliação: Gerente, Subgerente, Vendedor responsável e Vendedor; cadastro mensal por loja no padrão de Metas, participantes/cargo comercial separados do perfil de acesso, comissão percentual, prêmio por metas, prévia e fechamento auditado. Bases, taxas, condições, acumulação, participação e acessos ainda precisam de aprovação. Documento docs/PROCESSO_COMISSOES_PREMIACOES.md. Sem implementação, cadastro de regras reais, alteração financeira ou publicação."
+      "detalhe": "Proposta funcional elaborada em 10/12/2026 para avaliação: Gerente, Subgerente, Vendedor responsável e Vendedor; cadastro mensal por loja no padrão de Metas, participantes/cargo comercial separados do perfil de acesso, comissão percentual, prêmio por metas, prévia e fechamento auditado. Fluxo confirmado: cadastrar regras → vincular participantes → consultar prévia → conferir pendências → aprovar fechamento → enviar para o DP → registrar pagamento. Encaminhamento registra responsável, data, destinatário e versão; canal e formato a definir. Bases, taxas, condições, acumulação, participação e acessos ainda precisam de aprovação. Documento docs/PROCESSO_COMISSOES_PREMIACOES.md. Sem implementação, cadastro de regras reais, alteração financeira ou publicação."
     }
   ]
 }
