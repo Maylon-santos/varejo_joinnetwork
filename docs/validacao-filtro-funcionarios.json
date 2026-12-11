@@ -1,0 +1,67 @@
+{
+  "verificadoEm": "2026-12-11T09:50:48.551Z",
+  "integracoesPostgreSQLAprovadas": 6,
+  "uiLocal": {
+    "verificadoEm": "2026-12-11T09:37:37.957Z",
+    "ambiente": "Google Chrome e PostgreSQL isolado, dados fictícios",
+    "assets": "Local",
+    "filialExplicita": true,
+    "trocaFilialLimpaSelecao": true,
+    "mesComHistoricoOpcional": true,
+    "buscaNomeCodigoEAcentos": true,
+    "codigoComZerosPreservado": true,
+    "jaVinculadoProtegido": true,
+    "edicaoHistoricaPreservada": true,
+    "cadastroManualPreservado": true,
+    "enterNaBuscaNaoSalva": true,
+    "larguras": [
+      1440,
+      390,
+      320
+    ],
+    "semOverflow": true,
+    "semErrosJS": true,
+    "vendasPreservadas": true
+  },
+  "uiPublicadaComAPIsSinteticas": {
+    "verificadoEm": "2026-12-11T09:50:48.551Z",
+    "ambiente": "Google Chrome e PostgreSQL isolado, dados fictícios",
+    "assets": "HTTPS com APIs sintéticas",
+    "filialExplicita": true,
+    "trocaFilialLimpaSelecao": true,
+    "mesComHistoricoOpcional": true,
+    "buscaNomeCodigoEAcentos": true,
+    "codigoComZerosPreservado": true,
+    "jaVinculadoProtegido": true,
+    "edicaoHistoricaPreservada": true,
+    "cadastroManualPreservado": true,
+    "enterNaBuscaNaoSalva": true,
+    "larguras": [
+      1440,
+      390,
+      320
+    ],
+    "semOverflow": true,
+    "semErrosJS": true,
+    "vendasPreservadas": true
+  },
+  "regressaoProcessoComissoesAprovada": true,
+  "publicacao": {
+    "publicadoEm": "2026-12-11T09:47:10.208051+00:00",
+    "imagem": "aeropostale-varejo-api:filtro-funcionarios-20261211",
+    "apiEInterfaceDoSeletor": true,
+    "consultaRealFilialCompetencia": true,
+    "nenhumaEscritaComercialExecutada": true,
+    "apiSaudavel": true,
+    "assetsHTTPSConferidos": true,
+    "semMigrationAdicional": true,
+    "outrosContainersSemReinicio": 29,
+    "diretorioOperacional": "/opt/aeropostale-varejo/artifacts/filtro-funcionarios-20261211T094702Z"
+  },
+  "limites": [
+    "Lista obtida das operações da filial, sem confirmação de vínculo RH ativo",
+    "Planilha apenas como referência de organização; sem alteração ou importação de dados",
+    "Sem migration, mudança de permissão ou regra financeira",
+    "Sem escritas comerciais de produção na verificação"
+  ]
+}

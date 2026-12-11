@@ -82,3 +82,24 @@ test('cópia de regras: prévia, proteção de meses, preservação de participa
   assert.equal((await req(e,url+'/copiar/previa',{method:'POST',body:{ate:'2028-01'}})).status,400);
  }finally{await e.close();}
 });
+test('seletor de funcionários identifica filial e vendas válidas da competência sem misturar códigos entre lojas',async()=>{
+ const e=await ambienteFila({hoje:()=> '2026-12-11'});try{
+  await preparar(e);
+  await e.pool.query("UPDATE operacoes SET data_operacao='2026-10-15' WHERE filial=1 AND vendedor_codigo='20'");
+  await e.pool.query("UPDATE operacoes SET cancelada=true WHERE filial=1 AND vendedor_codigo='30'");
+  await e.pool.query("UPDATE operacoes SET vendedor_nome='Nome diferente na outra loja' WHERE filial=2 AND vendedor_codigo='10'");
+  await e.pool.query("INSERT INTO operacoes(cod_operacao,tipo_operacao,filial,data_operacao,quantidade,valor_final_centavos,cancelada,vendedor_codigo,vendedor_nome,conciliacao) VALUES(70,'E',1,'2026-11-10',1,100,false,'70','Somente entrada','nao_elegivel'),(80,'S',1,'2026-11-10',1,100,false,'80','Cancelamento por evento','conciliada')");
+  await e.pool.query("INSERT INTO cancelamentos(cod_operacao,tipo_operacao,filial,data_cancelou) VALUES(80,'S',1,now())");
+  const d=(await req(e)).body;
+  assert.ok(d.vendedores.every(v=>v.filial==='1'));
+  assert.equal(d.vendedores.find(v=>v.vendedor_codigo==='10').vendas_no_mes,1);
+  assert.equal(d.vendedores.find(v=>v.vendedor_codigo==='10').vendedor_nome,'Ana Exemplo');
+  for(const codigo of ['20','30','70','80'])assert.equal(d.vendedores.find(v=>v.vendedor_codigo===codigo).vendas_no_mes,0);
+  const outra=(await req(e,url.replace('/1/','/2/'))).body;
+  assert.equal(outra.vendedores.find(v=>v.vendedor_codigo==='10').vendedor_nome,'Nome diferente na outra loja');
+  assert.ok(outra.vendedores.every(v=>v.filial==='2'));
+  assert.ok((await req(e,url.replace('2026-11','2026-12'))).body.vendedores.every(v=>v.vendas_no_mes===0));
+  const c=config();c.participantes[0].codigo='70';assert.equal((await post(e,'configurar',c,0)).status,200);
+  const errado=config();errado.participantes[0].codigo='99999';assert.equal((await post(e,'configurar',errado,1)).body.erro,'COMISSAO_VENDEDOR_INVALIDO');
+ }finally{await e.close();}
+});

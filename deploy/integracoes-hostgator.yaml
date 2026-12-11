@@ -2,7 +2,7 @@
 # Confirmar o subnet provisionado antes de reutilizar estes IPs em outra máquina.
 services:
   api:
-    image: aeropostale-varejo-api:comissoes-20261210-r2
+    image: aeropostale-varejo-api:filtro-funcionarios-20261211
   sync-worker:
     image: aeropostale-varejo-sync-worker:entradas-fiscais-20261207
     environment:

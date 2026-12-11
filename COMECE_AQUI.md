@@ -1,4 +1,11 @@
-# Comece aqui — estado atual em 10/12/2026
+# Comece aqui — estado atual em 11/12/2026
+
+## Seleção de funcionários por filial — 11/12/2026
+
+- [x] Formulário de participantes de Comissões com loja/filial explícita, busca por nome/código sem distinção de acentos, lista inicial de quem teve vendas válidas no mês e histórico opcional da mesma filial. Trocar a loja recarrega a consulta e limpa funcionário/nome anteriores; edição mantém a filial original. Funcionário já vinculado aparece indisponível para duplicação; seleção existente é preservada fora do filtro. Códigos com zeros e cadastro manual preservados.
+- [x] Seis integrações PostgreSQL do módulo aprovadas, incluindo código igual em filiais diferentes, competência, cancelamentos e entradas. Novo seletor e fluxo completo de comissões conferidos no Google Chrome com dados fictícios, em 1440/390/320 px; vendas e cadastros da outra filial preservados. Sem importação de regras ou funcionários da planilha de referência.
+- [x] Publicado na API/interface, imagem `filtro-funcionarios-20261211`, sem migration, nova permissão ou alteração do cálculo financeiro. Consulta real e assets HTTPS conferidos; seletor publicado testado com APIs sintéticas. Outros 29 containers sem reinício. [Evidência](docs/validacao-filtro-funcionarios.json). R43 continua em validação comercial.
+
 
 ## Metas e Comissões — implementação de 10/12/2026
 

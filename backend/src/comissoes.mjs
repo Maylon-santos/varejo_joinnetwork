@@ -1,4 +1,4 @@
-import {ErroApi} from './painel.mjs';
+import {ErroApi,elegivel} from './painel.mjs';
 import {periodoMeta} from './consolidado.mjs';
 import {uuidMeta,requisicaoMensal} from './metas-crescimento.mjs';
 import {validarDia} from './sincronizar-cancelamentos.mjs';
@@ -49,7 +49,16 @@ export function criarComissoes({escopo,transacao,hoje}){
    return transacao(async db=>{
     const row=await ler(db,f,mes),p=await previa(db,f,mes,row);
     const historico=(await db.query('SELECT acao,ator_id::text,criado_em::text,depois->>\'versao\' AS versao,depois->\'envio\' AS envio,depois->\'pagamento\' AS pagamento FROM comissoes_historico WHERE filial=$1 AND competencia=$2 ORDER BY criado_em DESC,requisicao LIMIT 30',[f,mes+'-01'])).rows;
-    const vendedores=(await db.query("SELECT DISTINCT ON(vendedor_codigo) vendedor_codigo,vendedor_nome FROM operacoes WHERE filial=$1 AND NULLIF(btrim(vendedor_codigo),'') IS NOT NULL ORDER BY vendedor_codigo,data_operacao DESC,cod_operacao DESC",[f])).rows;
+    const {inicio,fim}=periodoMeta(mes);
+    const vendedores=(await db.query(`WITH cadastro AS (
+     SELECT DISTINCT ON(vendedor_codigo) vendedor_codigo,vendedor_nome FROM operacoes
+     WHERE filial=$1 AND NULLIF(btrim(vendedor_codigo),'') IS NOT NULL
+     ORDER BY vendedor_codigo,data_operacao DESC,cod_operacao DESC
+    ), movimento AS (
+     SELECT o.vendedor_codigo,count(*)::int AS vendas_no_mes,max(o.data_operacao)::text AS ultima_venda_no_mes
+     FROM operacoes o WHERE o.filial=$1 AND o.data_operacao BETWEEN $2 AND $3 AND ${elegivel} GROUP BY o.vendedor_codigo
+    ) SELECT $1::text AS filial,c.vendedor_codigo,c.vendedor_nome,COALESCE(m.vendas_no_mes,0) AS vendas_no_mes,m.ultima_venda_no_mes
+     FROM cadastro c LEFT JOIN movimento m USING(vendedor_codigo) ORDER BY c.vendedor_nome NULLS LAST,c.vendedor_codigo`,[f,inicio,fim])).rows;
     const {fontes,...publica}=p;
     return {mes:row,previa:publica,vendedores,historico,permissoes:permissoes(user)};
    });

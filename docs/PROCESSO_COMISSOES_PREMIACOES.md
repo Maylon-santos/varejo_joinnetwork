@@ -6,7 +6,7 @@
 
 1. Abra **Metas e Comissões → Comissões** e selecione loja e competência.
 2. Em **Regras por cargo**, cadastre comissão percentual ou premiação fixa. Escolha explicitamente o cargo e a base (loja ou vendas próprias), as condições e a situação da regra. Não há percentuais comerciais predefinidos.
-3. Em **Participantes**, vincule pelo código Millennium da loja ou cadastre uma pessoa sem vendas próprias para regras baseadas na loja. Informe cargo, participação e eventual ajuste justificado.
+3. Em **Participantes**, clique em **Vincular participante**. Confira a **Loja / filial** e a competência; busque o funcionário pelo nome ou código. A lista inicial mostra quem teve vendas não canceladas no mês. Marque **Incluir funcionários do histórico desta filial** para localizar outros nomes. Se trocar de loja no novo cadastro, selecione novamente o funcionário; a seleção anterior é limpa. Na edição, a filial permanece fixa. Quem já está vinculado fica identificado e indisponível para novo vínculo duplicado. Para quem não possui código, escolha **Sem código Millennium · cadastro manual**. Informe cargo, participação e eventual ajuste justificado.
 4. Em **Apuração e fechamento**, confira os valores e abra a memória de cálculo de cada pessoa. Resolva as pendências de vendas, metas, regras e códigos. A competência precisa estar encerrada e os checkpoints de vendas/cancelamentos precisam alcançar o fim do mês.
 5. Clique em **Aprovar fechamento**. Confirme a conferência integral com o ERP e o critério comercial, informando uma referência. Uma prévia alterada exige nova consulta antes da aprovação.
 6. Baixe o relatório CSV aprovado, encaminhe pelo canal da empresa e use **Registrar envio ao DP** para informar destinatário, canal e referência. O painel não envia e-mails automaticamente. Se o relatório substituir outro, confirme que a correção foi comunicada ao DP.
@@ -118,7 +118,7 @@ O **cargo comercial para comissão** será um vínculo próprio, separado do per
 
 O cadastro mensal do participante terá loja, identificação da pessoa, cargo e situação de participação. O código Millennium será obrigatório para bases individuais. Quem recebe pelo resultado da loja poderá ser cadastrado mesmo sem vendas próprias ou usuário de login; será necessário um identificador interno estável.
 
-O painel atual lista vendedores a partir do histórico de operações. Por isso, incorporar gerentes sem vendas exige esse cadastro complementar; não basta usar a lista de quem vendeu no mês.
+O painel lista vendedores a partir do histórico de operações da filial. O filtro inicial considera vendas válidas da competência; o histórico opcional continua disponível para quem não vendeu no mês. Isso não confirma vínculo ativo, férias ou desligamento no RH. Por isso, incorporar gerentes sem vendas exige esse cadastro complementar; não basta usar a lista de quem vendeu no mês.
 
 Proposta inicial: um cargo por participante, loja e mês. Troca de cargo durante o mês, admissão, férias, afastamento ou transferência exigem revisão da participação e ajuste manual justificado. **Não haverá rateio automático por dias** nem inferência da admissão a partir das vendas. Uma troca no mês não poderá gerar duas comissões sobre a mesma base sem tratamento explícito.
 

@@ -1,5 +1,12 @@
 # Operação do piloto publicado
 
+## Seletor de funcionários por filial — 11/12/2026
+
+Imagem da API: `aeropostale-varejo-api:filtro-funcionarios-20261211`, sobre `comissoes-20261210-r2`. Alterados somente `backend/src/comissoes.mjs`, `frontend/assets/comissoes.js` e `frontend/assets/comissoes.css`, além da imagem da API no override. Sem migration, nova permissão, alteração de cálculo ou escrita comercial. A consulta de funcionários informa filial e vendas válidas da competência, com histórico preservado; o formulário permite busca, contexto da filial e troca com limpeza da seleção. Quem já foi vinculado fica indisponível para duplicação; edição preserva a identidade e a filial original.
+
+Publicação da API saudável, assets HTTPS e consulta real somente leitura conferidos. Outros 29 containers, incluindo coletor e notificações, preservados sem reinício. Cópia dos três arquivos anteriores e do override em `/opt/aeropostale-varejo/artifacts/filtro-funcionarios-20261211T094702Z`. Para retorno, restaurar esses arquivos/override e recriar **somente api** pelo wrapper `bash deploy/integracoes-hostgator.sh up -d --no-build --no-deps --wait api`, usando `comissoes-20261210-r2`. Não restaurar bancos nem reiniciar workers. Validação: seis integrações do módulo, `scripts/verificar-filtro-funcionarios-ui.mjs` e regressão `scripts/verificar-comissoes-ui.mjs`, em schemas isolados e Chrome. Evidência: [Filtro de funcionários](../docs/validacao-filtro-funcionarios.json).
+
+
 ## Comissões e menu Metas e Comissões — 10/12/2026
 
 Módulo interno mensal por loja: regras por cargo, comissão percentual, premiação por metas, participantes e ajustes justificados, prévia, aprovação com fontes preservadas, relatório CSV, registro externo de envio ao DP e registro de pagamento. Não envia mensagens ao DP nem efetua transferência/folha. Regras e participantes iniciam vazios; critérios e valores reais dependem da empresa. Manual: [Comissões e premiações](../docs/PROCESSO_COMISSOES_PREMIACOES.md).

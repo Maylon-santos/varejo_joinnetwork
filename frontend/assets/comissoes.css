@@ -8,3 +8,5 @@
 #commission-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}#commission-metrics .metric>strong{font-size:clamp(22px,2.2vw,30px);overflow-wrap:anywhere}.commission-history small{display:block;color:var(--muted);margin-top:5px}.commission-form-fields{display:grid;gap:18px}.commission-dialog .goal-actions{margin-top:0}.commission-form .form-error:empty{display:none}
 @media(max-width:1000px){#commission-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){#commission-metrics{grid-template-columns:1fr}}
+.commission-picker-context{display:grid;gap:10px;padding:15px;border:1px solid #e1e6ee;background:#f7f9fc;border-radius:10px}.commission-picker-status{font-weight:400;line-height:1.6}.commission-picker .commission-check{align-items:center}.commission-picker input[type=search]{font-weight:400}.commission-picker select{max-width:100%}
+.commission-dialog .goal-actions{bottom:0}

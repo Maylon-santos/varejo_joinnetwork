@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-10",
+  "atualizadoEm": "2026-12-11",
   "etapa": "6 de 7 — Filiais e permissões",
   "tarefas": [
     {
@@ -258,7 +258,7 @@
       "id": "R43",
       "titulo": "Comissões e premiações por cargo",
       "status": "validacao",
-      "detalhe": "Implementado em 10/12/2026: menu Metas e Comissões com submenus; regras mensais por cargo, comissões e premiações, participantes, prévia, pendências, aprovação auditada/versionada, relatório CSV e registro de envio ao DP, pagamento e cópia de regras com prévia até doze meses posteriores. Permissões próprias inicialmente Admin. 147 unitários, 156 integrações e Chrome 1440/390/320 aprovados, metas existentes preservadas. Publicado no piloto, imagem comissoes-20261210-r2: backup/migrations/HTTPS/leitura real conferidos, cadastros vazios, dados comerciais e metas preservados, notificações sem reinício e coletor remoto retomado. Evidência docs/validacao-comissoes.json. Regras reais e critérios financeiros dependem de cadastro e homologação da empresa; sem pagamento/folha ou envio automático. Manual docs/PROCESSO_COMISSOES_PREMIACOES.md."
+      "detalhe": "Implementado em 10/12/2026: menu Metas e Comissões com submenus; regras mensais por cargo, comissões e premiações, participantes, prévia, pendências, aprovação auditada/versionada, relatório CSV e registro de envio ao DP, pagamento e cópia de regras com prévia até doze meses posteriores. Permissões próprias inicialmente Admin. 147 unitários, 156 integrações e Chrome 1440/390/320 aprovados, metas existentes preservadas. Publicado no piloto, imagem comissoes-20261210-r2: backup/migrations/HTTPS/leitura real conferidos, cadastros vazios, dados comerciais e metas preservados, notificações sem reinício e coletor remoto retomado. Evidência docs/validacao-comissoes.json. Regras reais e critérios financeiros dependem de cadastro e homologação da empresa; sem pagamento/folha ou envio automático. Manual docs/PROCESSO_COMISSOES_PREMIACOES.md. Em 11/12, seletor de participantes melhorado: filial explícita, busca nome/código, mês com histórico opcional, limpeza ao trocar loja e proteção de vínculos/códigos. Seis integrações e Chrome 1440/390/320 aprovados; ajuste publicado na imagem filtro-funcionarios-20261211, consulta real/HTTPS e UI publicada com APIs sintéticas conferidos, outros 29 containers sem reinício. Evidência docs/validacao-filtro-funcionarios.json."
     }
   ]
 }

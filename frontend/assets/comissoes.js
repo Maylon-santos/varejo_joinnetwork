@@ -114,13 +114,43 @@ export function criarComissoesUI({api,estaNaPagina,toast}){
   const ajustar=()=>{const premio=tipo.value==='premio';pctField.hidden=premio;valueField.hidden=!premio;groupField.hidden=!premio;paField.hidden=ticketField.hidden=!premio||base.value==='loja';pct.required=!premio;valor.required=premio;};tipo.addEventListener('change',ajustar);base.addEventListener('change',ajustar);ajustar();
  }
  function participante(p=null){
-  const id=p?.id??crypto.randomUUID();
-  const codigo=select([['','Sem vendas próprias · cadastro manual'],...dados.vendedores.map(v=>[v.vendedor_codigo,(v.vendedor_nome||'Sem nome')+' · '+v.vendedor_codigo])],p?.codigo??''),nome=input(p?.nome??'',{required:'',maxlength:'120'}),cargo=select(Object.entries(cargos),p?.cargo),ajuste=input(p?reais(decimalParaCentavos(p.ajuste)):'0,00',{inputmode:'decimal'}),motivo=input(p?.motivo_ajuste??'',{maxlength:'500'}),ativo=input('',{type:'checkbox'});ativo.checked=p?.ativo??true;
-  codigo.addEventListener('change',()=>{const v=dados.vendedores.find(v=>v.vendedor_codigo===codigo.value);if(v?.vendedor_nome)nome.value=v.vendedor_nome;});
-  const {fields}=formulario(p?'Editar participante':'Vincular participante','Selecione pelo código Millennium da loja. Gerentes sem vendas próprias podem ter um cadastro manual; a identificação interna será preservada.',async edit=>{
-   const item={id,nome:nome.value.trim(),codigo:codigo.value||null,cargo:cargo.value,ativo:ativo.checked,ajuste:decimal(ajuste.value,{sinal:true}),motivo_ajuste:motivo.value.trim()},c=structuredClone(edit.origem.mes.configuracao),i=c.participantes.findIndex(x=>x.id===item.id);if(i<0)c.participantes.push(item);else c.participantes[i]=item;await gravar(edit,'configurar',c);
+  const id=p?.id??crypto.randomUUID(),origem=dados,filial=origem.mes.filial;
+  const loja=select(filiais.map(f=>[f.filial,[f.cod_filial,f.fantasia].filter(Boolean).join(' - ')]),filial);loja.disabled=!!p;
+  const busca=input('',{type:'search',maxlength:'100',placeholder:'Digite o nome ou código'}),historico=input('',{type:'checkbox'});
+  const codigo=select([['','Selecione um funcionário']],''),nome=input(p?.nome??'',{required:'',maxlength:'120'}),cargo=select(Object.entries(cargos),p?.cargo),ajuste=input(p?reais(decimalParaCentavos(p.ajuste)):'0,00',{inputmode:'decimal'}),motivo=input(p?.motivo_ajuste??'',{maxlength:'500'}),ativo=input('',{type:'checkbox'});ativo.checked=p?.ativo??true;
+  const resumo=e('p','','commission-picker-status');resumo.setAttribute('role','status');resumo.setAttribute('aria-live','polite');
+  const normalizar=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+  const funcionarios=origem.vendedores.filter(v=>v.filial===filial).sort((a,b)=>(a.vendedor_nome||'').localeCompare(b.vendedor_nome||'','pt-BR',{sensitivity:'base'})||a.vendedor_codigo.localeCompare(b.vendedor_codigo,'pt-BR',{numeric:true}));
+  let manual=p?.codigo===null;
+  function filtrar(){
+   const selecionado=codigo.value||(p?.codigo?'erp:'+p.codigo:''),q=normalizar(busca.value),visiveis=funcionarios.filter(v=>(historico.checked||v.vendas_no_mes>0)&&(!q||normalizar((v.vendedor_nome||'Sem nome')+' '+v.vendedor_codigo).includes(q)));
+   const quantidadeResultados=visiveis.length,fixo=funcionarios.find(v=>selecionado.startsWith('erp:')&&v.vendedor_codigo===selecionado.slice(4));
+   if(fixo&&!visiveis.includes(fixo))visiveis.unshift(fixo);
+   codigo.replaceChildren(new Option('Selecione um funcionário',''),new Option('Sem código Millennium · cadastro manual','manual'));
+   for(const v of visiveis){const vinculado=origem.mes.configuracao.participantes.some(x=>x.id!==p?.id&&x.codigo===v.vendedor_codigo),selecionadoForaDoFiltro=v===fixo&&(!(historico.checked||v.vendas_no_mes>0)||!!q&&!normalizar((v.vendedor_nome||'Sem nome')+' '+v.vendedor_codigo).includes(q)),label=(v.vendedor_nome||'Sem nome')+' · '+v.vendedor_codigo+(vinculado?' · já vinculado':selecionadoForaDoFiltro?' · selecionado fora do filtro':'');const o=new Option(label,'erp:'+v.vendedor_codigo);o.disabled=vinculado;codigo.append(o);}
+   codigo.value=manual?'manual':selecionado;
+   if(codigo.selectedIndex<0)codigo.value='';
+   resumo.textContent=quantidadeResultados+' resultados · '+(historico.checked?'histórico da filial':'com vendas não canceladas no mês')+'.';
+   if(!quantidadeResultados)resumo.textContent=q?'Nenhum resultado nesta filial. Altere a busca ou inclua o histórico.':'Nenhuma venda de funcionário encontrada no mês. Inclua o histórico ou use cadastro manual.';
+  }
+  codigo.addEventListener('change',()=>{manual=codigo.value==='manual';const v=funcionarios.find(v=>codigo.value.startsWith('erp:')&&v.vendedor_codigo===codigo.value.slice(4));nome.value=v?.vendedor_nome||'';});
+  busca.addEventListener('keydown',event=>{if(event.key==='Enter')event.preventDefault();});
+  busca.addEventListener('input',filtrar);historico.addEventListener('change',filtrar);
+  const {fields}=formulario(p?'Editar participante':'Vincular participante','Escolha a filial e busque o funcionário pelo nome ou código. Use o histórico para localizar quem não teve vendas no mês.',async edit=>{
+   if(!codigo.value)throw new Error('Selecione um funcionário ou a opção de cadastro manual.');
+   const item={id,nome:nome.value.trim(),codigo:codigo.value==='manual'?null:codigo.value.slice(4),cargo:cargo.value,ativo:ativo.checked,ajuste:decimal(ajuste.value,{sinal:true}),motivo_ajuste:motivo.value.trim()},c=structuredClone(edit.origem.mes.configuracao),i=c.participantes.findIndex(x=>x.id===item.id);if(i<0)c.participantes.push(item);else c.participantes[i]=item;await gravar(edit,'configurar',c);
   });
-  const ck=campo('Participação ativa neste mês',ativo);ck.className='commission-check';fields.append(campo('Vendedor no Millennium',codigo),campo('Nome do participante',nome),campo('Cargo no mês',cargo),campo('Ajuste manual (R$)',ajuste),campo('Justificativa do ajuste',motivo));fields.after(ck);
+  const contexto=e('div','','commission-picker-context');contexto.append(campo('Loja / filial',loja),e('p','Competência: '+origem.mes.competencia.slice(5,7)+'/'+origem.mes.competencia.slice(0,4)+' · O vínculo será salvo nesta filial.'));
+  const selecao=e('fieldset','','commission-picker');selecao.append(e('legend','Funcionário da filial'),campo('Buscar funcionário',busca));
+  const h=campo('Incluir funcionários do histórico desta filial',historico);h.className='commission-check';selecao.append(h,campo('Vendedor no Millennium',codigo),resumo);
+  fields.before(contexto,selecao);
+  const ck=campo('Participação ativa neste mês',ativo);ck.className='commission-check';fields.append(campo('Nome do participante',nome),campo('Cargo no mês',cargo),campo('Ajuste manual (R$)',ajuste),campo('Justificativa do ajuste',motivo));fields.after(ck);
+  loja.addEventListener('change',async()=>{
+   const destino=loja.value;if(ocupado){loja.value=filial;return;}if(destino===filial)return;
+   dialog.close();$('commission-branch').value=destino;await abrir();
+   if(estaNaPagina()&&dados?.mes.filial===destino&&dados.mes.situacao==='aberta'&&dados.permissoes.gerenciar)participante();
+  });
+  filtrar();
  }
  function acao(acao){
   let obter,rotulo,help;const nodes=[];
