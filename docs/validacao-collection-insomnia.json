@@ -1,0 +1,44 @@
+{
+  "verificado_em": "2026-12-11",
+  "escopo": "Collection de consultas e verificação de metadados de acesso",
+  "servidor_consultado_somente_leitura": true,
+  "ambiente_servidor": "producao",
+  "credencial_homologacao_existente": false,
+  "tokens_nao_expirados": 0,
+  "cadastro_ativo": {
+    "escopos": ["filiais:ler"],
+    "filiais": 11,
+    "possui_chave_valida": true
+  },
+  "collection": {
+    "formato": "Postman v2.1, importável no Insomnia",
+    "requisicoes": 16,
+    "rotas_e_parametros_compativeis_com_openapi": true,
+    "sem_credenciais_e_dados_comerciais": true,
+    "sem_mutacoes_comerciais_ou_webhooks": true,
+    "scripts_testados_com_respostas_sinteticas": {
+      "token_sucesso_e_falha_sem_reter_token_anterior": true,
+      "etag_sucesso_e_falha": true,
+      "cursor_preservado_em_429": true,
+      "selecao_inicial_e_preservacao_de_venda_escolhida": true
+    },
+    "gerador_node": {
+      "assinatura_RSA_2048_verificada": true,
+      "audiencia_e_janela_60_segundos": true,
+      "jti_novo_a_cada_execucao": true,
+      "falha_sem_imprimir_chave_ou_prova": true
+    },
+    "importacao_pela_interface_confirmada": false,
+    "motivo": "Insomnia 13.5.0 localizado; automação perdeu acesso à janela antes da importação. Formato e scripts conforme documentação oficial; importação fica com o usuário."
+  },
+  "preservacao": {
+    "credenciais_e_permissoes": true,
+    "servidor_e_workers_sem_alteracao": true,
+    "sem_reprocessamento_de_vendas": true,
+    "sem_chamadas_assinadas_com_credencial_real": true
+  },
+  "pendencias": [
+    "Disponibilizar credencial própria de teste com chave pública do titular, escopos e filiais definidos antes de consultar vendas.",
+    "Validar o campo de evento corrigido na origem e planejar recarga auditada separadamente."
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "info": {
+    "name": "JoinNetwork · API de Integrações · Consultas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection Postman v2.1 importável no Insomnia. Consultas e emissão OAuth; nenhuma escrita comercial, alteração administrativa ou ativação de webhook. Importe também o ambiente de exemplo e siga docs/integracoes/insomnia.md. O nome do ambiente local não cria homologação nem altera permissões. Nenhuma credencial incluída."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 · Autenticação",
+      "item": [
+        {
+          "name": "01 · Obter token (JWT novo a cada tentativa)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/oauth/token",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "scope",
+                  "value": "{{scope}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_assertion_type",
+                  "value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+                  "type": "text"
+                },
+                {
+                  "key": "client_assertion",
+                  "value": "{{client_assertion}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "description": "Cole uma prova JWT RS256 nova no ambiente local antes de cada envio. O script salva access_token por até 900 segundos e apaga a prova. Requer client_id, kid e chave pública válidos no mesmo ambiente do servidor. Não há refresh token."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('access_token');",
+                  "pm.environment.unset('token_expira_em');",
+                  "pm.environment.unset('client_assertion');",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (typeof body.access_token === 'string' && body.token_type === 'Bearer') {",
+                  "    pm.environment.set('access_token', body.access_token);",
+                  "    pm.environment.set('token_expira_em', new Date(Date.now() + body.expires_in * 1000).toISOString());",
+                  "  }",
+                  "}",
+                  "pm.test('Token emitido com sucesso', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 · Filiais",
+      "item": [
+        {
+          "name": "Listar filiais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/filiais?limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "filiais"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige filiais:ler. Retorna apenas filiais concedidas."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('filiais_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('filiais_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Próxima página de filiais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/filiais?limite={{limite}}&cursor={{filiais_cursor}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "filiais"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                },
+                {
+                  "key": "cursor",
+                  "value": "{{filiais_cursor}}"
+                }
+              ]
+            },
+            "description": "Executar somente se tem_mais=true."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('filiais_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('filiais_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar filial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/filiais/{{filial_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "filiais",
+                "{{filial_id}}"
+              ],
+              "query": []
+            },
+            "description": "Use o id, não o código de exibição."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 · Vendas e itens",
+      "item": [
+        {
+          "name": "01 · Listar vendas por período",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas?filial_id={{filial_id}}&inicio={{inicio}}&fim={{fim}}&estado=ativas&tipo_operacao=S&limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "inicio",
+                  "value": "{{inicio}}"
+                },
+                {
+                  "key": "fim",
+                  "value": "{{fim}}"
+                },
+                {
+                  "key": "estado",
+                  "value": "ativas"
+                },
+                {
+                  "key": "tipo_operacao",
+                  "value": "S"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige vendas:ler. Até 31 dias civis inclusivos. Se venda_id estiver vazio, o script seleciona a primeira venda retornada."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('vendas_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('vendas_cursor', body.paginacao.cursor_proximo);",
+                  "  if (!pm.environment.get('venda_id') && body.data && body.data.length) {",
+                  "    pm.environment.set('venda_id', body.data[0].id);",
+                  "    pm.environment.unset('venda_etag');",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 · Próxima página de vendas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas?filial_id={{filial_id}}&inicio={{inicio}}&fim={{fim}}&estado=ativas&tipo_operacao=S&limite={{limite}}&cursor={{vendas_cursor}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "inicio",
+                  "value": "{{inicio}}"
+                },
+                {
+                  "key": "fim",
+                  "value": "{{fim}}"
+                },
+                {
+                  "key": "estado",
+                  "value": "ativas"
+                },
+                {
+                  "key": "tipo_operacao",
+                  "value": "S"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                },
+                {
+                  "key": "cursor",
+                  "value": "{{vendas_cursor}}"
+                }
+              ]
+            },
+            "description": "Execute apenas com tem_mais=true, sem mudar filtros/limite."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('vendas_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('vendas_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 · Detalhar venda e guardar ETag",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas/{{venda_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas",
+                "{{venda_id}}"
+              ],
+              "query": []
+            },
+            "description": "Execute antes de itens/pagamentos e sempre que trocar venda_id. Guarda o ETag da revisão consultada."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('venda_etag');",
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.environment.set('venda_etag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 · Produtos da venda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "If-Match",
+                "value": "{{venda_etag}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas/{{venda_id}}/itens?limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas",
+                "{{venda_id}}",
+                "itens"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige vendas:ler e o ETag do detalhe. Em HTTP 412, reabra o detalhe e reinicie a coleção inteira."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('itens_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('itens_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 · Próxima página de itens",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "If-Match",
+                "value": "{{venda_etag}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas/{{venda_id}}/itens?limite={{limite}}&cursor={{itens_cursor}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas",
+                "{{venda_id}}",
+                "itens"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                },
+                {
+                  "key": "cursor",
+                  "value": "{{itens_cursor}}"
+                }
+              ]
+            },
+            "description": "Execute apenas com tem_mais=true, mantendo venda/ETag e limite."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('itens_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('itens_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 · Pagamentos da venda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "If-Match",
+                "value": "{{venda_etag}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas/{{venda_id}}/pagamentos?limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas",
+                "{{venda_id}}",
+                "pagamentos"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige vendas:ler; pode retornar pendência de importação. Usa a mesma revisão do detalhe."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('pagamentos_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('pagamentos_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 · Venda com cliente e nome do vendedor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/vendas/{{venda_id}}?incluir_pessoas=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "vendas",
+                "{{venda_id}}"
+              ],
+              "query": [
+                {
+                  "key": "incluir_pessoas",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Opcional: exige vendas:ler e vendas:pessoas:ler no token. Não habilitado por padrão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 · Produtos e estoque",
+      "item": [
+        {
+          "name": "Listar produtos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/produtos?filial_id={{filial_id}}&limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "produtos"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige produtos:ler. produto_id do cadastro é diferente de cod_produto dos itens."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('produtos_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('produtos_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar produto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/produtos/{{produto_id}}?filial_id={{filial_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "produtos",
+                "{{produto_id}}"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                }
+              ]
+            },
+            "description": "Use o id retornado na listagem de produtos."
+          },
+          "response": []
+        },
+        {
+          "name": "Variações do produto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/produtos/{{produto_id}}/variacoes?filial_id={{filial_id}}&limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "produtos",
+                "{{produto_id}}",
+                "variacoes"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige produtos:ler."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('variacoes_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('variacoes_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar estoque",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/estoques?filial_id={{filial_id}}&limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "estoques"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige estoques:ler."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('estoques_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('estoques_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estoque de um SKU",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/estoques?filial_id={{filial_id}}&sku={{sku}}&limite={{limite}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "estoques"
+              ],
+              "query": [
+                {
+                  "key": "filial_id",
+                  "value": "{{filial_id}}"
+                },
+                {
+                  "key": "sku",
+                  "value": "{{sku}}"
+                },
+                {
+                  "key": "limite",
+                  "value": "{{limite}}"
+                }
+              ]
+            },
+            "description": "Exige estoques:ler. Copie o SKU exato de um item/variação."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.unset('estoques_cursor');",
+                  "  if (body.paginacao && body.paginacao.tem_mais) pm.environment.set('estoques_cursor', body.paginacao.cursor_proximo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Comece aqui — estado atual em 11/12/2026
 
+## Collection para consultas no Insomnia — 11/12/2026
+
+- [x] Collection Postman v2.1 importável no Insomnia com 16 requisições: token, filiais, vendas, itens/pagamentos, produtos/variações e estoque. Ambiente sem credenciais, gerador JWT Node sem dependências e [guia de uso](docs/integracoes/insomnia.md). Rotas/parâmetros conferidos contra OpenAPI; scripts de token/ETag/cursor e assinatura RSA testados com dados sintéticos. [Evidência](docs/validacao-collection-insomnia.json).
+- [x] Metadados do servidor consultados somente para leitura: ambiente produção, nenhum cadastro de homologação ou token vigente; cadastro ativo com chave válida, 11 filiais e somente `filiais:ler`. Sem alterar permissões, credenciais, workers ou dados. Importação na interface não concluída por perda de acesso à janela; arquivos entregues para importação pelo titular.
+- [ ] Credencial própria para testar vendas ainda precisa ser definida. Campo de evento corrigido na origem informado pelo titular; validação e recarga das vendas ficam para etapa posterior, sem reprocessamento nesta entrega.
+
 ## Seleção de funcionários por filial — 11/12/2026
 
 - [x] Formulário de participantes de Comissões com loja/filial explícita, busca por nome/código sem distinção de acentos, lista inicial de quem teve vendas válidas no mês e histórico opcional da mesma filial. Trocar a loja recarrega a consulta e limpa funcionário/nome anteriores; edição mantém a filial original. Funcionário já vinculado aparece indisponível para duplicação; seleção existente é preservada fora do filtro. Códigos com zeros e cadastro manual preservados.

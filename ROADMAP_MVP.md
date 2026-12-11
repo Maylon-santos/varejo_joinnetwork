@@ -1,5 +1,11 @@
 # Roadmap — Aeropostale Varejo
 
+## Collection para consultas no Insomnia — 11/12/2026
+
+- [x] Collection Postman v2.1 importável no Insomnia com 16 requisições, ambiente sem credenciais, gerador JWT Node e [guia](docs/integracoes/insomnia.md). Contrato de rotas/parâmetros, scripts de token/ETag/cursor e assinatura RSA verificados com dados sintéticos. [Evidência](docs/validacao-collection-insomnia.json). Importação pela interface pendente após perda de acesso à janela.
+- [x] Consulta remota de metadados somente leitura: servidor em produção, sem credencial de homologação nem token vigente; cadastro ativo somente `filiais:ler`, 11 filiais e chave válida. Sem alteração de acessos ou produção.
+- [ ] Definir credencial própria de teste para vendas; validar correção do evento na origem e executar recarga auditada em etapa posterior. Nenhuma carga reprocessada nesta entrega.
+
 ## Seleção de funcionários por filial — 11/12/2026
 
 - [x] Formulário de participantes de Comissões com loja/filial explícita, busca por nome/código sem distinção de acentos, lista inicial de quem teve vendas válidas no mês e histórico opcional da mesma filial. Trocar a loja recarrega a consulta e limpa funcionário/nome anteriores; edição mantém a filial original. Funcionário já vinculado aparece indisponível para duplicação; seleção existente é preservada fora do filtro. Códigos com zeros e cadastro manual preservados.
