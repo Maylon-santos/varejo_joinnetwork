@@ -1,5 +1,10 @@
 # Roadmap — Aeropostale Varejo
 
+## Validade da chave e mensagem PEM — 12/12/2026
+
+- [x] Corrigida mensagem que atribuía ao PEM uma validade além de 366 dias. Backend e console distinguem validade, status e chave inválida sem ampliar limites ou acesso. 30 testes de segurança/integração e Chrome 1440/390 px com rejeições sem gravação e fluxo válido aprovados.
+- [x] Publicado somente `integracoes-api`, imagem `validade-chave-20261212`; saúde/JS HTTPS e env preservado conferidos, outros 29 containers sem reinício, sem migration ou alteração comercial/credenciais. [Evidência](docs/validacao-validade-chave.json).
+
 ## Collection para consultas no Insomnia — 11/12/2026
 
 - [x] Collection Postman v2.1 importável no Insomnia com 16 requisições, ambiente sem credenciais, gerador JWT Node e [guia](docs/integracoes/insomnia.md). Contrato de rotas/parâmetros, scripts de token/ETag/cursor e assinatura RSA verificados com dados sintéticos. [Evidência](docs/validacao-collection-insomnia.json). Importação pela interface pendente após perda de acesso à janela.

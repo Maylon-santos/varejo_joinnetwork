@@ -1,5 +1,11 @@
 # Operação do piloto publicado
 
+## Mensagens de validade e chave PEM — 12/12/2026
+
+Imagem de `integracoes-api`: `aeropostale-varejo-integracoes:validade-chave-20261212`, sobre `eventos-vendas-20261118`. Apenas `backend/src/integracoes/administracao.mjs` e `frontend/integracoes/console.js`: validade fora da janela retorna `INVALID_EXPIRY`; chave pública inválida tem mensagem própria. Limite futuro de 366 dias, RSA de 2048 a 8192 bits, MFA, concessões e credenciais preservados. Sem migration, alteração de envs ou escrita comercial. API saudável, fontes e JS HTTPS conferidos; outros 29 containers sem reinício.
+
+Cópia dos arquivos anteriores e override: `/opt/aeropostale-varejo/artifacts/validade-chave-20261212T104249Z`. Para retorno, restaurar esses arquivos/override e recriar **somente integracoes-api** pelo wrapper `bash deploy/integracoes-hostgator.sh up -d --no-build --no-deps --wait integracoes-api`, usando `eventos-vendas-20261118`. Não restaurar bancos, excluir chaves ou reiniciar workers. Primeira tentativa retornou automaticamente à imagem anterior porque a comparação de envs considerava a ordem; conferência corrigida para comparar os mesmos pares independentemente da ordem. [Validação](../docs/validacao-validade-chave.json).
+
 ## Seletor de funcionários por filial — 11/12/2026
 
 Imagem da API: `aeropostale-varejo-api:filtro-funcionarios-20261211`, sobre `comissoes-20261210-r2`. Alterados somente `backend/src/comissoes.mjs`, `frontend/assets/comissoes.js` e `frontend/assets/comissoes.css`, além da imagem da API no override. Sem migration, nova permissão, alteração de cálculo ou escrita comercial. A consulta de funcionários informa filial e vendas válidas da competência, com histórico preservado; o formulário permite busca, contexto da filial e troca com limpeza da seleção. Quem já foi vinculado fica indisponível para duplicação; edição preserva a identidade e a filial original.

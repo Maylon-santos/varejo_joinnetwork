@@ -1,0 +1,36 @@
+{
+  "verificado_em": "2026-12-12",
+  "causa": "INVALID_KEY era usado na validação de prazo e traduzido pelo console como erro de formato PEM.",
+  "correcao": {
+    "validade": "INVALID_EXPIRY com mensagem de data futura até 366 dias",
+    "pem": "INVALID_PUBLIC_KEY com orientação RSA PUBLIC KEY de 2048 a 8192 bits",
+    "status_invalido": "INVALID_PARAMETER",
+    "limites_permissoes_e_credenciais_preservados": true
+  },
+  "testes": {
+    "seguranca_e_integracao": 30,
+    "falhas": 0,
+    "validade_passada_acima_do_limite_e_vazia_rejeitadas": true,
+    "pem_e_status_invalidos_distintos": true,
+    "rejeicoes_sem_alterar_chave_versao_ou_auditoria": true,
+    "chave_valida_e_prazo_365_dias_gravados_em_schema_sintetico": true,
+    "chrome": {
+      "mensagens_corretas": true,
+      "gravacao_valida_mfa_revogacao_logout": true,
+      "viewports": [1440, 390],
+      "sem_overflow_ou_erros_js": true
+    },
+    "observacao": "Primeira execução de regressão com LOGIN local limitado não conseguiu testar SET ROLE; repetida com administrador exclusivamente dos bancos locais, sem alteração de produção."
+  },
+  "publicacao": {
+    "publicado_em": "2026-12-12T10:43:06.268426+00:00",
+    "imagem": "aeropostale-varejo-integracoes:validade-chave-20261212",
+    "servico": "integracoes-api",
+    "api_saudavel_e_asset_https_conferidos": true,
+    "env_preservado": true,
+    "outros_containers_sem_reinicio": 29,
+    "sem_migration_ou_escrita_comercial": true,
+    "rollback": "/opt/aeropostale-varejo/artifacts/validade-chave-20261212T104249Z",
+    "observacao": "Primeira tentativa retornou automaticamente por comparação sensível à ordem dos envs; comparação corrigida e pares confirmados idênticos antes de concluir."
+  }
+}

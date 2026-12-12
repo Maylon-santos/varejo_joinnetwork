@@ -8,7 +8,7 @@ services:
     environment:
       CANCELAMENTOS_REVERSAO_AUTOMATICA: "true"
   integracoes-api:
-    image: aeropostale-varejo-integracoes:eventos-vendas-20261118
+    image: aeropostale-varejo-integracoes:validade-chave-20261212
     networks:
       default:
         ipv4_address: 172.22.254.20

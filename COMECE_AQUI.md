@@ -1,4 +1,9 @@
-# Comece aqui — estado atual em 11/12/2026
+# Comece aqui — estado atual em 12/12/2026
+
+## Validade da chave e mensagem PEM — 12/12/2026
+
+- [x] Mensagem de PEM era exibida para validade fora do limite. Cadastro agora distingue `INVALID_EXPIRY` (data futura, até 366 dias), `INVALID_PUBLIC_KEY` (PEM RSA de 2048 a 8192 bits) e status inválido. Limites, chaves, escopos e permissões preservados. 30 testes de segurança/integração aprovados; fluxo Chrome com data inválida, PEM inválido, gravação válida, MFA e revogação em dados sintéticos aprovado.
+- [x] Publicado somente `integracoes-api`, imagem `validade-chave-20261212`, com fontes/override anteriores preservados, saúde e JS HTTPS conferidos. Sem migration ou escrita comercial, env preservado e outros 29 containers sem reinício. [Evidência](docs/validacao-validade-chave.json).
 
 ## Collection para consultas no Insomnia — 11/12/2026
 

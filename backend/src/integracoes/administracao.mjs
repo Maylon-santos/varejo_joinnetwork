@@ -106,7 +106,10 @@ export function criarAdministracao(pool,tenant,cofre,auth,filiais){
      const row=(await db.query('UPDATE integration_clients SET versao=versao+1,atualizado_em=now() WHERE id=$1 RETURNING *',[c.id])).rows[0];
      await auditar(db,u,'chave_revogada',c.id,body.motivo,{kid:key.kid,ativa:false,valida_ate:key.valida_ate});return {status:200,etag:etag(row.id,row.versao),body:clienteDTO(row)};
     }
-    exigir(typeof body.ativa==='boolean'&&Number.isFinite(Date.parse(body.valida_ate))&&Date.parse(body.valida_ate)>Date.now()&&Date.parse(body.valida_ate)<=Date.now()+366*86400000,422,'INVALID_KEY');chavePublica(body.public_key);
+    exigir(typeof body.ativa==='boolean',422,'INVALID_PARAMETER');
+    const agora=Date.now(),validade=Date.parse(body.valida_ate);
+    exigir(Number.isFinite(validade)&&validade>agora&&validade<=agora+366*86400000,422,'INVALID_EXPIRY');
+    chavePublica(body.public_key);
     const old=(await db.query('SELECT public_key,ativa FROM integration_keys WHERE cliente_id=$1 AND kid=$2',[c.id,keyMatch[2]])).rows[0];exigir(!old||old.public_key===body.public_key,409,'KID_ALREADY_USED');exigir(!old||old.ativa||!body.ativa,409,'KEY_REVOKED');
     await db.query('INSERT INTO integration_keys VALUES($1,$2,$3,$4,$5) ON CONFLICT(cliente_id,kid) DO UPDATE SET ativa=$4,valida_ate=$5',[c.id,keyMatch[2],body.public_key,body.ativa,body.valida_ate]);
     const row=(await db.query('UPDATE integration_clients SET versao=versao+1,atualizado_em=now() WHERE id=$1 RETURNING *',[c.id])).rows[0];await auditar(db,u,'chave_alterada',c.id,body.motivo,{kid:keyMatch[2],ativa:body.ativa,valida_ate:body.valida_ate});return {status:200,etag:etag(row.id,row.versao),body:clienteDTO(row)};
