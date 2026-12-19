@@ -98,7 +98,11 @@ export function criarConsultas(pool,tenant,cofre,filiais){
     if((p.estado??'todas')!=='todas')add("(filtros->>'cancelada')::boolean=?",p.estado==='canceladas');
    }
    if(p.busca!==undefined){exigir(p.busca.trim().length>=2&&p.busca.length<=100,400,'INVALID_SEARCH');add("strpos(filtros->>'busca',?)>0",p.busca.trim().toLocaleLowerCase('pt-BR'));}
-   if(p.tipo_prod!==undefined){exigir(p.tipo_prod.length>0&&p.tipo_prod.length<=20,400,'INVALID_PARAMETER');add("filtros->>'tipo_prod'=?",p.tipo_prod);}
+   if(p.tipo_prod!==undefined){
+    exigir(p.tipo_prod.length>0&&p.tipo_prod.length<=20,400,'INVALID_PARAMETER');
+    if(p.tipo_prod==='desconhecido')where.push("filtros->>'tipo_prod' IS NULL");
+    else if(p.tipo_prod!=='todos')add("filtros->>'tipo_prod'=?",p.tipo_prod);
+   }
    if(recurso==='estoques'){
     exigir(p.incluir_ausentes===undefined||['true','false'].includes(p.incluir_ausentes),400,'INVALID_PARAMETER');
     if(p.incluir_ausentes!=='true')where.push("filtros->>'presente'='true'");

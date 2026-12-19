@@ -225,7 +225,7 @@ Accept: application/json</code></pre></div>
   --data-urlencode &#x27;tipo_operacao=S&#x27; \
   --data-urlencode &#x27;limite=100&#x27;</code></pre></div>
 <p>A identidade de uma venda é o conjunto <strong>tenant + filial + tipo de operação + código de operação</strong>. O ID externo <code>vnd_1001_S_900001</code> codifica os três últimos componentes, mas não substitui autorização. O consumidor deve manter o namespace do tenant/credencial: o mesmo texto de ID em outro tenant não identifica a mesma venda.</p>
-<p><code>evento_codigo</code> identifica a classificação da operação. <code>evento_descricao</code> informa sua descrição cadastral confirmada, ou <code>null</code> quando o código não estiver no catálogo confirmado. O campo foi acrescentado sem alterar os identificadores, valores ou a versão comercial da venda. Cursores materializados antes dessa atualização podem omiti-lo até o snapshot expirar; reinicie a consulta se precisar do novo campo.</p>
+<p><code>evento_codigo</code> preserva o código recebido da origem como texto, inclusive quando o sistema de origem o fornece como número. Não converta esse valor para códigos de exibição por semelhança de descrição. <code>evento_descricao</code> utiliza a descrição recebida em <code>descricao_evento</code>; para registros legados, pode utilizar o catálogo confirmado. Retorna <code>null</code> quando nenhuma descrição está disponível. Uma atualização desses campos gera nova revisão da venda, sem recalcular seus valores. Reinicie consultas com cursor para visualizar os dados atualizados.</p>
 <div class="code-block"><div class="code-head"><span>json</span><button class="copy-code" type="button" aria-label="Copiar exemplo">Copiar</button></div><pre><code>{
   &quot;cod_operacao&quot;: &quot;900001&quot;,
   &quot;tipo_operacao&quot;: &quot;S&quot;,
@@ -325,7 +325,7 @@ If-Match: &quot;vnd_1001_S_900001:12&quot;</code></pre></div>
   --data-urlencode &#x27;tipo_prod=AC&#x27; \
   --data-urlencode &#x27;limite=100&#x27;</code></pre></div>
 <p>As consultas de produto exigem <code>filial_id</code>, inclusive no detalhe. Um produto só fica visível se existir vínculo permitido com aquela filial. O cadastro básico utiliza o ID interno do produto, código comercial, descrição e seis classificações: coleção, departamento, grupo, categoria, grade e marca. Cada classificação contém código e descrição independentes, ambos anuláveis.</p>
-<p>O campo <code>tipo_prod</code> informa a classificação do produto ou da variação. Os filtros aceitam <code>todos</code>, <code>AC</code>, <code>SE</code>, <code>MP</code>, <code>MC</code> e <code>desconhecido</code>. Códigos adicionais podem aparecer nas respostas; preserve valores desconhecidos. A descrição de cada campo está no dicionário.</p>
+<p>O campo <code>tipo_prod</code> informa a classificação do produto ou da variação. Os filtros aceitam <code>todos</code>, <code>AC</code>, <code>SE</code>, <code>MP</code>, <code>MC</code> e <code>desconhecido</code>. <code>todos</code> equivale a omitir o filtro; <code>desconhecido</code> seleciona cadastros sem tipo informado. Códigos adicionais podem aparecer nas respostas; preserve valores desconhecidos. A descrição de cada campo está no dicionário.</p>
 <p>Uma variação é identificada pelo par filial/SKU e pode ter cor, tamanho e código de barras. Não substituir SKU por código do produto básico. Saldo exige <code>estoques:ler</code>; ter acesso ao catálogo não libera números de estoque.</p>
 <p>Preços persistidos nos itens de venda são históricos daquela operação. Não existe preço atual do catálogo nesse cadastro. Referências brutas de foto não serão publicadas na primeira versão; <code>imagem_disponivel</code> apenas sinaliza a referência no item. A API não disponibiliza URLs de imagem nesta versão.</p>
 </section>
@@ -648,8 +648,8 @@ webhook-signature: v1,ASSINATURA_BASE64_DEMONSTRATIVA</code></pre></div>
 <tr><td><code>valor_final_centavos</code></td><td>string</td><td>obrigatória</td><td>Valor total informado para a operação. Inteiro decimal em centavos de BRL; usar BigInt/Decimal, nunca float. pattern=&quot;^-?\\d+$&quot;.</td></tr>
 <tr><td><code>cancelada</code></td><td>boolean</td><td>obrigatória</td><td>Indica se a venda está cancelada.</td></tr>
 <tr><td><code>vendedor</code></td><td>Vendedor</td><td>obrigatória</td><td>Identificação disponível; nome exige permissão específica.</td></tr>
-<tr><td><code>evento_codigo</code></td><td>string / null</td><td>obrigatória</td><td>Código de classificação da operação na origem.</td></tr>
-<tr><td><code>evento_descricao</code></td><td>string / null</td><td>opcional / condicional</td><td>Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda.</td></tr>
+<tr><td><code>evento_codigo</code></td><td>string / null</td><td>obrigatória</td><td>Código do evento recebido da origem, preservado como texto mesmo quando numérico.</td></tr>
+<tr><td><code>evento_descricao</code></td><td>string / null</td><td>opcional / condicional</td><td>Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível.</td></tr>
 <tr><td><code>conferencia</code></td><td>Conferencia</td><td>obrigatória</td><td>Indicadores de consistência da operação.</td></tr>
 <tr><td><code>versao</code></td><td>string</td><td>obrigatória</td><td>Versão monotônica do recurso na API. pattern=&quot;^\\d{1,30}$&quot;.</td></tr>
 <tr><td><code>atualizado_em</code></td><td>string</td><td>obrigatória</td><td>Instante de disponibilização desta versão do recurso. format=&quot;date-time&quot;.</td></tr>
@@ -669,8 +669,8 @@ webhook-signature: v1,ASSINATURA_BASE64_DEMONSTRATIVA</code></pre></div>
 <tr><td><code>valor_final_centavos</code></td><td>string</td><td>obrigatória</td><td>Valor total informado para a operação. Inteiro decimal em centavos de BRL; usar BigInt/Decimal, nunca float. pattern=&quot;^-?\\d+$&quot;.</td></tr>
 <tr><td><code>cancelada</code></td><td>boolean</td><td>obrigatória</td><td>Indica se a venda está cancelada.</td></tr>
 <tr><td><code>vendedor</code></td><td>Vendedor</td><td>obrigatória</td><td>Identificação disponível; nome exige permissão específica.</td></tr>
-<tr><td><code>evento_codigo</code></td><td>string / null</td><td>obrigatória</td><td>Código de classificação da operação na origem.</td></tr>
-<tr><td><code>evento_descricao</code></td><td>string / null</td><td>opcional / condicional</td><td>Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda.</td></tr>
+<tr><td><code>evento_codigo</code></td><td>string / null</td><td>obrigatória</td><td>Código do evento recebido da origem, preservado como texto mesmo quando numérico.</td></tr>
+<tr><td><code>evento_descricao</code></td><td>string / null</td><td>opcional / condicional</td><td>Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível.</td></tr>
 <tr><td><code>conferencia</code></td><td>Conferencia</td><td>obrigatória</td><td>Indicadores de consistência da operação.</td></tr>
 <tr><td><code>versao</code></td><td>string</td><td>obrigatória</td><td>Versão monotônica do recurso na API. pattern=&quot;^\\d{1,30}$&quot;.</td></tr>
 <tr><td><code>atualizado_em</code></td><td>string</td><td>obrigatória</td><td>Instante de disponibilização desta versão do recurso. format=&quot;date-time&quot;.</td></tr>

@@ -4,16 +4,16 @@ services:
   api:
     image: aeropostale-varejo-api:filtro-funcionarios-20261211
   sync-worker:
-    image: aeropostale-varejo-sync-worker:entradas-fiscais-20261207
+    image: aeropostale-varejo-sync-worker:eventos-origem-20261214
     environment:
       CANCELAMENTOS_REVERSAO_AUTOMATICA: "true"
   integracoes-api:
-    image: aeropostale-varejo-integracoes:validade-chave-20261212
+    image: aeropostale-varejo-integracoes:eventos-origem-api-20261214
     networks:
       default:
         ipv4_address: 172.22.254.20
   integracoes-worker:
-    image: aeropostale-varejo-integracoes:b8d8448
+    image: aeropostale-varejo-integracoes:eventos-origem-worker-20261214
     networks:
       default:
         ipv4_address: 172.22.254.21

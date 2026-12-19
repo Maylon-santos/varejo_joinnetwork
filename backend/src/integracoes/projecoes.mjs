@@ -10,7 +10,7 @@ export function itemDTO(i){return {...campos(i,['ordem','sku','cod_produto','des
 export function vendaDTO(o,itens){
  const c=o.complementos,id=`vnd_${o.filial}_${o.tipo_operacao}_${o.cod_operacao}`;
  const pagamentos=c?.lancamentos==null?null:c.lancamentos.map((l,ordem)=>({ordem,...campos(l,['origem','n_documento','data_emissao','data_vencimento','desc_tipopgto','nsu','valor_inicial_centavos','desc_gerador','historico'])}));
- return {data:{id,filial_id:o.filial,cod_operacao:o.cod_operacao,tipo_operacao:o.tipo_operacao,data_operacao:o.dia,hora_venda:null,quantidade:o.quantidade,valor_final_centavos:o.valor_final_centavos,cancelada:o.cancelada_efetiva,vendedor:{codigo:o.vendedor_codigo,nome:o.vendedor_nome},evento_codigo:o.evento_codigo,
+ return {data:{id,filial_id:o.filial,cod_operacao:o.cod_operacao,tipo_operacao:o.tipo_operacao,data_operacao:o.dia,hora_venda:null,quantidade:o.quantidade,valor_final_centavos:o.valor_final_centavos,cancelada:o.cancelada_efetiva,vendedor:{codigo:o.vendedor_codigo,nome:o.vendedor_nome},evento_codigo:o.evento_codigo,evento_descricao:c?.evento_descricao??null,
   conferencia:{situacao:o.erro_erp_confirmado_por?'erro_erp_confirmado':o.conciliacao,tolerancia_centavos:'2',erro_erp_confirmado:!!o.erro_erp_confirmado_por,homologacao_comercial:'nao_declarada'},
   ajuste_centavos:money(o.ajuste_centavos),subtotal_itens_centavos:money(o.subtotal_itens_centavos),frete_centavos:c?.frete_centavos??null,cortesia_informada:c?.cortesia_informada??null,nota_fiscal:c?.nota_fiscal?campos(c.nota_fiscal,['numero_nota','modelo','idnfe','status']):null,
   condicao_pagamento:c?{id:c.condicoes_pgto??null,codigo:c.codigo_condicaopgto??null,descricao:c.desc_condicoes_pgto??null}:null,
@@ -94,7 +94,7 @@ export function permitirPessoas(payload,permitido,resumo=false){
  const p=structuredClone(payload),d=p.data;
  // Campo aditivo de consulta: projeções antigas são atendidas sem reimportação
  // comercial, mudança de versão da venda ou geração de eventos de webhook.
- d.evento_descricao=descricaoEvento(d.evento_codigo);
+ d.evento_descricao=d.evento_descricao??descricaoEvento(d.evento_codigo);
  if(!permitido){delete d.vendedor?.nome;delete d.clientes;if(d.cobertura)d.cobertura.pessoas='restrito';p.pagamentos=p.pagamentos?.map(({desc_gerador,historico,...l})=>l)??null;}
  if(resumo){for(const k of ['ajuste_centavos','subtotal_itens_centavos','frete_centavos','cortesia_informada','nota_fiscal','condicao_pagamento','cobertura','cancelada_em','clientes','itens_url','pagamentos_url'])delete d[k];}
  return p;

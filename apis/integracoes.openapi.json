@@ -4144,7 +4144,7 @@
             "name": "tipo_prod",
             "in": "query",
             "required": false,
-            "description": "Filtra produtos com variação presente do tipo efetivo na filial.",
+            "description": "Filtra a classificação cadastral do produto. todos não restringe o tipo; desconhecido seleciona cadastros sem tipo.",
             "schema": {
               "type": "string",
               "enum": [
@@ -13510,14 +13510,14 @@
               "string",
               "null"
             ],
-            "description": "Código de classificação da operação na origem."
+            "description": "Código do evento recebido da origem, preservado como texto mesmo quando numérico."
           },
           "evento_descricao": {
             "type": [
               "string",
               "null"
             ],
-            "description": "Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda."
+            "description": "Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível."
           },
           "conferencia": {
             "$ref": "#/components/schemas/Conferencia",
@@ -13615,14 +13615,14 @@
               "string",
               "null"
             ],
-            "description": "Código de classificação da operação na origem."
+            "description": "Código do evento recebido da origem, preservado como texto mesmo quando numérico."
           },
           "evento_descricao": {
             "type": [
               "string",
               "null"
             ],
-            "description": "Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda."
+            "description": "Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível."
           },
           "conferencia": {
             "$ref": "#/components/schemas/Conferencia",

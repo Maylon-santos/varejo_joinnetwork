@@ -1,4 +1,4 @@
-import {precosComplementares,complementosDaVenda} from './complementos-venda.mjs';
+import {precosComplementares,complementosDaVenda,eventoDaVenda} from './complementos-venda.mjs';
 import {clientesDaVenda} from './clientes.mjs';
 import {chaveOperacao} from './cancelamentos.mjs';
 import {validarDia} from './sincronizar-cancelamentos.mjs';
@@ -30,7 +30,7 @@ export function normalizarVenda(v,filial,inicio,fim){
   ajuste_centavos:v.v_acerto==null?null:centavos(v.v_acerto).toString(),
   subtotal_itens_centavos:produtos.reduce((s,p)=>s+BigInt(p.preco_centavos)*BigInt(p.quantidade),0n).toString(),
   conciliacao:reconciliacao.status,vendedor_codigo:vendedor?.funcionario==null?null:String(vendedor.funcionario),
-  vendedor_nome:vendedor?.nome??null,evento_codigo:v.codigo??null,produtos,clientes:clientesDaVenda(v),complementos:complementosDaVenda(v,diaMillennium),
+  vendedor_nome:vendedor?.nome??null,evento_codigo:eventoDaVenda(v).evento_codigo,produtos,clientes:clientesDaVenda(v),complementos:complementosDaVenda(v,diaMillennium),
  };
 }
 export async function consultarVendas({baseUrl,token,filial,inicio,fim,fetchImpl=fetch,onDuplicado=()=>{},normalizador=normalizarVenda,resolverDuplicado=resolverDuplicadoEntradaFiscal}){

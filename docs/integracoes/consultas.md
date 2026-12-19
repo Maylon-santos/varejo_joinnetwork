@@ -75,7 +75,7 @@ curl --get "$BASE/v1/vendas" \
 
 A identidade de uma venda é o conjunto **tenant + filial + tipo de operação + código de operação**. O ID externo `vnd_1001_S_900001` codifica os três últimos componentes, mas não substitui autorização. O consumidor deve manter o namespace do tenant/credencial: o mesmo texto de ID em outro tenant não identifica a mesma venda.
 
-`evento_codigo` identifica a classificação da operação. `evento_descricao` informa sua descrição cadastral confirmada, ou `null` quando o código não estiver no catálogo confirmado. O campo foi acrescentado sem alterar os identificadores, valores ou a versão comercial da venda. Cursores materializados antes dessa atualização podem omiti-lo até o snapshot expirar; reinicie a consulta se precisar do novo campo.
+`evento_codigo` preserva o código recebido da origem como texto, inclusive quando o sistema de origem o fornece como número. Não converta esse valor para códigos de exibição por semelhança de descrição. `evento_descricao` utiliza a descrição recebida em `descricao_evento`; para registros legados, pode utilizar o catálogo confirmado. Retorna `null` quando nenhuma descrição está disponível. Uma atualização desses campos gera nova revisão da venda, sem recalcular seus valores. Reinicie consultas com cursor para visualizar os dados atualizados.
 
 ```json
 {
@@ -223,7 +223,7 @@ curl --get "$BASE/v1/produtos" \
 
 As consultas de produto exigem `filial_id`, inclusive no detalhe. Um produto só fica visível se existir vínculo permitido com aquela filial. O cadastro básico utiliza o ID interno do produto, código comercial, descrição e seis classificações: coleção, departamento, grupo, categoria, grade e marca. Cada classificação contém código e descrição independentes, ambos anuláveis.
 
-O campo `tipo_prod` informa a classificação do produto ou da variação. Os filtros aceitam `todos`, `AC`, `SE`, `MP`, `MC` e `desconhecido`. Códigos adicionais podem aparecer nas respostas; preserve valores desconhecidos. A descrição de cada campo está no dicionário.
+O campo `tipo_prod` informa a classificação do produto ou da variação. Os filtros aceitam `todos`, `AC`, `SE`, `MP`, `MC` e `desconhecido`. `todos` equivale a omitir o filtro; `desconhecido` seleciona cadastros sem tipo informado. Códigos adicionais podem aparecer nas respostas; preserve valores desconhecidos. A descrição de cada campo está no dicionário.
 
 Uma variação é identificada pelo par filial/SKU e pode ter cor, tamanho e código de barras. Não substituir SKU por código do produto básico. Saldo exige `estoques:ler`; ter acesso ao catálogo não libera números de estoque.
 

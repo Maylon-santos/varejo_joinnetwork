@@ -1,4 +1,10 @@
-# Comece aqui — estado atual em 12/12/2026
+# Comece aqui — estado atual em 19/12/2026
+
+## Produtos externos e eventos da origem — publicados em 14/12, conferidos em 19/12/2026
+
+- [x] `tipo_prod=todos` equivale a omitir o filtro, em vez de procurar o tipo literal “todos”; `desconhecido` seleciona cadastros sem tipo. Serviço publicado conferido com concessão real de produtos: primeira página de Itupeva com dez registros e próxima página. Sem emissão de token ou ampliação de acesso.
+- [x] Código numérico do evento preservado como texto, conforme decisão final do titular; descrição recebida em `descricao_evento`, com catálogo confirmado apenas para registros legados. Persistência em complementos, projeções e CSV compatíveis, sem inferir códigos de exibição. 150 unitários e 22 integrações sequenciais aprovados, incluindo escopo, paginação, auditoria atômica e preservação financeira. [Evidência](docs/validacao-produtos-eventos.json).
+- [x] Preenchimento remoto auditado de 176.937 operações em 411 janelas, uma filial por vez, zero pendências. Backup conferido, migration tenant aditiva 025 e hashes de valores/itens/cancelamentos/checkpoints preservados. Coletor retomado; três serviços atualizados, demais containers/envs preservados. 25 arquivos da documentação pública iguais às fontes por HTTPS. [Manutenção](docs/PREENCHIMENTO_EVENTOS.md). Worker local permanece desligado; sem homologação financeira ou SaaS adicional.
 
 ## Validade da chave e mensagem PEM — 12/12/2026
 

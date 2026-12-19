@@ -1,5 +1,10 @@
 # Roadmap — Aeropostale Varejo
 
+## Produtos externos e eventos da origem — conferência de 19/12/2026
+
+- [x] Publicado em 14/12: filtro de produtos `todos` sem restrição e `desconhecido` para classificação ausente. Conferência no handler publicado, com concessão existente, retornou dez produtos de Itupeva e paginação; sem alterar credenciais.
+- [x] Código numérico como texto e descrição do evento da origem preservados na importação, projeção externa e CSV. Carga auditada de 176.937 operações, 411 janelas, zero pendências; backup e migration tenant 025, sem alterar dados financeiros/itens/cancelamentos/checkpoints. Coletor remoto retomado e local desativado. 150 unitários, 22 integrações sequenciais, contrato/exemplos/portal e 25 arquivos HTTPS aprovados. [Evidência](docs/validacao-produtos-eventos.json), [processo](docs/PREENCHIMENTO_EVENTOS.md). Não amplia homologação comercial ou SaaS.
+
 ## Validade da chave e mensagem PEM — 12/12/2026
 
 - [x] Corrigida mensagem que atribuía ao PEM uma validade além de 366 dias. Backend e console distinguem validade, status e chave inválida sem ampliar limites ou acesso. 30 testes de segurança/integração e Chrome 1440/390 px com rejeições sem gravação e fluxo válido aprovados.

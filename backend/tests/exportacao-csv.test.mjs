@@ -12,6 +12,12 @@ test('CSV preserva acentos, delimitadores, aspas e quebras e centavos grandes/ne
  assert.equal(serializarCsv(['nome','valor'],[{nome:'São; "Paulo"\nSul',valor:'1.00'}]),'nome;valor\r\n"São; ""Paulo""\nSul";1.00\r\n');
  assert.equal(decimalCentavos('9007199254740993'),'90071992547409.93');assert.equal(decimalCentavos('-1'),'-0.01');assert.equal(decimalCentavos(null),'');assert.equal(decimalCentavos('0'),'0.00');
 });
+test('CSV resumido aceita código numérico com descrição confirmada na origem, sem depender do catálogo antigo',()=>{
+ const b=base();for(const op of b.operacoes){op.evento_codigo='30098298';op.evento_descricao='DESCRIÇÃO ATUAL CONFIRMADA';}
+ const {relatorios:r}=montarRelatorios(b,{}, {vendas_por_cupom:'resumido',canal_lojas_fisicas:'Canal sintético',descricoes_eventos:{}});
+ assert.equal(r.vendas_por_cupom.linhas[0].DESCRICAO,'DESCRIÇÃO ATUAL CONFIRMADA');
+ assert.equal(r.vendas_por_cupom.linhas[0].VALOR_FINAL,'100,01');
+});
 const base=()=>({origem:'banco_piloto',inicio:'2026-10-01',fim:'2026-10-20',filiais:[{filial:'1',cod_filial:'A',fantasia:'São Paulo'},{filial:'2',cod_filial:'B',fantasia:null}],cobertura:[],excluidas:[],
  operacoes:[{filial:'1',cod_operacao:'001',data_operacao:'2026-10-01',quantidade:2,valor_final_centavos:'10001',subtotal_itens_centavos:null,ajuste_centavos:null},{filial:'1',cod_operacao:'002',data_operacao:'2026-10-01',quantidade:1,valor_final_centavos:'20002'}],marcas:[]});
 test('conserva totais e filiais sem movimento, sem presumir dimensões, devolução ou número fiscal',()=>{

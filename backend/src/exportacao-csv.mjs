@@ -27,7 +27,7 @@ export async function lerBaseExportacao(pool,{tenant,filiais,inicio,fim}){
   const args=[filiais,inicio,fim];
   const operacoes=(await db.query(`SELECT o.filial::text,o.cod_operacao::text,o.data_operacao::text,o.quantidade,
    o.valor_final_centavos::text,o.subtotal_itens_centavos::text,o.ajuste_centavos::text,o.conciliacao,
-   o.evento_codigo,o.vendedor_codigo FROM operacoes o
+   o.evento_codigo,o.complementos->>'evento_descricao' AS evento_descricao,o.vendedor_codigo FROM operacoes o
    WHERE o.filial=ANY($1::bigint[]) AND o.data_operacao BETWEEN $2::date AND $3::date AND ${elegivel}
    ORDER BY o.data_operacao,o.filial,o.cod_operacao`,args)).rows;
   const marcas=(await db.query(`SELECT o.filial::text,o.cod_operacao::text,i.ordem,i.quantidade,
@@ -75,7 +75,7 @@ export function montarRelatorios(base,dimensoes={},layout=null){
  const relatorios={faturamento_diario:{colunas:[...comum,'operacoes','valor','pecas'],linhas:diario},vendas_por_cupom:{colunas:[...comum,'cod_operacao','cupom_fiscal','valor','subtotal_itens','ajuste_informado','pecas','conciliacao','evento','vendedor_codigo'],linhas:cupons},cadastro_filiais:{colunas:['empresa','unidade','canal','filial','cod_filial','fantasia'],linhas:cadastro}};
  if(layout?.vendas_por_cupom==='resumido'){
   relatorios.vendas_por_cupom={colunas:['data','empresa','canal','DESCRICAO','TIPO_OPERACAO','VALOR_FINAL','QTDE'],linhas:base.operacoes.map(o=>{
-   const f=filiais.get(o.filial),descricao=layout.descricoes_eventos?.[o.evento_codigo];
+   const f=filiais.get(o.filial),descricao=o.evento_descricao??layout.descricoes_eventos?.[o.evento_codigo];
    if(!f?.cod_filial||!f?.fantasia)throw Error('CADASTRO_FILIAL_INCOMPLETO');
    if(typeof descricao!=='string'||!descricao.trim())throw Error('DESCRICAO_EVENTO_NAO_CONFIRMADA');
    return {data:o.data_operacao+' 00:00:00.000',empresa:f.cod_filial+' - '+f.fantasia,canal:layout.canal_lojas_fisicas,

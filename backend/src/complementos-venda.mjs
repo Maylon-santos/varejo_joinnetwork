@@ -1,6 +1,15 @@
 import {centavos} from './reconciliar-venda.mjs';
 const texto=v=>v==null?null:String(v).trim().slice(0,500);
 const valor=v=>v==null?null:centavos(v).toString();
+export function eventoDaVenda(v){
+ const codigo=v.codigo;
+ if(codigo!=null&&typeof codigo!=='string'&&!(typeof codigo==='number'&&Number.isSafeInteger(codigo)))throw Error('EVENTO_CODIGO_INVALIDO');
+ const c=codigo==null?null:String(codigo).trim();
+ if(c?.length>100)throw Error('EVENTO_CODIGO_INVALIDO');
+ const descricao=v.descricao_evento;
+ if(descricao!=null&&(typeof descricao!=='string'||descricao.length>500))throw Error('EVENTO_DESCRICAO_INVALIDA');
+ return {evento_codigo:c||null,evento_descricao:descricao?.trim()||null};
+}
 export const faltamComplementos="(complementos IS NULL OR NOT (complementos ? 'frete_centavos' AND complementos ? 'cortesia_informada' AND complementos ? 'nota_fiscal'))";
 function campoFiscal(v){
  if(v==null)return null;
@@ -15,7 +24,7 @@ export function precosComplementares(p){
 }
 export function complementosDaVenda(v,normalizarDia){
  if(v.lancamentos!=null&&!Array.isArray(v.lancamentos))throw new Error('LANCAMENTOS_INVALIDOS');
- return {frete_centavos:valor(v.v_frete),cortesia_informada:v.cortesia??null,
+ return {evento_descricao:eventoDaVenda(v).evento_descricao,frete_centavos:valor(v.v_frete),cortesia_informada:v.cortesia??null,
   nota_fiscal:{numero_nota:campoFiscal(v.numero_nota),modelo:campoFiscal(v.modelo),idnfe:campoFiscal(v.idnfe),status:campoFiscal(v.status)},
   condicoes_pgto:texto(v.condicoes_pgto),codigo_condicaopgto:texto(v.codigo_condicaopgto),desc_condicoes_pgto:texto(v.desc_condicoes_pgto),lancamentos:v.lancamentos==null?null:v.lancamentos.map(l=>{
   if(!l||typeof l!=='object'||Array.isArray(l))throw new Error('LANCAMENTO_INVALIDO');

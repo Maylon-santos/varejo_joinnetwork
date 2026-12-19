@@ -105,8 +105,8 @@ sale_fields={
  'valor_final_centavos':money('Valor total informado para a operação.','operacoes.valor_final_centavos'),
  'cancelada':field('boolean','Indica se a venda está cancelada.','operacoes.cancelada OR EXISTS cancelamentos'),
  'vendedor':ref('Vendedor','Identificação disponível; nome exige permissão específica.',origin='operacoes.vendedor_codigo/vendedor_nome'),
- 'evento_codigo':text('Código de classificação da operação na origem.','operacoes.evento_codigo',True),
- 'evento_descricao':text('Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda.','catálogo confirmado de eventos',True),
+ 'evento_codigo':text('Código do evento recebido da origem, preservado como texto mesmo quando numérico.','operacoes.evento_codigo',True),
+ 'evento_descricao':text('Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível.','operacoes.complementos.evento_descricao / catálogo legado confirmado',True),
  'conferencia':ref('Conferencia','Indicadores de consistência da operação.'),
  'versao':ident('Versão monotônica do recurso na API.'),
  'atualizado_em':timestamp('Instante de disponibilização desta versão do recurso.')}
@@ -351,7 +351,7 @@ for part,schema in [('itens','ItemVenda'),('pagamentos','Pagamento')]:
  operation('/v1/vendas/{venda_id}/'+part,'get','Consultar '+part+' da venda','Vendas',['vendas:ler'],'Lista'+schema,[path_id('venda_id'),header_match(),persons(),*page()],description='Header da venda e filhos devem pertencer à mesma revisão. If-Match validado ao iniciar snapshot; cursor mantém essa revisão por 30 minutos.')
 operation('/v1/filiais','get','Listar filiais concedidas','Filiais',['filiais:ler'],'ListaFilial',page())
 operation('/v1/filiais/{filial_id}','get','Consultar filial','Filiais',['filiais:ler'],'RespostaFilial',[path_id('filial_id')])
-product_filters=[branch(),param('busca','Código ou descrição; de 2 a 100 caracteres.',{'type':'string','minLength':2,'maxLength':100}),param('tipo_prod','Filtra produtos com variação presente do tipo efetivo na filial.',{'type':'string','enum':['todos','AC','SE','MP','MC','desconhecido'],'default':'todos'}),*page()]
+product_filters=[branch(),param('busca','Código ou descrição; de 2 a 100 caracteres.',{'type':'string','minLength':2,'maxLength':100}),param('tipo_prod','Filtra a classificação cadastral do produto. todos não restringe o tipo; desconhecido seleciona cadastros sem tipo.',{'type':'string','enum':['todos','AC','SE','MP','MC','desconhecido'],'default':'todos'}),*page()]
 operation('/v1/produtos','get','Listar produtos da filial','Produtos',['produtos:ler'],'ListaProduto',product_filters)
 operation('/v1/produtos/{produto_id}','get','Consultar produto cadastral','Produtos',['produtos:ler'],'RespostaProduto',[path_id('produto_id'),branch()])
 operation('/v1/produtos/{produto_id}/variacoes','get','Listar SKUs do produto na filial','Produtos',['produtos:ler'],'ListaVariacao',[path_id('produto_id'),branch(),*page()])

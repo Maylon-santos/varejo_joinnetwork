@@ -130,8 +130,8 @@ Cabeçalho retornado na lista e na referência de eventos.
 | `valor_final_centavos` | string | obrigatória | Valor total informado para a operação. Inteiro decimal em centavos de BRL; usar BigInt/Decimal, nunca float. pattern="^-?\\d+$". |
 | `cancelada` | boolean | obrigatória | Indica se a venda está cancelada. |
 | `vendedor` | Vendedor | obrigatória | Identificação disponível; nome exige permissão específica. |
-| `evento_codigo` | string / null | obrigatória | Código de classificação da operação na origem. |
-| `evento_descricao` | string / null | opcional / condicional | Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda. |
+| `evento_codigo` | string / null | obrigatória | Código do evento recebido da origem, preservado como texto mesmo quando numérico. |
+| `evento_descricao` | string / null | opcional / condicional | Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível. |
 | `conferencia` | Conferencia | obrigatória | Indicadores de consistência da operação. |
 | `versao` | string | obrigatória | Versão monotônica do recurso na API. pattern="^\\d{1,30}$". |
 | `atualizado_em` | string | obrigatória | Instante de disponibilização desta versão do recurso. format="date-time". |
@@ -152,8 +152,8 @@ Detalhe sem arrays volumosos; itens/pagamentos possuem endpoints paginados.
 | `valor_final_centavos` | string | obrigatória | Valor total informado para a operação. Inteiro decimal em centavos de BRL; usar BigInt/Decimal, nunca float. pattern="^-?\\d+$". |
 | `cancelada` | boolean | obrigatória | Indica se a venda está cancelada. |
 | `vendedor` | Vendedor | obrigatória | Identificação disponível; nome exige permissão específica. |
-| `evento_codigo` | string / null | obrigatória | Código de classificação da operação na origem. |
-| `evento_descricao` | string / null | opcional / condicional | Descrição cadastral do evento, a partir do catálogo confirmado. Null quando o código estiver ausente ou sem descrição confirmada. Não representa uma descrição histórica individual da venda. |
+| `evento_codigo` | string / null | obrigatória | Código do evento recebido da origem, preservado como texto mesmo quando numérico. |
+| `evento_descricao` | string / null | opcional / condicional | Descrição do evento recebida em descricao_evento na origem; para registros legados, utiliza o catálogo confirmado quando disponível. Null quando nenhuma descrição está disponível. |
 | `conferencia` | Conferencia | obrigatória | Indicadores de consistência da operação. |
 | `versao` | string | obrigatória | Versão monotônica do recurso na API. pattern="^\\d{1,30}$". |
 | `atualizado_em` | string | obrigatória | Instante de disponibilização desta versão do recurso. format="date-time". |

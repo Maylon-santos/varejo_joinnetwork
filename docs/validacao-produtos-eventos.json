@@ -1,0 +1,59 @@
+{
+  "verificado_em": "2026-12-19T22:17:08.355329+00:00",
+  "produtos": {
+    "causa": "tipo_prod=todos era comparado ao tipo literal todos",
+    "todos_equivale_a_omitir_filtro": true,
+    "desconhecido_seleciona_classificacao_nula": true,
+    "escopo_filial_e_cursor_preservados": true,
+    "servico_publicado": {
+      "concessao_real_preservada": true,
+      "quantidade_na_primeira_pagina": 10,
+      "tem_mais": true,
+      "transporte": "handler da imagem publicada, sem gerar token ou alterar concessão"
+    }
+  },
+  "eventos": {
+    "decisao_final_do_titular": "Preservar o código numérico recebido da origem como texto",
+    "descricao_da_origem_persistida": true,
+    "catalogo_legacy_apenas_como_fallback": true,
+    "csv_compativel_sem_alterar_layout_ou_valores": true,
+    "migration": "tenant/025_eventos_operacao.sql",
+    "backup": "backup-20261214T121942Z-NrXPej",
+    "carga": {
+      "iniciada_em": "2026-12-14T12:19:37.935763+00:00",
+      "finalizada_em": "2026-12-14T12:46:30.723072+00:00",
+      "operacoes_atualizadas": 176937,
+      "janelas": 411,
+      "pendencias": 0,
+      "erros": 0,
+      "auditoria_por_operacao": true,
+      "financeiro_itens_cancelamentos_checkpoints_preservados_por_hash": true
+    }
+  },
+  "testes": {
+    "unitarios": 150,
+    "integracoes_sequenciais": 22,
+    "falhas_finais": 0,
+    "api_eventos_escopos_e_paginacao": true,
+    "auditoria_atomica_idempotencia_e_falhas_sem_escrita": true,
+    "openapi_e_11_exemplos_validos": true,
+    "19_respostas_sinteticas_compativeis": true,
+    "portal_offline_1440_390_sem_overflow_ou_erros_js": true,
+    "observacao": "Integrações executadas sequencialmente para evitar disputa entre schemas de teste pelo lock global do publicador."
+  },
+  "publicacao": {
+    "sync_worker": "aeropostale-varejo-sync-worker:eventos-origem-20261214",
+    "integracoes_api": "aeropostale-varejo-integracoes:eventos-origem-api-20261214",
+    "integracoes_worker": "aeropostale-varejo-integracoes:eventos-origem-worker-20261214",
+    "servicos_ativos_sem_reinicios_na_conferencia": true,
+    "demais_containers_e_envs_preservados": true,
+    "worker_local_desligado": true,
+    "documentacao_https_igual_fontes": 25,
+    "diretorio_operacional": "/opt/aeropostale-varejo/artifacts/eventos-origem-20261214T121937Z"
+  },
+  "limites": [
+    "Nenhuma nova concessão, credencial ou habilitação de webhook.",
+    "Nenhum relatório enviado manualmente ou regra de venda/comissão alterada.",
+    "Preenchimento de metadados não homologa regras financeiras, todas as fontes do ERP ou SaaS."
+  ]
+}
