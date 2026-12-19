@@ -76,5 +76,15 @@
     "Divergência de cancelamento e falhas auxiliares ainda pendentes.",
     "Dia 19 em andamento; contagens individuais e documentos fiscais somente em artifacts ignorados."
   ],
-  "detalhesPrivados": "artifacts/aero020-20261219/relatorio.md"
+  "detalhesPrivados": "artifacts/aero020-20261219/relatorio.md",
+  "extracaoCodigos": {
+    "somenteLeitura": true,
+    "relatorioPrivado": "artifacts/aero020-20261219/codigos-operacao-por-filial.md",
+    "comparacaoPorChaveEmTodoOBanco": true,
+    "operacaoConflitanteEmDataDiferente": {
+      "painel": "2026-12-13",
+      "erpAtual": "2026-12-14"
+    },
+    "cancelamentoCatarina": "Identificado pela última conciliação registrada, sem nova consulta individual do ERP."
+  }
 }

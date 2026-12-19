@@ -3,6 +3,7 @@
 ## Sincronizações e bloqueio da Imigrantes — 19/12/2026
 
 - [x] Conferidas as 15 filiais em produção, somente leitura: 14 com coleta de vendas consultada até 19/12 e sem falha; cancelamentos, estoque e cadastro de filiais sem falha registrada. Consulta normal reproduziu `CHAVE_DUPLICADA_CONFLITANTE` na AERO-020 em 14/12: uma venda S repetida com diferenças exclusivamente nos quatro campos fiscais; demais campos normalizados iguais. Há vendas importadas em 12, 13 e parcialmente 14/12. [Evidência](docs/validacao-sincronizacao-20261219.json).
+- [x] Relação privada dos códigos de operação por filial extraída em 19/12: `artifacts/aero020-20261219/codigos-operacao-por-filial.md`. Conferência por chave em todo o banco distinguiu venda sem registro de operação já gravada em outra data: o código fiscal conflitante de Imigrantes está em 13/12 no painel e em 14/12 no ERP atual. Catarina identificada pela última conciliação registrada; sem reconsulta individual ou mudança comercial.
 - [ ] Recuperar Imigrantes após tratar a cardinalidade fiscal na origem ou implementar tratamento explícito das versões em S. Diagnóstico não alterou vendas, checkpoint, agenda, serviços ou política de duplicados. Detalhe privado em `artifacts/aero020-20261219/relatorio.md`.
 - [ ] Apurar uma divergência de cancelamento na AERO-018 em 18/12 e falhas auxiliares de clientes em cinco filiais/complementos em oito; coleta principal atualizada não equivale a conciliação integral. Worker local desativado; sem implantação ou mudança no JoinSales.
 
