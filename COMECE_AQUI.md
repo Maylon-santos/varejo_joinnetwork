@@ -1,11 +1,18 @@
 # Comece aqui — estado atual em 19/12/2026
 
+## Nota autorizada e Imigrantes recuperada — 19/12/2026
+
+- [x] Regra fiscal confirmada pelo titular: uma nota status `100` prevalece sobre a versão provisória observada, com igualdade exata de todos os demais campos da venda. Operação única, nota principal e duas versões preservadas com critério explícito; cancelamento separado. Duas notas autorizadas diferentes e conflitos financeiros/identidade permanecem bloqueantes; entradas E preservadas. [Processo](docs/DUPLICADOS_ENTRADAS.md).
+- [x] 153 unitários e 22 integrações PostgreSQL isoladas aprovados. Prévia real de sete dias somente em memória; publicado apenas `sync-worker:nota-autorizada-20261219`, após backup conferido, sem migration. Outros 29 containers/envs/Nginx preservados; worker local desligado. [Evidência](docs/validacao-nota-autorizada.json).
+- [x] Imigrantes recuperada pelo coletor existente, sem avanço manual de checkpoint. Conferência real de 13 a 19/12 por operação/quantidade/valor/itens/nota/cancelamento sem divergência; Visão geral/lista/consolidado HTTPS de 13 a 18/12 conferidos. Todas as 15 filiais com vendas/cancelamentos consultados até 19/12 e sem falha. Dia 19 em andamento; a operação conflitante permanece cancelada conforme origem.
+- [ ] Apurar as pendências auxiliares de clientes em cinco filiais e complementos em oito. Esta correção não conclui homologação financeira geral, arquivo fiscal completo, rotinas históricas próprias ou SaaS.
+
 ## Sincronizações e bloqueio da Imigrantes — 19/12/2026
 
 - [x] Conferidas as 15 filiais em produção, somente leitura: 14 com coleta de vendas consultada até 19/12 e sem falha; cancelamentos, estoque e cadastro de filiais sem falha registrada. Consulta normal reproduziu `CHAVE_DUPLICADA_CONFLITANTE` na AERO-020 em 14/12: uma venda S repetida com diferenças exclusivamente nos quatro campos fiscais; demais campos normalizados iguais. Há vendas importadas em 12, 13 e parcialmente 14/12. [Evidência](docs/validacao-sincronizacao-20261219.json).
 - [x] Relação privada dos códigos de operação por filial extraída em 19/12: `artifacts/aero020-20261219/codigos-operacao-por-filial.md`. Conferência por chave em todo o banco distinguiu venda sem registro de operação já gravada em outra data: o código fiscal conflitante de Imigrantes está em 13/12 no painel e em 14/12 no ERP atual. Catarina identificada pela última conciliação registrada; sem reconsulta individual ou mudança comercial.
 - [x] Reconsultada a rota original com e sem filtro de operação: dois registros fiscais da mesma venda S, ambos cancelados; retorno filtrado HTTP 200 com duas ocorrências, mesmos registros do lote diário. Recorte e parâmetros privados em `artifacts/aero020-20261219/como-reproduzir-30853943.md`; consulta de 13/12 sem ocorrência. Sem normalização de tipos no recorte ou escrita em produção.
-- [ ] Recuperar Imigrantes após tratar a cardinalidade fiscal na origem ou implementar tratamento explícito das versões em S. Diagnóstico não alterou vendas, checkpoint, agenda, serviços ou política de duplicados. Detalhe privado em `artifacts/aero020-20261219/relatorio.md`.
+- [x] Recuperar Imigrantes após tratar a cardinalidade fiscal na origem ou implementar tratamento explícito das versões em S. Diagnóstico inicial somente leitura; concluído posteriormente em 19/12 pela regra confirmada de nota 100, com backup e conferência real/HTTPS. [Evidência da recuperação](docs/validacao-nota-autorizada.json). Detalhe privado em `artifacts/aero020-20261219/relatorio.md`.
 - [ ] Apurar uma divergência de cancelamento na AERO-018 em 18/12 e falhas auxiliares de clientes em cinco filiais/complementos em oito; coleta principal atualizada não equivale a conciliação integral. Worker local desativado; sem implantação ou mudança no JoinSales.
 
 ## Produtos externos e eventos da origem — publicados em 14/12, conferidos em 19/12/2026

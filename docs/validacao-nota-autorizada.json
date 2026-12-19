@@ -1,0 +1,85 @@
+{
+  "verificadoEm": "2026-12-19T23:07:45.708Z",
+  "regraConfirmadaPeloTitular": "Selecionar a nota status 100 sobre a versão provisória observada da mesma venda.",
+  "implementacao": {
+    "escopo": "Somente duplicidades S com demais campos normalizados exatamente iguais",
+    "autorizada": "Uma única nota distinta, status 100, número/modelo positivos e identificação fiscal preenchida",
+    "provisoria": "numero_nota=-1, modelo=0, idnfe=null, status=null",
+    "persistencia": [
+      "nota_fiscal",
+      "notas_fiscais_versoes",
+      "nota_fiscal_criterio"
+    ],
+    "cancelamentoDaVendaAlteradoPelaRegra": false,
+    "duasAutorizadasDiferentesAceitas": false,
+    "tratamentoEntradasEPreservado": true
+  },
+  "testes": {
+    "unitariosAprovados": 153,
+    "integracoesPostgresqlIsoladoAprovadas": 22,
+    "cenarios": [
+      "ordem/repetição idempotentes",
+      "sem soma ou duplicação da operação",
+      "cancelamento e evento preservados",
+      "data atualizada pela mesma chave no upsert normal",
+      "versões fiscais preservadas",
+      "conflito financeiro/data/itens/pessoas bloqueante",
+      "duas notas autorizadas distintas rejeitadas",
+      "rollback do dia/checkpoint",
+      "dia seguinte e indicadores"
+    ]
+  },
+  "previaReal": {
+    "somenteLeitura": true,
+    "diasConferidos": 7,
+    "selecaoNota100": true,
+    "cancelamentoPreservado": true
+  },
+  "publicacao": {
+    "publicadoEm": "2026-12-19T23:06:35.465436+00:00",
+    "imagem": "aeropostale-varejo-sync-worker:nota-autorizada-20261219",
+    "servicosAtualizados": [
+      "sync-worker"
+    ],
+    "migration": false,
+    "backupConferido": "backup-20261219T230530Z-Wm3wph",
+    "outrosContainersPreservados": 29,
+    "apiENotificacoesSemReinicio": true,
+    "envsNginxEDemaisFontesPreservados": true,
+    "workerLocalAtivado": false,
+    "novoColetorConcorrente": false,
+    "tentativaImigrantesAntecipada": true,
+    "diretorioOperacional": "artifacts/nota-autorizada-20261219T230527Z"
+  },
+  "conferenciaReal": {
+    "filial": "AERO-020",
+    "inicio": "2026-12-13",
+    "fim": "2026-12-19",
+    "dias": 7,
+    "diasSemDivergencia": 7,
+    "operacoesValoresQuantidadesItensNotasCancelamentos": true,
+    "operacaoFiscalUnica": true,
+    "nota100Gravada": true,
+    "versoesPreservadas": 2,
+    "cancelamentoPreservado": true
+  },
+  "painelHTTPS": {
+    "inicio": "2026-12-13",
+    "fim": "2026-12-18",
+    "visaoListaConsolidadoCoincidem": true,
+    "checkpointsCobremFim": true
+  },
+  "sincronizacaoFinal": {
+    "filiaisVendasSemFalha": 15,
+    "filiaisCancelamentosSemFalha": 15,
+    "checkpointsAte": "2026-12-19"
+  },
+  "limites": [
+    "Dia 19 em andamento; conferência corresponde ao instante da consulta.",
+    "Estado cancelada=true da operação conflitante mantido; status fiscal não reativa venda.",
+    "Cinco filiais com pendências auxiliares de clientes e oito com complementos continuam em apuração.",
+    "Publicação restrita ao coletor; sem migration, nova credencial, ajuste manual de checkpoint ou mudança no JoinSales.",
+    "Preservação de versões do retorno corrente não constitui arquivo fiscal imutável."
+  ],
+  "detalhesComerciais": "Somente artifacts/aero020-20261219, ignorados pelo Git."
+}

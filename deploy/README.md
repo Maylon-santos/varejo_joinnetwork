@@ -1,5 +1,13 @@
 # Operação do piloto publicado
 
+## Nota autorizada e recuperação da Imigrantes — 19/12/2026
+
+Coletor atual: `aeropostale-varejo-sync-worker:nota-autorizada-20261219`, overlay `deploy/Dockerfile.worker-nota-autorizada` sobre `eventos-origem-20261214`. Alterado somente `backend/src/duplicados-entrada.mjs` na imagem; o override troca somente a imagem de sync-worker. Regra confirmada pelo titular: uma nota distinta status 100 com identificação preenchida e número/modelo positivos prevalece sobre a provisória observada (-1/0/null/null). Todos os demais campos normalizados devem ser iguais. Nota escolhida, versões do retorno e critério persistidos em complementos; cancelamento não é revertido pela seleção fiscal. [Política](../docs/DUPLICADOS_ENTRADAS.md).
+
+Backup `backup-20261219T230530Z-Wm3wph` com COMPLETE/checksums conferidos, após parada graciosa do coletor. Publicado às 20h06 de São Paulo, sem migration; outros 29 containers, API, notificações, envs, Nginx e demais fontes preservados. Antecipada somente a tentativa bloqueada da Imigrantes, com guarda de código de erro; coletor existente recuperou 13 a 19/12 sem avanço manual de checkpoint. Conferência por operação/itens/valores/quantidades/notas/cancelamentos sem divergência, painel HTTPS 13–18/12 coincidente. Vendas/cancelamentos das 15 filiais até 19/12 sem falha. 153 unitários e 22 integrações isoladas aprovados. Pendências auxiliares de clientes/complementos permanecem em apuração. [Evidência](../docs/validacao-nota-autorizada.json).
+
+Fontes/override anteriores em `/opt/aeropostale-varejo/artifacts/nota-autorizada-20261219T230527Z`. Para retorno de código, restaurar `backend/src/duplicados-entrada.mjs` e o override dessa pasta, usando `eventos-origem-20261214`, e recriar somente sync-worker pelo wrapper `bash deploy/integracoes-hostgator.sh up -d --no-build --no-deps --wait sync-worker`. Preservar os dados recuperados e versões fiscais; não restaurar dumps nem remover vendas. O retorno restabelece a rejeição das duplicidades S e pode bloquear novamente o coletor. O Dockerfile novo é somente de build e pode permanecer sem uso. Worker local deve continuar desativado; sem alteração de API/interface ou rotinas históricas próprias.
+
 ## Produtos e eventos da origem — 14/12/2026, conferidos em 19/12
 
 Imagens finais: `sync-worker:eventos-origem-20261214`, `integracoes-api:eventos-origem-api-20261214` e `integracoes-worker:eventos-origem-worker-20261214`, com prefixos completos no override. A API de produtos passou primeiro pela revisão `produtos-todos-20261214`: `todos` deixa de ser uma comparação literal; `desconhecido` significa classificação nula. Publicação final preserva esse ajuste. A API/interface principal permanece em `filtro-funcionarios-20261211`.

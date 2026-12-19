@@ -1,0 +1,5 @@
+# Seleção fiscal restrita, preservando o coletor e as dependências já publicados.
+ARG WORKER_BASE=aeropostale-varejo-sync-worker:eventos-origem-20261214
+FROM ${WORKER_BASE}
+WORKDIR /app
+COPY --chown=node:node backend/src/duplicados-entrada.mjs ./backend/src/

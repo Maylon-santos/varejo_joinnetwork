@@ -36,3 +36,33 @@ test('Conflito financeiro bloqueia o dia inteiro, mantém checkpoint e não cons
  assert.deepEqual(calls,['2026-12-02']);assert.equal((await pool.query('SELECT count(*)::int n FROM operacoes')).rows[0].n,0);
  assert.equal((await pool.query("SELECT ate::text FROM sync_checkpoints WHERE filial=1 AND recurso='vendas'")).rows[0].ate,'2026-12-01');
 });
+test('Venda com nota autorizada e provisória é única, atualiza a data recebida e mantém cancelamento/versões após repetição',async()=>{
+ const anterior=normalizarVenda({...raw(10,'S','2026-12-01'),cancelada:true},'1','2026-12-01','2026-12-01');
+ await repo.transacao({tenant:'teste',filial:'1'},tx=>tx.salvarOperacoes([anterior]));
+ const provisoria={...raw(10),cancelada:true,numero_nota:-1,modelo:0,idnfe:null,status:null};
+ const autorizada={...provisoria,numero_nota:101,modelo:35,idnfe:'1'.repeat(44),status:'100'};
+ const consultar=consulta(d=>d==='2026-12-02'?[provisoria,autorizada,provisoria]:[raw(12,'S','2026-12-03')]);
+ for(let i=0;i<2;i++)await executar(consultar);
+ const rows=(await pool.query('SELECT cod_operacao::text,data_operacao::text,cancelada,complementos FROM operacoes ORDER BY cod_operacao')).rows;
+ assert.equal(rows.length,2);assert.equal(rows[0].data_operacao,'2026-12-02');assert.equal(rows[0].cancelada,true);
+ assert.equal(rows[0].complementos.nota_fiscal.numero_nota,'101');assert.equal(rows[0].complementos.notas_fiscais_versoes.length,2);
+ assert.equal(rows[0].complementos.nota_fiscal_criterio,'STATUS_100_COM_PROVISORIA');
+ assert.equal((await pool.query('SELECT count(*)::int n FROM operacao_itens')).rows[0].n,2);
+ assert.equal((await pool.query("SELECT ate::text FROM sync_checkpoints WHERE filial=1 AND recurso='vendas'")).rows[0].ate,'2026-12-03');
+ const indicadores=await criarPainel(pool,'teste',['1']).indicadores({filial:'1',inicio:'2026-12-01',fim:'2026-12-03'});
+ assert.equal(indicadores.vendas,1);assert.equal(indicadores.valor_vendas_centavos,'2000');
+});
+test('Nota 100 não remove evento de cancelamento da venda',async()=>{
+ const op=raw(10),ms=Date.parse('2026-12-02T16:00:00Z');
+ await repo.transacao({tenant:'teste',filial:'1'},tx=>tx.salvarCancelamentos([{cod_operacao:'10',tipo_operacao:'S',filial:'1',data_cancelou:`/Date(${ms})/`}]));
+ const provisoria={...op,numero_nota:-1,modelo:0,idnfe:null,status:null},autorizada={...op,numero_nota:101,modelo:35,idnfe:'1'.repeat(44),status:'100'};
+ await executar(consulta(d=>d==='2026-12-02'?[autorizada,provisoria]:[]));
+ assert.equal((await pool.query('SELECT cancelada FROM operacoes')).rows[0].cancelada,true);
+ assert.equal((await pool.query('SELECT count(*)::int n FROM cancelamentos')).rows[0].n,1);
+});
+test('Nota autorizada com conflito financeiro ainda faz rollback do dia e checkpoint',async()=>{
+ const provisoria={...raw(10),numero_nota:-1,modelo:0,idnfe:null,status:null},autorizada={...provisoria,numero_nota:101,modelo:35,idnfe:'1'.repeat(44),status:'100',valor_final:21};
+ await assert.rejects(executar(consulta(()=>[raw(11),provisoria,autorizada])),/CHAVE_DUPLICADA_CONFLITANTE/);
+ assert.equal((await pool.query('SELECT count(*)::int n FROM operacoes')).rows[0].n,0);
+ assert.equal((await pool.query("SELECT ate::text FROM sync_checkpoints WHERE filial=1 AND recurso='vendas'")).rows[0].ate,'2026-12-01');
+});

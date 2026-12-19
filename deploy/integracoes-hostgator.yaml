@@ -4,7 +4,7 @@ services:
   api:
     image: aeropostale-varejo-api:filtro-funcionarios-20261211
   sync-worker:
-    image: aeropostale-varejo-sync-worker:eventos-origem-20261214
+    image: aeropostale-varejo-sync-worker:nota-autorizada-20261219
     environment:
       CANCELAMENTOS_REVERSAO_AUTOMATICA: "true"
   integracoes-api:
