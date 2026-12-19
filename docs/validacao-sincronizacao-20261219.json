@@ -86,5 +86,23 @@
       "erpAtual": "2026-12-14"
     },
     "cancelamentoCatarina": "Identificado pela última conciliação registrada, sem nova consulta individual do ERP."
+  },
+  "reproducaoRotaOriginal": {
+    "somenteLeitura": true,
+    "consultadoEm": "2026-12-19T22:57:14.477Z",
+    "http": 200,
+    "loteDiario": {
+      "registros": 21,
+      "ocorrenciasDoCodigo": 2
+    },
+    "filtroOperacao": {
+      "registros": 2,
+      "ocorrenciasDoCodigo": 2
+    },
+    "registrosConferemEntreConsultas": true,
+    "ambasVersoesCanceladas": true,
+    "ocorrenciasNoDiaAnterior": 0,
+    "recortePreservaTiposOriginais": true,
+    "relatorioPrivado": "artifacts/aero020-20261219/como-reproduzir-30853943.md"
   }
 }
