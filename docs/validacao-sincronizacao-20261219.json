@@ -1,0 +1,80 @@
+{
+  "verificadoEm": "2026-12-19T22:31:40.199Z",
+  "natureza": "diagnostico_somente_leitura",
+  "filiaisVerificadas": 15,
+  "vendas": {
+    "atualizadasAte": "2026-12-19",
+    "filiaisSemFalha": 14,
+    "filialBloqueada": "AERO-020",
+    "erroReproduzido": "CHAVE_DUPLICADA_CONFLITANTE",
+    "diaConflitante": "2026-12-14",
+    "tipoConflitante": "S",
+    "conflitos": 1,
+    "camposDiferentes": [
+      "nota_fiscal.numero_nota",
+      "nota_fiscal.modelo",
+      "nota_fiscal.idnfe",
+      "nota_fiscal.status"
+    ],
+    "demaisCamposNormalizadosIguais": true,
+    "recuperacaoExecutada": false
+  },
+  "cancelamentos": {
+    "filiaisSemFalha": 15,
+    "checkpointAte": "2026-12-19"
+  },
+  "estoques": {
+    "filiais": 15,
+    "comFalha": 0
+  },
+  "cadastroFiliais": {
+    "comFalha": false
+  },
+  "pendenciasAuxiliares": [
+    {
+      "recurso": "cancelamentos",
+      "filiais": 15,
+      "com_falha": 0,
+      "ultimo_sucesso": "2026-12-19T22:28:18.128Z"
+    },
+    {
+      "recurso": "clientes",
+      "filiais": 15,
+      "com_falha": 5,
+      "ultimo_sucesso": "2026-12-19T22:27:11.578Z"
+    },
+    {
+      "recurso": "complementos",
+      "filiais": 15,
+      "com_falha": 8,
+      "ultimo_sucesso": "2026-12-19T22:27:11.562Z"
+    },
+    {
+      "recurso": "vendas",
+      "filiais": 15,
+      "com_falha": 1,
+      "ultimo_sucesso": "2026-12-19T22:28:17.654Z"
+    }
+  ],
+  "conciliacaoAdicional": {
+    "filial": "AERO-018",
+    "dia": "2026-12-18",
+    "campo": "cancelada",
+    "operacoesDivergentes": 1
+  },
+  "preservado": {
+    "bancosSemEscritaDiagnostica": true,
+    "checkpointsSemAvancoManual": true,
+    "servicosSemReinicio": true,
+    "workerLocalDesativado": true,
+    "semPublicacao": true,
+    "semMudancaDePoliticaDeDuplicados": true
+  },
+  "limites": [
+    "Checkpoint recente não comprova conferência integral de todos os dados.",
+    "Imigrantes permanece bloqueada; diagnóstico não conclui recuperação.",
+    "Divergência de cancelamento e falhas auxiliares ainda pendentes.",
+    "Dia 19 em andamento; contagens individuais e documentos fiscais somente em artifacts ignorados."
+  ],
+  "detalhesPrivados": "artifacts/aero020-20261219/relatorio.md"
+}

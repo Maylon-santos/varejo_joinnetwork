@@ -1,5 +1,11 @@
 # Comece aqui — estado atual em 19/12/2026
 
+## Sincronizações e bloqueio da Imigrantes — 19/12/2026
+
+- [x] Conferidas as 15 filiais em produção, somente leitura: 14 com coleta de vendas consultada até 19/12 e sem falha; cancelamentos, estoque e cadastro de filiais sem falha registrada. Consulta normal reproduziu `CHAVE_DUPLICADA_CONFLITANTE` na AERO-020 em 14/12: uma venda S repetida com diferenças exclusivamente nos quatro campos fiscais; demais campos normalizados iguais. Há vendas importadas em 12, 13 e parcialmente 14/12. [Evidência](docs/validacao-sincronizacao-20261219.json).
+- [ ] Recuperar Imigrantes após tratar a cardinalidade fiscal na origem ou implementar tratamento explícito das versões em S. Diagnóstico não alterou vendas, checkpoint, agenda, serviços ou política de duplicados. Detalhe privado em `artifacts/aero020-20261219/relatorio.md`.
+- [ ] Apurar uma divergência de cancelamento na AERO-018 em 18/12 e falhas auxiliares de clientes em cinco filiais/complementos em oito; coleta principal atualizada não equivale a conciliação integral. Worker local desativado; sem implantação ou mudança no JoinSales.
+
 ## Produtos externos e eventos da origem — publicados em 14/12, conferidos em 19/12/2026
 
 - [x] `tipo_prod=todos` equivale a omitir o filtro, em vez de procurar o tipo literal “todos”; `desconhecido` seleciona cadastros sem tipo. Serviço publicado conferido com concessão real de produtos: primeira página de Itupeva com dez registros e próxima página. Sem emissão de token ou ampliação de acesso.
